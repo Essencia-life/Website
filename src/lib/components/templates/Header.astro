@@ -1,0 +1,156 @@
+---
+import Menu from '@lucide/svelte/icons/menu';
+import X from '@lucide/svelte/icons/x';
+import Navigation from '../molecules/Navigation.astro';
+// inlined, so the SVGs follow the colour scheme (prefers-color-scheme) of the page
+import logoTreeSvg from '#lib/assets/logo_tree.svg?raw';
+import logoTitleSvg from '#lib/assets/logo_title.svg?raw';
+import logo from '#lib/assets/logo.svg';
+
+const stripTitle = (svg: string) => svg.replace(/<title>.*?<\/title>/, '');
+const logoTree = stripTitle(logoTreeSvg);
+const logoTitle = stripTitle(logoTitleSvg);
+---
+
+<header class="sticky top-0 z-11 bg-chrome border-b border-stone-50/50 dark:border-stone-200 shadow-md/25">
+	<div class="page-content">
+		<a href="/" class="home logo-tree" aria-hidden="true" tabindex="-1" set:html={logoTree} />
+
+		<a href="/" class="home logo-title">
+			<Fragment set:html={logoTitle} />
+			<h1>Essência</h1>
+		</a>
+
+		<Navigation variant="header" />
+
+		<button id="menu-button" type="button" command="show-modal" commandfor="sidebar" aria-label="Menu">
+			<Menu />
+		</button>
+	</div>
+</header>
+
+<!-- native dialog: focus lock, Esc and backdrop come for free -->
+<dialog id="sidebar" closedby="any" aria-label="Menu">
+	<button type="button" class="icon-button" command="close" commandfor="sidebar" aria-label="Close menu">
+		<X />
+	</button>
+	<img src={logo.src ?? logo} alt="" width="320" height="320" class="w-full max-w-80 self-center aspect-square" />
+	<Navigation variant="sidebar" />
+</dialog>
+
+<script>
+	// Invoker Commands / closedby are not available everywhere yet
+	if (!('command' in HTMLButtonElement.prototype)) {
+		const dialog = document.querySelector<HTMLDialogElement>('#sidebar')!;
+		document.querySelector('#menu-button')!.addEventListener('click', () => dialog.showModal());
+		dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
+	}
+</script>
+
+<style>
+	header .page-content {
+		display: flex;
+		height: 4.5rem;
+		padding-block: 0.5rem;
+		align-items: center;
+	}
+
+	.home {
+		display: flex;
+		height: 100%;
+		align-items: center;
+	}
+
+	.logo-tree :global(svg) {
+		display: block;
+		height: 100%;
+		width: auto;
+		min-width: 3rem;
+	}
+
+	.logo-title :global(svg) {
+		display: block;
+		height: 2rem;
+		width: auto;
+	}
+
+	h1 {
+		position: absolute;
+		overflow: hidden;
+		height: 0;
+		width: 0;
+	}
+
+	#menu-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 3rem;
+		aspect-ratio: 1;
+		color: light-dark(var(--color-olive-700), var(--color-olive-300));
+	}
+
+	@media screen and (width < 800px) {
+		header .page-content {
+			justify-content: space-between;
+		}
+	}
+
+	@media screen and (width >= 800px) {
+		header .page-content {
+			column-gap: 1rem;
+		}
+
+		#menu-button {
+			display: none;
+		}
+	}
+
+	dialog {
+		position: fixed;
+		inset: 0 0 0 auto;
+		margin: 0;
+		width: 80vw;
+		max-width: 400px;
+		min-width: 320px;
+		height: 100%;
+		max-height: none;
+		padding: 2rem 1rem;
+		flex-direction: column;
+		gap: 2rem;
+		overflow-y: auto;
+		border: 0;
+		color: inherit;
+		background: var(--color-chrome);
+		box-shadow: -3px 0 9px color-mix(in oklab, var(--color-shadow) 60%, transparent);
+		transition:
+			translate 0.3s cubic-bezier(0.76, 0, 0.24, 1),
+			overlay 0.3s allow-discrete,
+			display 0.3s allow-discrete;
+	}
+
+	dialog[open] {
+		display: flex;
+	}
+
+	dialog:not([open]) {
+		translate: 100% 0;
+	}
+
+	@starting-style {
+		dialog[open] {
+			translate: 100% 0;
+		}
+	}
+
+	dialog::backdrop {
+		background: rgb(0 0 0 / 40%);
+	}
+
+	dialog > button {
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+	}
+</style>

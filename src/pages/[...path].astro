@@ -3,8 +3,9 @@ import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Page from '#lib/components/templates/Page.astro';
-import Header from '#lib/components/templates/Header.svelte';
-import Footer from '#lib/components/templates/Footer.svelte';
+import Header from '#lib/components/templates/Header.astro';
+import Footer from '#lib/components/templates/Footer.astro';
+import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
 import type { InferCollectionType } from '#lib/types/cms-types';
 import type { pageCollection } from '#lib/cms/Page';
 
@@ -23,6 +24,7 @@ const { page } = Astro.props;
 		<Header />
 		<div><Page page={page} /></div>
 		<Footer />
+		<FloatingContactButton />
 	</div>
 </Base>
 

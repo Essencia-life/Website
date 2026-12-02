@@ -1,0 +1,98 @@
+---
+import Mail from '@lucide/svelte/icons/mail';
+import MessageSquare from '@lucide/svelte/icons/message-square';
+import Close from '@lucide/svelte/icons/x';
+import SiWhatsapp from '@icons-pack/svelte-simple-icons/icons/SiWhatsapp';
+
+const show = !Astro.url.pathname.startsWith('/contact');
+---
+
+{
+	show && (
+		<aside class="fixed right-4 bottom-4">
+			<div popover="hint" id="contact-options" class="flex flex-col gap-2 p-2">
+				<a href="/contact#form" class="fab small no-link text-teal-700 dark:text-teal-300">
+					<Mail size={20} />
+				</a>
+				<a href="https://wa.me/351911514554" target="_blank" class="fab small no-link text-lime-600 dark:text-lime-400">
+					<SiWhatsapp size={20} />
+				</a>
+			</div>
+			<button class="fab" popovertarget="contact-options" aria-label="Contact">
+				<span class="closed-icon">
+					<MessageSquare size={24} />
+				</span>
+				<span class="opened-icon">
+					<Close size={24} />
+				</span>
+			</button>
+			{/* without popover/anchor positioning support the button is replaced by a plain link */}
+			<a href="/contact#form" class="fab no-link fallback" aria-label="Contact">
+				<MessageSquare size={24} />
+			</a>
+		</aside>
+	)
+}
+
+<style>
+	.fallback {
+		display: none;
+	}
+
+	@supports not (position-area: top) {
+		.fallback {
+			display: grid;
+		}
+
+		button.fab,
+		#contact-options {
+			display: none;
+		}
+	}
+
+	#contact-options {
+		inset: auto;
+		position-area: top;
+		background: transparent;
+		transform-origin: bottom;
+		transition:
+			opacity 0.3s,
+			transform 0.3s,
+			overlay 0.3s allow-discrete,
+			display 0.3s allow-discrete;
+	}
+
+	#contact-options:not(:popover-open) {
+		opacity: 0;
+		transform: translateY(50%);
+	}
+
+	#contact-options:popover-open {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	@starting-style {
+		#contact-options:popover-open {
+			opacity: 0;
+			transform: translateY(50%);
+		}
+	}
+
+	.closed-icon,
+	.opened-icon {
+		grid-column: 1 / -1;
+		grid-row: 1 / -1;
+		transition:
+			opacity 0.3s,
+			transform 0.3s,
+			overlay 0.3s allow-discrete,
+			display 0.3s allow-discrete;
+	}
+
+	aside:has(#contact-options:popover-open) .closed-icon,
+	aside:has(#contact-options:not(:popover-open)) .opened-icon {
+		opacity: 0;
+		transform: rotate(180deg);
+	}
+</style>
