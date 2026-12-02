@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../astro/layouts/Base.astro';
+import Page from '../astro/templates/Page.astro';
+import Header from '$lib/components/templates/Header.svelte';
+import Footer from '$lib/components/templates/Footer.svelte';
+import type { InferCollectionType } from '$lib/types/cms-types';
+import type { pageCollection } from '$lib/components/templates/Page.svelte';
+
+type PageData = InferCollectionType<typeof pageCollection>;
+
+// shortcut: reads the JSON via import.meta.glob like src/lib/server/Pages.ts; content collections with generated Zod schemas come in phase 1
+export const getStaticPaths = (() => {
+	const files = import.meta.glob<{ default: PageData }>('/src/lib/content/pages/**/*.json', { eager: true });
+	return Object.entries(files).map(([file, module]) => ({
+		params: { path: file.replace('/src/lib/content/pages/', '').replace(/\.json$/, '') },
+		props: { page: module.default }
+	}));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<Base title={page.meta.title} description={page.meta.description} noindex={page.meta.noindex}>
+	<div class="page">
+		<Header />
+		<div><Page page={page} /></div>
+		<Footer />
+	</div>
+</Base>
+
+<style>
+	.page {
+		display: grid;
+		min-height: 100%;
+		grid-template-rows: auto 1fr auto;
+	}
+</style>

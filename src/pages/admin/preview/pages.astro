@@ -1,0 +1,26 @@
+---
+import Base from '../../../astro/layouts/Base.astro';
+import Page from '../../../astro/templates/Page.astro';
+
+export const prerender = false;
+
+// Renders the real Astro template for Sveltia's preview pane. It only renders what it is sent and reads nothing.
+if (Astro.request.method !== 'POST') {
+	return new Response('Method Not Allowed', { status: 405 });
+}
+const length = Number(Astro.request.headers.get('content-length') ?? 0);
+if (length > 1_000_000) {
+	return new Response('Payload Too Large', { status: 413 });
+}
+let page;
+try {
+	page = await Astro.request.json();
+} catch {
+	return new Response('Bad Request', { status: 400 });
+}
+// shortcut: no schema validation yet; the generated Zod schema validates here in phase 1
+---
+
+<Base title={page?.meta?.title ?? 'Preview'} noindex>
+	<Page page={{ ...page, sections: page?.sections ?? [] }} />
+</Base>

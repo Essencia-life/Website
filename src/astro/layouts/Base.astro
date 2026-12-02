@@ -1,0 +1,43 @@
+---
+import '../../routes/(website)/layout.css';
+import logo from '$lib/assets/logo_tree.png';
+import logoSvg from '$lib/assets/logo_tree.svg';
+import font from '$lib/assets/fonts/Alegreya.woff2';
+import { titleSuffix } from '$lib/config';
+
+interface Props {
+	title: string;
+	description?: string;
+	noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+const isProduction = process.env.VERCEL_ENV === 'production';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{`${title} ${titleSuffix}`}</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+		<link rel="icon" href={logo.src ?? logo} />
+		<link rel="icon" href={logoSvg.src ?? logoSvg} type="image/svg+xml" sizes="any" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#e9e4d3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#060911" media="(prefers-color-scheme: dark)" />
+		{(!isProduction || noindex) && <meta name="robots" content="noindex,follow" />}
+	</head>
+	<body>
+		<main><slot /></main>
+	</body>
+</html>
+
+<style is:global>
+	/* native cross-document view transitions replace SvelteKit's onNavigate hook, no JS needed */
+	@view-transition {
+		navigation: auto;
+	}
+</style>

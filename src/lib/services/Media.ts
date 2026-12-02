@@ -13,13 +13,27 @@ const mediaFiles = new Map(
 	).map(([path, module]) => [path.match(pageRegExp)?.groups?.file, module.default])
 );
 
+// Set by the Astro preview endpoint (src/middleware.ts); Svelte components rendered by Astro have no context.
+function inCmsPreview(): boolean {
+	const store = (globalThis as { __cmsPreview?: { getStore(): boolean | undefined } }).__cmsPreview?.getStore();
+	if (store) return true;
+	try {
+		return getContext<boolean>('CmsPreview') ?? false;
+	} catch {
+		return false;
+	}
+}
+
 export class Media {
 	public static getFile(file: string) {
 		const mediaFile = mediaFiles.get(file) ?? mediaFiles.get(file.substring(1));
-		const isCmsPreview = getContext<boolean>('CmsPreview');
+		const isCmsPreview = inCmsPreview();
 
 		if (mediaFile) {
 			return mediaFile;
+		} else if (isCmsPreview && typeof Image === 'undefined') {
+			// Astro preview endpoint: pass unknown files (e.g. blob: URLs of unsaved uploads) through; the browser resolves them
+			return { img: { src: file, w: undefined, h: undefined } };
 		} else if (isCmsPreview) {
 			const img = new Image();
 			img.src = file;

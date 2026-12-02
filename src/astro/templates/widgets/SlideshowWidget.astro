@@ -1,0 +1,25 @@
+---
+import type { InferFieldsObject } from '$lib/types/cms-types';
+import type { slideshowWidgetField } from '$lib/components/templates/widgets/SlideshowWidget.svelte';
+import Slideshow from '$lib/components/molecules/Slideshow.svelte';
+import { Media } from '$lib/services/Media';
+
+interface Props {
+	widget: InferFieldsObject<typeof slideshowWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+// Resolve images here so the island receives plain data and never bundles the media index.
+const photos = widget.pictures.map(({ photo, caption }) => ({ photo: Media.getFile(photo), caption }));
+---
+
+<Slideshow
+	client:visible
+	photos={photos}
+	classes={{
+		gallery: 'rounded-2xl shadow-md',
+		figure: 'rounded-2xl',
+		caption: 'italic',
+		image: 'aspect-3/2'
+	}}
+/>

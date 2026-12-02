@@ -16,7 +16,12 @@
 	}
 
 	function srcsetVercel(src: string, widths: string | number[] = [], quality = 100) {
-		const isCmsPreview = getContext<boolean>('CmsPreview');
+		let isCmsPreview = false;
+		try {
+			isCmsPreview = getContext<boolean>('CmsPreview') ?? false;
+		} catch {
+			// rendered outside a Svelte component tree
+		}
 
 		if (typeof widths === 'string') {
 			widths = widths
@@ -24,6 +29,9 @@
 				.split(',')
 				.map((x) => +x) as number[];
 		}
+
+		// blob:, data: and remote URLs (CMS preview uploads) can't go through the Vercel image optimizer
+		if (!src.startsWith('/')) return undefined;
 
 		return widths
 			.slice()

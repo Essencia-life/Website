@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Media } from '$lib/services/Media';
+	import type { Picture } from 'vite-imagetools';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import { SvelteMap } from 'svelte/reactivity';
@@ -7,7 +7,8 @@
 	import Image from '$lib/components/atoms/Image.svelte';
 
 	export interface Photo {
-		photo: string;
+		// resolved on the server so the island doesn't ship the media index
+		photo: Picture;
 		caption?: string;
 	}
 
@@ -85,7 +86,7 @@
 				class="relative m-0 min-w-full snap-center snap-always overflow-hidden {classes.figure}"
 			>
 				<Image
-					src={Media.getFile(photo.photo)}
+					src={photo.photo}
 					alt={photo.caption ?? ''}
 					class="h-full max-w-full object-cover {classes.image}"
 				/>

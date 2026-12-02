@@ -37,6 +37,7 @@
 <script lang="ts">
 	import type { InferFieldsObject } from '$lib/types/cms-types';
 	import Slideshow from '$lib/components/molecules/Slideshow.svelte';
+	import { Media } from '$lib/services/Media';
 
 	interface Props {
 		widget: InferFieldsObject<typeof slideshowWidgetField.fields>;
@@ -46,7 +47,7 @@
 </script>
 
 <Slideshow
-	photos={widget.pictures}
+	photos={widget.pictures.map(({ photo, caption }) => ({ photo: Media.getFile(photo), caption }))}
 	classes={{
 		gallery: 'rounded-2xl shadow-md',
 		figure: 'rounded-2xl',

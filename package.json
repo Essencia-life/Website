@@ -4,9 +4,9 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
@@ -14,6 +14,8 @@
 		"lint": "prettier --check . && eslint ."
 	},
 	"devDependencies": {
+		"@astrojs/svelte": "^9.1.6",
+		"@astrojs/vercel": "^12.0.0",
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
 		"@googlemaps/js-api-loader": "^2.1.1",
@@ -30,7 +32,9 @@
 		"@types/react": "^19.3.0",
 		"altcha": "^3.2.2",
 		"altcha-lib": "^2.5.0",
+		"astro": "^7.4.14",
 		"autoprefixer": "^10.6.1",
+		"cookie": "^2.0.2",
 		"eslint": "^10.10.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.23.0",

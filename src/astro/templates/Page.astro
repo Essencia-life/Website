@@ -1,0 +1,39 @@
+---
+import type { InferCollectionType } from '$lib/types/cms-types';
+import type { pageCollection } from '$lib/components/templates/Page.svelte';
+import HeroSection, { heroSectionField } from '$lib/components/templates/sections/HeroSection.svelte';
+import PeopleSection, { peopleSectionField } from '$lib/components/templates/sections/PeopleSection.svelte';
+import FactsSection, { factsSectionField } from '$lib/components/templates/sections/FactsSection.svelte';
+import JoinUsColumnsSection, { joinUsColumnsSectionField } from '$lib/components/templates/sections/JoinUsColumnsSection.svelte';
+import HealingOffersSection, { healingOffersSectionField } from '$lib/components/templates/sections/HealingOffersSection.svelte';
+import { defaultSectionField } from '$lib/components/templates/sections/DefaultSection.svelte';
+import DefaultSection from './sections/DefaultSection.astro';
+
+interface Props {
+	page: InferCollectionType<typeof pageCollection>;
+}
+
+const { page } = Astro.props;
+const sections = page.sections ?? [];
+// Sections without islands stay static Svelte components (0 KB JS); only DefaultSection hosts islands, so it is .astro.
+---
+
+{
+	sections.map((section, index) => {
+		const props = { section, first: index === 0, last: index === sections.length - 1 };
+		switch (section.type) {
+			case heroSectionField.name:
+				return <HeroSection {...props} />;
+			case defaultSectionField.name:
+				return <DefaultSection {...props} />;
+			case peopleSectionField.name:
+				return <PeopleSection {...props} />;
+			case factsSectionField.name:
+				return <FactsSection {...props} />;
+			case joinUsColumnsSectionField.name:
+				return <JoinUsColumnsSection {...props} />;
+			case healingOffersSectionField.name:
+				return <HealingOffersSection {...props} />;
+		}
+	})
+}
