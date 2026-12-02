@@ -2,6 +2,7 @@
 import type { InferFieldsObject } from '#lib/types/cms-types';
 import type { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
 import Slideshow from '#lib/components/molecules/Slideshow.svelte';
+import Image from '#lib/components/atoms/Image.svelte';
 import { Media } from '#lib/services/Media';
 
 interface Props {
@@ -11,15 +12,101 @@ interface Props {
 const { widget } = Astro.props;
 // Resolve images here so the island receives plain data and never bundles the media index.
 const photos = widget.pictures.map(({ photo, caption }) => ({ photo: Media.getFile(photo), caption }));
+// the feature the CSS-only variant needs; the island hydrates only without it
+const feature = 'scroll-marker-group: after';
 ---
 
-<Slideshow
-	client:visible
-	photos={photos}
-	classes={{
-		gallery: 'rounded-2xl shadow-md',
-		figure: 'rounded-2xl',
-		caption: 'italic',
-		image: 'aspect-3/2'
-	}}
-/>
+<!-- CSS-only variant: scroll markers and scroll buttons need no JS -->
+<div class="css-slideshow">
+	<div class="gallery flex snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden rounded-2xl shadow-md">
+		{
+			photos.map(({ photo, caption }) => (
+				<figure class="relative m-0 min-w-full snap-center snap-always overflow-hidden rounded-2xl">
+					<Image src={photo} alt={caption ?? ''} loading="lazy" class="h-full max-w-full object-cover aspect-3/2" />
+					{caption && (
+						<figcaption class="absolute inset-0 top-auto bg-linear-to-t from-black/95 to-black/0 p-4 pt-12 italic">{caption}</figcaption>
+					)}
+				</figure>
+			))
+		}
+	</div>
+</div>
+
+<!-- fallback island for browsers without scroll markers -->
+<div class="js-slideshow">
+	<Slideshow
+		client:unsupported={feature}
+		photos={photos}
+		classes={{ gallery: 'rounded-2xl shadow-md', figure: 'rounded-2xl', caption: 'italic', image: 'aspect-3/2' }}
+	/>
+</div>
+
+<style>
+	@supports not (scroll-marker-group: after) {
+		.css-slideshow {
+			display: none;
+		}
+	}
+
+	@supports (scroll-marker-group: after) {
+		.js-slideshow {
+			display: none;
+		}
+
+		.css-slideshow {
+			position: relative;
+		}
+
+		.gallery {
+			scroll-marker-group: after;
+			scrollbar-width: none;
+		}
+
+		.gallery::scroll-marker-group {
+			display: flex;
+			justify-content: center;
+			gap: 0.5rem;
+			padding: 0.75rem;
+		}
+
+		figure::scroll-marker {
+			content: '';
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: 100%;
+			background: color-mix(in oklab, var(--color-stone-900) 25%, transparent);
+		}
+
+		figure::scroll-marker:target-current {
+			background: color-mix(in oklab, var(--color-stone-900) 70%, transparent);
+		}
+
+		.gallery::scroll-button(left),
+		.gallery::scroll-button(right) {
+			position: absolute;
+			top: 50%;
+			translate: 0 -50%;
+			font-size: 3rem;
+			line-height: 1;
+			color: #fff;
+			background: none;
+			border: 0;
+			cursor: pointer;
+			filter: drop-shadow(var(--color-shadow) 0 0 0.25rem);
+		}
+
+		.gallery::scroll-button(left) {
+			content: '‹' / 'Previous photo';
+			left: 0.5rem;
+		}
+
+		.gallery::scroll-button(right) {
+			content: '›' / 'Next photo';
+			right: 0.5rem;
+		}
+
+		.gallery::scroll-button(*):disabled {
+			opacity: 0.3;
+		}
+	}
+</style>

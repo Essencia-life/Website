@@ -12,7 +12,16 @@ const shim = (name) => fileURLToPath(new URL(`./src/astro/shims/${name}.ts`, imp
 export default defineConfig({
 	// canonical URLs and the GoFundMe UTM host come from here
 	site: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined,
-	integrations: [svelte()],
+	integrations: [
+		svelte(),
+		{
+			name: 'client-unsupported',
+			hooks: {
+				'astro:config:setup': ({ addClientDirective }) =>
+					addClientDirective({ name: 'unsupported', entrypoint: './src/astro/client-unsupported.js' })
+			}
+		}
+	],
 	adapter: vercel({
 		imagesConfig: {
 			sizes: [480, 768, 1024, 1920, 2560, 3840],
