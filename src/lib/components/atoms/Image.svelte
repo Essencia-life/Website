@@ -2,7 +2,7 @@
 	import type { HTMLImgAttributes } from 'svelte/elements';
 	import type { Picture } from 'vite-imagetools';
 	import { dev } from '$app/environment';
-	import { getContext } from 'svelte';
+	import { isCmsPreview } from '$lib/services/cmsPreview';
 
 	interface Props extends Omit<HTMLImgAttributes, 'src'> {
 		src: Picture;
@@ -16,12 +16,7 @@
 	}
 
 	function srcsetVercel(src: string, widths: string | number[] = [], quality = 100) {
-		let isCmsPreview = false;
-		try {
-			isCmsPreview = getContext<boolean>('CmsPreview') ?? false;
-		} catch {
-			// rendered outside a Svelte component tree
-		}
+		const inPreview = isCmsPreview();
 
 		if (typeof widths === 'string') {
 			widths = widths
@@ -38,7 +33,7 @@
 			.sort((a, b) => a - b)
 			.map((width) => {
 				let vercelUrl = `/_vercel/image?url=${encodeURIComponent(src.startsWith('/') ? src : new URL(src).pathname)}&w=${width}&q=${quality}`;
-				if (dev || isCmsPreview) vercelUrl = `${src}#${vercelUrl}`;
+				if (dev || inPreview) vercelUrl = `${src}#${vercelUrl}`;
 				return `${vercelUrl} ${width}w`;
 			})
 			.join(', ')

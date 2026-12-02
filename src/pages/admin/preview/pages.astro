@@ -8,6 +8,18 @@ export const prerender = false;
 if (Astro.request.method !== 'POST') {
 	return new Response('Method Not Allowed', { status: 405 });
 }
+// Only the CMS's own fetch() may use this: blocks cross-site form posts and navigations that would
+// render attacker-supplied content under our domain (phishing). Missing headers fail closed.
+const headers = Astro.request.headers;
+if (
+	headers.get('sec-fetch-site') !== 'same-origin' ||
+	headers.get('sec-fetch-dest') !== 'empty' ||
+	!headers.get('content-type')?.startsWith('application/json')
+) {
+	return new Response('Forbidden', { status: 403 });
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
 const length = Number(Astro.request.headers.get('content-length') ?? 0);
 if (length > 1_000_000) {
 	return new Response('Payload Too Large', { status: 413 });

@@ -35,5 +35,6 @@
 	<meta name="twitter:image" content={schema.image} />
 
 	<!-- JSON-LD (https://json-ld.org/) -->
-	{@html `<script type="application/ld+json">${JSON.stringify(ldJson)}</script>`}
+	<!-- escape < so content can't close the script tag (XSS) -->
+	{@html `<script type="application/ld+json">${JSON.stringify(ldJson).replaceAll('<', '\\u003c')}</script>`}
 </svelte:head>
