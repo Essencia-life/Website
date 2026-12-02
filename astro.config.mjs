@@ -10,6 +10,8 @@ const shim = (name) => fileURLToPath(new URL(`./src/astro/shims/${name}.ts`, imp
 
 // shortcut: legacy redirects from hooks.server.ts are not ported yet, add them under `redirects` in phase 4
 export default defineConfig({
+	// canonical URLs and the GoFundMe UTM host come from here
+	site: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined,
 	integrations: [svelte()],
 	adapter: vercel({
 		imagesConfig: {

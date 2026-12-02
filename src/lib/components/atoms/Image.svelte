@@ -8,7 +8,6 @@
 		src: Picture;
 		widths?: string | number[];
 		quality?: number;
-		preload?: boolean;
 	}
 
 	function lqipToBackground(lqip) {
@@ -44,7 +43,6 @@
 		widths = [480, 768, 1024, 1920, 2560, 3840],
 		width,
 		height,
-		preload,
 		quality = 85,
 		sizes = '(width >= 40rem) 50vw, 100vw',
 		...restProps
@@ -55,12 +53,6 @@
 	const srcset = $derived(img?.src && srcsetVercel(img.src, widths, quality));
 	const background = $derived(img?.lqip && lqipToBackground(img.lqip));
 </script>
-
-<svelte:head>
-	{#if preload}
-		<link as="image" rel="preload" fetchpriority="high" imagesizes={sizes} imagesrcset={srcset} />
-	{/if}
-</svelte:head>
 
 <img
 	width={width || img?.w}

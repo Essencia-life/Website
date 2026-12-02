@@ -1,0 +1,66 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { tallyFormWidgetField } from '#lib/cms/widgets/TallyFormWidget';
+
+interface Props {
+	widget: InferFieldsObject<typeof tallyFormWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+const src = `https://tally.so/embed/${widget.id}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+---
+
+<div class="form secondary mt-6 mb-12 rounded-2xl p-2">
+	<iframe data-tally-src={src} loading="lazy" title={widget.title}></iframe>
+</div>
+
+<script>
+	// Load Tally's embed script only when a form is close to the viewport; it then sets each iframe's src.
+	declare const Tally: { loadEmbeds(): void } | undefined;
+	const scriptSrc = 'https://tally.so/widgets/embed.js';
+
+	function loadEmbeds() {
+		if (typeof Tally !== 'undefined') return Tally.loadEmbeds();
+		if (document.querySelector(`script[src="${scriptSrc}"]`)) return;
+		const script = document.createElement('script');
+		script.src = scriptSrc;
+		script.onload = script.onerror = () => {
+			if (typeof Tally !== 'undefined') Tally.loadEmbeds();
+			else document.querySelectorAll<HTMLIFrameElement>('iframe[data-tally-src]:not([src])').forEach((el) => (el.src = el.dataset.tallySrc!));
+		};
+		document.body.append(script);
+	}
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			if (!entries.some((entry) => entry.isIntersecting)) return;
+			observer.disconnect();
+			loadEmbeds();
+		},
+		{ rootMargin: '400px' }
+	);
+	document.querySelectorAll('iframe[data-tally-src]').forEach((el) => observer.observe(el));
+</script>
+
+<style>
+	.secondary {
+		/* light panel in both themes, the embedded Tally form is light only */
+		background: var(--color-parchment);
+	}
+
+	iframe {
+		/* the Tally form is designed light: keep it light (text and inputs) even in dark mode */
+		color-scheme: light;
+		border-radius: 1rem;
+		border: 0;
+		width: 100%;
+		height: 1000px;
+	}
+
+	/* tone the light panel down at night: it blends into the dark page */
+	@media (prefers-color-scheme: dark) {
+		.secondary {
+			opacity: 0.8;
+		}
+	}
+</style>

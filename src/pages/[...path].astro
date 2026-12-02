@@ -1,8 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import Base from '../astro/layouts/Base.astro';
-import Page from '../astro/templates/Page.astro';
+import Base from '../layouts/Base.astro';
+import Page from '#lib/components/templates/Page.astro';
 import Header from '#lib/components/templates/Header.svelte';
 import Footer from '#lib/components/templates/Footer.svelte';
 import type { InferCollectionType } from '#lib/types/cms-types';

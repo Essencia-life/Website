@@ -115,6 +115,13 @@
 		box-sizing: border-box;
 	}
 
+	/* smooth anchor jumps without JS (replaces the hero's scrollToAnchor handler) */
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
 	body {
 		overflow-x: hidden;
 	}
