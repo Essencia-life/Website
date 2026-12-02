@@ -8,13 +8,13 @@ import {
 	buildEventDraft,
 	downloadImage,
 	isTallyPayload
-} from '$lib/server/tallyEvent';
+} from '#lib/server/tallyEvent';
 import {
 	createEventPullRequest,
 	hasPullRequestFor,
 	loadRepoState
-} from '$lib/server/githubPullRequest';
-import { redis } from '$lib/server/redis';
+} from '#lib/server/githubPullRequest';
+import { redis } from '#lib/server/redis';
 
 /**
  * Webhook for the Tally form "Add event/retreat to Website".

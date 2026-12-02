@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 	import SiAirbnb from '@icons-pack/svelte-simple-icons/icons/SiAirbnb';
 	import SiGooglemaps from '@icons-pack/svelte-simple-icons/icons/SiGooglemaps';
 

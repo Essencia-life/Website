@@ -5,9 +5,9 @@ import { error, fail } from '@sveltejs/kit';
 import { topicMap } from './contact-topics';
 import { constants } from 'http2';
 import { isValidEmail, isValidName, isValidPhoneOrEmpty } from './validation.utils';
-import { altcha } from '$lib/server/altcha';
-import { enableAltcha, enableAltchaFallback } from '$lib/server/flags';
-import { PageCollectionNotFound, Pages } from '$lib/server/Pages';
+import { altcha } from '#lib/server/altcha';
+import { enableAltcha, enableAltchaFallback } from '#lib/server/flags';
+import { PageCollectionNotFound, Pages } from '#lib/server/Pages';
 
 export const prerender = false;
 

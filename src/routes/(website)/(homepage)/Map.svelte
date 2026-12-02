@@ -14,7 +14,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import { importLibrary } from '@googlemaps/js-api-loader';
-	import { LatLng } from '$lib/utils/latlng';
+	import { LatLng } from '#lib/utils/latlng';
 
 	let mapRef: google.maps.MapElement;
 	let observer: IntersectionObserver;

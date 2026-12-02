@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
-	import Header from '$lib/components/templates/Header.svelte';
-	import Footer from '$lib/components/templates/Footer.svelte';
+	import Header from '#lib/components/templates/Header.svelte';
+	import Footer from '#lib/components/templates/Footer.svelte';
 
 	let { children }: LayoutProps = $props();
 </script>

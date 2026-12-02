@@ -1,50 +1,9 @@
-<script lang="ts" module>
-	import { browser } from '$app/environment';
-	import { setOptions } from '@googlemaps/js-api-loader';
-
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const mapWidgetField = {
-		name: 'map',
-		label: 'Map',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return mapWidgetField.name;
-				}
-			},
-			{
-				name: 'marker',
-				label: 'Marker',
-				widget: 'map',
-				type: 'Point'
-			},
-			{
-				name: 'placeId',
-				label: 'Google Maps Place ID',
-				widget: 'string',
-				required: false
-			},
-		] as const
-	} satisfies ObjectField;
-
-	if (browser) {
-		setOptions({
-			key: 'AIzaSyDGHnHScGXo1BsjYXxfvpHOvTij4VKROHY',
-			v: 'quarterly',
-			language: 'en'
-		});
-	}
-</script>
-
 <script lang="ts">
+	import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
 	import { onDestroy, onMount } from 'svelte';
 	import { importLibrary } from '@googlemaps/js-api-loader';
-	import { LatLng } from '$lib/utils/latlng';
-	import type { InferFieldsObject } from '$lib/types/cms-types';
+	import { LatLng } from '#lib/utils/latlng';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 
 	interface Props {
 		widget: InferFieldsObject<typeof mapWidgetField.fields>;

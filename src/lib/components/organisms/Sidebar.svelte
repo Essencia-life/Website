@@ -3,8 +3,8 @@
 	import { fly } from 'svelte/transition';
 	import Navigation from '../molecules/Navigation.svelte';
 	import X from '@lucide/svelte/icons/x';
-	import type { OverlayRef } from '$lib/overlays.svelte';
-	import logo from '$lib/assets/logo.svg';
+	import type { OverlayRef } from '#lib/overlays.svelte';
+	import logo from '#lib/assets/logo.svg';
 
 	interface Props {
 		overlayRef: OverlayRef<any>;

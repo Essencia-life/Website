@@ -1,65 +1,9 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const heroSectionField = {
-		name: 'hero',
-		label: 'Hero Section',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return heroSectionField.name;
-				}
-			},
-			{
-				name: 'supline',
-				label: 'Superline',
-				hint: 'Is part of the headline but displayed above',
-			},
-			{
-				name: 'headline',
-				label: 'Headline'
-			},
-			{
-				name: 'content',
-				label: 'Content',
-				widget: 'richtext'
-			},
-			{
-				name: 'backgroundImage',
-				label: 'Background image',
-				hint: 'Choose horizontal image. It will be stretched to cover to whole section and display behind an overlay',
-				widget: 'image',
-				choose_url: false,
-				required: false,
-			},
-			{
-				name: 'button',
-				label: 'CTA button',
-				widget: 'object',
-				required: false,
-				fields: [
-					{
-						name: 'label',
-						label: 'Label'
-					},
-					{
-						name: 'link',
-						label: 'Link'
-					}
-				] as const
-			}
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
+	import { heroSectionField } from '#lib/cms/sections/HeroSection';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 	import Markdown from '../../molecules/Markdown.svelte';
-	import Image from '$lib/components/atoms/Image.svelte';
-	import { Media } from '$lib/services/Media.ts';
+	import Image from '#lib/components/atoms/Image.svelte';
+	import { Media } from '#lib/services/Media.ts';
 
 	interface Props {
 		section: InferFieldsObject<typeof heroSectionField.fields>;

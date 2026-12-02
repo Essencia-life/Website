@@ -1,12 +1,12 @@
 <script lang="ts">
-	import homeData from '$lib/content/home.json';
+	import homeData from '#lib/content/home.json';
 
-	import { Media } from '$lib/services/Media';
+	import { Media } from '#lib/services/Media';
 
-	import SEO from '$lib/components/atoms/SEO.svelte';
-	import Header from '$lib/components/templates/Header.svelte';
-	import Footer from '$lib/components/templates/Footer.svelte';
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import SEO from '#lib/components/atoms/SEO.svelte';
+	import Header from '#lib/components/templates/Header.svelte';
+	import Footer from '#lib/components/templates/Footer.svelte';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 
 	import Hero from './Hero.svelte';
 	import Events from './Events.svelte';
@@ -17,7 +17,7 @@
 	import type { Snapshot } from '@sveltejs/kit';
 	import type { Attachment } from 'svelte/attachments';
 	import type { PageData } from './$types';
-	import Image from '$lib/components/atoms/Image.svelte';
+	import Image from '#lib/components/atoms/Image.svelte';
 
 	const { data }: PageData = $props();
 

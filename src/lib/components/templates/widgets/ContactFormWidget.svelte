@@ -1,51 +1,13 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const contactFormWidgetField = {
-		name: 'contactForm',
-		label: 'Contact Form',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return contactFormWidgetField.name;
-				}
-			},
-			{
-				name: 'image',
-				label: 'Image',
-				widget: 'image'
-			},
-			{
-				name: 'caption',
-				label: 'Caption',
-				widget: 'string'
-			},
-			{
-				name: 'successMessage',
-				label: 'Success message',
-				widget: 'richtext'
-			},
-			{
-				name: 'errorMessage',
-				label: 'Error message',
-				widget: 'richtext'
-			},
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
+	import { contactFormWidgetField } from '#lib/cms/widgets/ContactFormWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 	import { enhance } from '$app/forms';
-	import FormField from '$lib/components/molecules/FormField.svelte';
-	import { Media } from '$lib/services/Media';
-	import Image from '$lib/components/atoms/Image.svelte';
+	import FormField from '#lib/components/molecules/FormField.svelte';
+	import { Media } from '#lib/services/Media';
+	import Image from '#lib/components/atoms/Image.svelte';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 
 	interface Props {
 		widget: InferFieldsObject<typeof contactFormWidgetField.fields>;

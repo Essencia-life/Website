@@ -25,7 +25,6 @@ export default defineConfig({
 		resolve: {
 			// shortcut: SvelteKit modules are shimmed so the existing Svelte components render unchanged; drop once they no longer import $app/* or $env/*
 			alias: {
-				$lib: fileURLToPath(new URL('./src/lib', import.meta.url)),
 				'$app/environment': shim('app-environment'),
 				'$app/state': shim('app-state'),
 				'$app/navigation': shim('app-navigation'),

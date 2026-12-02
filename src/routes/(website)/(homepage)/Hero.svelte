@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import homeData from '$lib/content/home.json';
-	import heroVideoPoster from '$lib/assets/media/hero_fallback_inline.jpg?inline';
+	import homeData from '#lib/content/home.json';
+	import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 
 	interface Props {
 		visibilityChange(visible: boolean): void;

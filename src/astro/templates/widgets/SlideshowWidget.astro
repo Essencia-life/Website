@@ -1,8 +1,8 @@
 ---
-import type { InferFieldsObject } from '$lib/types/cms-types';
-import type { slideshowWidgetField } from '$lib/components/templates/widgets/SlideshowWidget.svelte';
-import Slideshow from '$lib/components/molecules/Slideshow.svelte';
-import { Media } from '$lib/services/Media';
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
+import Slideshow from '#lib/components/molecules/Slideshow.svelte';
+import { Media } from '#lib/services/Media';
 
 interface Props {
 	widget: InferFieldsObject<typeof slideshowWidgetField.fields>;

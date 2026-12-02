@@ -1,52 +1,7 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const factsSectionField = {
-		name: 'facts-section',
-		label: 'Facts Section',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return factsSectionField.name;
-				}
-			},
-			{
-				name: 'facts',
-				label: 'Facts',
-				label_singular: 'Fact',
-				widget: 'list',
-				min: 2,
-				fields: [
-					{
-						name: 'title',
-						label: 'Title',
-					},
-					{
-						name: 'suffix',
-						label: 'Suffix',
-						required: false
-					},
-					{
-						name: 'subtitle',
-						label: 'Subtitle'
-					}
-				]
-			},
-			{
-				name: 'content',
-				label: 'Content',
-				widget: 'richtext'
-			}
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import { factsSectionField } from '#lib/cms/sections/FactsSection';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 
 	interface Props {
 		section: InferFieldsObject<typeof factsSectionField.fields>;

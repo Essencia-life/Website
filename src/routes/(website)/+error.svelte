@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import Footer from '$lib/components/templates/Footer.svelte';
-	import Header from '$lib/components/templates/Header.svelte';
-	import { titleSuffix } from '$lib/config';
+	import Footer from '#lib/components/templates/Footer.svelte';
+	import Header from '#lib/components/templates/Header.svelte';
+	import { titleSuffix } from '#lib/config';
 </script>
 
 <svelte:head>

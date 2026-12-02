@@ -1,6 +1,6 @@
 import { env } from '$env/dynamic/private';
 import type { Config } from '@sveltejs/adapter-vercel';
-import { Events } from '$lib/server/Events';
+import { Events } from '#lib/server/Events';
 import type { PageServerLoad } from './$types';
 
 export const prerender = false;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { titleSuffix } from '$lib/config.js';
+	import { titleSuffix } from '#lib/config.js';
 	import type { WebPage, WebSite, Event, WithContext } from 'schema-dts';
 
 	interface Props {

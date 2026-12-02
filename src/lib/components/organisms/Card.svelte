@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Media } from '$lib/services/Media';
+	import { Media } from '#lib/services/Media';
 	import type { Snippet } from 'svelte';
-	import Image from '$lib/components/atoms/Image.svelte';
+	import Image from '#lib/components/atoms/Image.svelte';
 
 	interface Props {
 		image?: string;

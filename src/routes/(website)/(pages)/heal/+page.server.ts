@@ -1,7 +1,7 @@
 import type { Config } from '@sveltejs/adapter-vercel';
 import { error } from '@sveltejs/kit';
 import { constants } from 'node:http2';
-import { PageCollectionNotFound, Pages } from '$lib/server/Pages';
+import { PageCollectionNotFound, Pages } from '#lib/server/Pages';
 import type {PageServerLoad} from './$types';
 import { env } from '$env/dynamic/private';
 

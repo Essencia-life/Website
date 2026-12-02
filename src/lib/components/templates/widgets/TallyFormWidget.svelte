@@ -1,31 +1,7 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const tallyFormWidgetField = {
-		name: 'tally-form',
-		label: 'Tally Form',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				default: 'tally-form'
-			},
-			{
-				name: 'id',
-				label: 'Form ID'
-			},
-			{
-				name: 'title',
-				label: 'Title'
-			}
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
-	import TallyForm from '$lib/components/organisms/TallyForm.svelte';
+	import { tallyFormWidgetField } from '#lib/cms/widgets/TallyFormWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import TallyForm from '#lib/components/organisms/TallyForm.svelte';
 
 	interface Props {
 		widget: InferFieldsObject<typeof tallyFormWidgetField.fields>;

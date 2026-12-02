@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Overlays } from '$lib/overlays.svelte';
+	import { Overlays } from '#lib/overlays.svelte';
 	import { setContext } from 'svelte';
 	import { fade } from 'svelte/transition';
 

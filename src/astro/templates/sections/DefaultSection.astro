@@ -1,21 +1,35 @@
 ---
-import type { InferFieldsObject } from '$lib/types/cms-types';
-import { defaultSectionField } from '$lib/components/templates/sections/DefaultSection.svelte';
-import ContentWidget, { contentWidgetField } from '$lib/components/templates/widgets/ContentWidget.svelte';
-import CardGridWidget, { cardGridWidgetField } from '$lib/components/templates/widgets/CardGridWidget.svelte';
-import GalleryGridWidget, { galleryGridWidgetField } from '$lib/components/templates/widgets/GalleryGridWidget.svelte';
-import YouTubeVideoWidget, { youtubeVideoWidgetField } from '$lib/components/templates/widgets/YouTubeVideoWidget.svelte';
-import StepsWidget, { stepsWidgetField } from '$lib/components/templates/widgets/StepsWidget.svelte';
-import TallyFormWidget, { tallyFormWidgetField } from '$lib/components/templates/widgets/TallyFormWidget.svelte';
-import ColumnsWidget, { columnsWidgetField } from '$lib/components/templates/widgets/ColumnsWidget.svelte';
-import InstagramProfileWidget, { instagramProfileWidgetField } from '$lib/components/templates/widgets/InstagramProfileWidget.svelte';
-import PriceTableWidget, { priceTableWidgetField } from '$lib/components/templates/widgets/PriceTableWidget.svelte';
-import GofundmeWidget, { gofundmeWidgetField } from '$lib/components/templates/widgets/GofundmeWidget.svelte';
-import DonorboxWidget, { donorboxWidgetField } from '$lib/components/templates/widgets/DonorboxWidget.svelte';
-import MembershipSubscriptions, { membershipSubscriptionsWidgetField } from '$lib/components/templates/widgets/MembershipSubscriptions.svelte';
-import ContactFormWidget, { contactFormWidgetField } from '$lib/components/templates/widgets/ContactFormWidget.svelte';
-import MapWidget, { mapWidgetField } from '$lib/components/templates/widgets/MapWidget.svelte';
-import { slideshowWidgetField } from '$lib/components/templates/widgets/SlideshowWidget.svelte';
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
+import ContentWidget from '#lib/components/templates/widgets/ContentWidget.svelte';
+import { contentWidgetField } from '#lib/cms/widgets/ContentWidget';
+import CardGridWidget from '#lib/components/templates/widgets/CardGridWidget.svelte';
+import { cardGridWidgetField } from '#lib/cms/widgets/CardGridWidget';
+import GalleryGridWidget from '#lib/components/templates/widgets/GalleryGridWidget.svelte';
+import { galleryGridWidgetField } from '#lib/cms/widgets/GalleryGridWidget';
+import YouTubeVideoWidget from '#lib/components/templates/widgets/YouTubeVideoWidget.svelte';
+import { youtubeVideoWidgetField } from '#lib/cms/widgets/YouTubeVideoWidget';
+import StepsWidget from '#lib/components/templates/widgets/StepsWidget.svelte';
+import { stepsWidgetField } from '#lib/cms/widgets/StepsWidget';
+import TallyFormWidget from '#lib/components/templates/widgets/TallyFormWidget.svelte';
+import { tallyFormWidgetField } from '#lib/cms/widgets/TallyFormWidget';
+import ColumnsWidget from '#lib/components/templates/widgets/ColumnsWidget.svelte';
+import { columnsWidgetField } from '#lib/cms/widgets/ColumnsWidget';
+import InstagramProfileWidget from '#lib/components/templates/widgets/InstagramProfileWidget.svelte';
+import { instagramProfileWidgetField } from '#lib/cms/widgets/InstagramProfileWidget';
+import PriceTableWidget from '#lib/components/templates/widgets/PriceTableWidget.svelte';
+import { priceTableWidgetField } from '#lib/cms/widgets/PriceTableWidget';
+import GofundmeWidget from '#lib/components/templates/widgets/GofundmeWidget.svelte';
+import { gofundmeWidgetField } from '#lib/cms/widgets/GofundmeWidget';
+import DonorboxWidget from '#lib/components/templates/widgets/DonorboxWidget.svelte';
+import { donorboxWidgetField } from '#lib/cms/widgets/DonorboxWidget';
+import MembershipSubscriptions from '#lib/components/templates/widgets/MembershipSubscriptions.svelte';
+import { membershipSubscriptionsWidgetField } from '#lib/cms/widgets/MembershipSubscriptions';
+import ContactFormWidget from '#lib/components/templates/widgets/ContactFormWidget.svelte';
+import { contactFormWidgetField } from '#lib/cms/widgets/ContactFormWidget';
+import MapWidget from '#lib/components/templates/widgets/MapWidget.svelte';
+import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
+import { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
 import SlideshowWidget from '../widgets/SlideshowWidget.astro';
 
 interface Props {
@@ -26,9 +40,10 @@ interface Props {
 
 const { section, first, last } = Astro.props;
 const settings = section.settings;
+// shortcut: widget union has no common `settings` in the CMS types, so it is read loosely like the old Svelte version
+const widgets: any[] = section.widget ?? [];
 
 const classes: string[] = [];
-if (settings?.textCenter) classes.push('text-center');
 if (settings?.variant === 'secondary') classes.push('bg-stone-100');
 else if (settings?.variant === 'dark') classes.push('dark');
 if (settings?.spacing === 'top') classes.push('pt-16');
@@ -39,7 +54,7 @@ else classes.push('py-16', ...(last ? ['pb-50'] : []));
 <section id={section.id} class={classes.join(' ')}>
 	<div class:list={['page-content grid items-center gap-12', { 'md:grid-cols-2': settings?.layout?.startsWith('column') }]}>
 		{
-			section.widget.map((widget) => (
+			widgets.map((widget) => (
 				<div class:list={{ 'text-center': widget.settings?.textCenter }}>
 					{widget.type === contentWidgetField.name && <ContentWidget widget={widget} first={first} />}
 					{widget.type === cardGridWidgetField.name && <CardGridWidget widget={widget} />}

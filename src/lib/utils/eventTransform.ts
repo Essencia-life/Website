@@ -1,7 +1,7 @@
-import type { Event } from '$lib/server/Events';
-import { RRule } from 'rrule';
-import type { InferCollectionType } from '$lib/types/cms-types';
-import { eventCollection } from '$lib/components/templates/Event.svelte';
+import type { Event } from '#lib/server/Events';
+import { RRule, type Options } from 'rrule';
+import type { InferCollectionType } from '#lib/types/cms-types';
+import { eventCollection } from '#lib/cms/Event';
 
 type EventRaw = InferCollectionType<typeof eventCollection>;
 
@@ -36,10 +36,10 @@ function fromFloating(f: Date): Date {
 export function transformEvent([slug, event]: [string, EventRaw]): Event {
 	let start = new Date(event.start);
 	let end = new Date(event.end);
-	let frequency;
+	let frequency: string | undefined;
 
 	if (event.recurrence) {
-		const recurrenceOptions = Object.fromEntries(
+		const recurrenceOptions: Record<string, unknown> = Object.fromEntries(
 			Object.entries(event.recurrence).filter(
 				([, value]) =>
 					value !== null && value !== '' && (!Array.isArray(value) || value.length > 0)
@@ -54,7 +54,7 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 
 		const rrule = new RRule({
 			dtstart: toFloating(end),
-			...recurrenceOptions
+			...(recurrenceOptions as Partial<Options>)
 		});
 
 		const next = rrule.after(toFloating(new Date(Date.now() - duration)), true);

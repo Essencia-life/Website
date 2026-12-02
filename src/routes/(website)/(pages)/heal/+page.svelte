@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Page from '$lib/components/templates/Page.svelte';
+	import Page from '#lib/components/templates/Page.svelte';
 	import type { PageProps } from './$types';
 
 	const { data }: PageProps = $props();

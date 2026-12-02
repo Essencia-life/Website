@@ -1,7 +1,7 @@
 import { create, deriveHmacKeySecret, randomInt, CappedMap } from 'altcha-lib/frameworks/sveltekit';
 import { deriveKey } from 'altcha-lib/algorithms/pbkdf2';
 import { env } from '$env/dynamic/private';
-import { redis } from '$lib/server/redis';
+import { redis } from '#lib/server/redis';
 import ms from 'ms';
 
 const expiresIn = ms('10m');

@@ -1,33 +1,6 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const gofundmeWidgetField = {
-		name: 'gofundme',
-		label: 'Gofundme',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return gofundmeWidgetField.name;
-				}
-			},
-			{
-				name: 'projects',
-				label: 'Project Links',
-				widget: 'list',
-				field: {
-					name: 'link',
-					label: 'Gofundme Link',
-				}
-			},
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
+	import { gofundmeWidgetField } from '#lib/cms/widgets/GofundmeWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 	import { page } from '$app/state';
 
 	interface Props {

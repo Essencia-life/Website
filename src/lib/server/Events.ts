@@ -1,6 +1,6 @@
-import type { InferCollectionType } from '$lib/types/cms-types';
-import { eventCollection } from '$lib/components/templates/Event.svelte';
-import { transformEvent } from '$lib/utils/eventTransform';
+import type { InferCollectionType } from '#lib/types/cms-types';
+import { eventCollection } from '#lib/cms/Event';
+import { transformEvent } from '#lib/utils/eventTransform';
 
 type EventRaw = InferCollectionType<typeof eventCollection>;
 
@@ -9,14 +9,14 @@ export interface Event extends Omit<EventRaw, 'type' | 'start' | 'end' | 'recurr
 	type: 'event' | 'retreat';
 	start: Date;
 	end: Date;
-	frequency: string;
+	frequency?: string;
 }
 
 const eventRegExp = new RegExp('/src/lib/content/events/(?<slug>[a-zA-Z0-9-]+)\\.json');
 
 const eventsRaw = new Map(
 	Object.entries(
-		import.meta.glob<{ default: EventRaw }>('$lib/content/events/*.json', { eager: true })
+		import.meta.glob<{ default: EventRaw }>('#lib/content/events/*.json', { eager: true })
 	).map(([path, module]) => {
 		return [path.match(eventRegExp)!.groups!.slug, module.default];
 	})

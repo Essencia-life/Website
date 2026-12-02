@@ -3,7 +3,7 @@
 	import SiInstagram from '@icons-pack/svelte-simple-icons/icons/SiInstagram';
 	import SiTelegram from '@icons-pack/svelte-simple-icons/icons/SiTelegram';
 	import SiYoutube from '@icons-pack/svelte-simple-icons/icons/SiYoutube';
-	import socialMediaData from '$lib/content/social-media.json';
+	import socialMediaData from '#lib/content/social-media.json';
 
 	interface Props {
 		platforms: string[];

@@ -1,6 +1,6 @@
 import { Component, type ComponentType } from 'react';
 import type { CustomPreviewTemplateProps } from '@sveltia/cms';
-import { extractEntryData } from '../routes/admin/sveltePreviewMapper.svelte';
+import { extractEntryData } from './sveltePreviewMapper.svelte';
 
 const MARKER = 'data-astro-preview';
 

@@ -1,5 +1,5 @@
 import type { EntryGenerator, PageServerLoad } from './$types';
-import { PageCollectionNotFound, Pages } from '$lib/server/Pages';
+import { PageCollectionNotFound, Pages } from '#lib/server/Pages';
 import { error } from '@sveltejs/kit';
 import { constants } from 'node:http2';
 

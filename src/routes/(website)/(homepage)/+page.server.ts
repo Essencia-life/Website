@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { Events } from '$lib/server/Events';
+import { Events } from '#lib/server/Events';
 
 export const prerender = false;
 

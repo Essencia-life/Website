@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { Event } from '$lib/server/Events';
-	import { Media } from '$lib/services/Media';
+	import type { Event } from '#lib/server/Events';
+	import { Media } from '#lib/services/Media';
 	import { page } from '$app/state';
-	import { eventCoverTransitionName, storeLinkUrlInPageState } from '$lib/utils/eventCoverTransition.svelte';
-	import EventRibbon from '$lib/components/atoms/EventRibbon.svelte';
+	import { eventCoverTransitionName, storeLinkUrlInPageState } from '#lib/utils/eventCoverTransition.svelte';
+	import EventRibbon from '#lib/components/atoms/EventRibbon.svelte';
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import type { PageProps } from './$types';
 	import { goto } from '$app/navigation';
-	import Image from '$lib/components/atoms/Image.svelte';
-	import Card from '$lib/components/organisms/Card.svelte';
+	import Image from '#lib/components/atoms/Image.svelte';
+	import Card from '#lib/components/organisms/Card.svelte';
 
 	let filter = $derived(page.url.searchParams.get('filter'));
 

@@ -1,16 +1,16 @@
 <script lang="ts">
 	import ms from 'ms';
-	import type { Event } from '$lib/server/Events';
-	import { Media } from '$lib/services/Media';
+	import type { Event } from '#lib/server/Events';
+	import { Media } from '#lib/services/Media';
 	import { resolve } from '$app/paths';
 	import type { Attachment } from 'svelte/attachments';
 	import {
 		eventCoverTransitionName,
 		storeLinkUrlInPageState
-	} from '$lib/utils/eventCoverTransition.svelte.js';
-	import ScrollContainerArrows from '$lib/components/molecules/ScrollContainerArrows.svelte';
-	import EventRibbon from '$lib/components/atoms/EventRibbon.svelte';
-	import Image from '$lib/components/atoms/Image.svelte';
+	} from '#lib/utils/eventCoverTransition.svelte.js';
+	import ScrollContainerArrows from '#lib/components/molecules/ScrollContainerArrows.svelte';
+	import EventRibbon from '#lib/components/atoms/EventRibbon.svelte';
+	import Image from '#lib/components/atoms/Image.svelte';
 
 	interface Props {
 		events: Event[];

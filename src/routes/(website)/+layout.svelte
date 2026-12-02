@@ -1,16 +1,16 @@
 <script lang="ts">
 	import './layout.css';
-	import logo from '$lib/assets/logo_tree.png';
-	import logoSvg from '$lib/assets/logo_tree.svg';
-	import font from '$lib/assets/fonts/Alegreya.woff2';
-	import Overlays from '$lib/components/atoms/Overlays.svelte';
+	import logo from '#lib/assets/logo_tree.png';
+	import logoSvg from '#lib/assets/logo_tree.svg';
+	import font from '#lib/assets/fonts/Alegreya.woff2';
+	import Overlays from '#lib/components/atoms/Overlays.svelte';
 	import { page } from '$app/state';
-	import SEO from '$lib/components/atoms/SEO.svelte';
-	import { Media } from '$lib/services/Media';
+	import SEO from '#lib/components/atoms/SEO.svelte';
+	import { Media } from '#lib/services/Media';
 	import type { Snippet } from 'svelte';
 	import type { Metadata } from './+layout.server';
 	import { onNavigate } from '$app/navigation';
-	import FloatingContactButton from '$lib/components/molecules/FloatingContactButton.svelte';
+	import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.svelte';
 
 	interface Props {
 		data: {

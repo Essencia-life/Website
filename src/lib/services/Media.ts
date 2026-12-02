@@ -4,7 +4,7 @@ import { isCmsPreview } from './cmsPreview';
 const pageRegExp = new RegExp('/src/lib/assets/(?<file>media/.+)');
 const mediaFiles = new Map(
 	Object.entries(
-		import.meta.glob<{ default: Picture }>('$lib/assets/media/**/*', {
+		import.meta.glob<{ default: Picture }>('#lib/assets/media/**/*', {
 			eager: true,
 			query: {
 				as: 'run',

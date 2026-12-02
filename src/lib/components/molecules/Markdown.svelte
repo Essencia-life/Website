@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 	import { fromMarkdown } from 'mdast-util-from-markdown';
 
 	// https://github.com/syntax-tree/mdast#nodes
 	import type { Blockquote, Emphasis, Heading, Image as ImageType, Link, List, ListItem, Paragraph, Parent, Strong } from 'mdast';
-	import { placeholderSyntax } from '$lib/utils/placeholder-syntax';
-	import { placeholderFromMarkdown } from '$lib/utils/placeholder-from-markdown';
+	import { placeholderSyntax } from '#lib/utils/placeholder-syntax';
+	import { placeholderFromMarkdown } from '#lib/utils/placeholder-from-markdown';
 	import type { Snippet } from 'svelte';
-	import { Media } from '$lib/services/Media';
-	import Image from '$lib/components/atoms/Image.svelte';
+	import { Media } from '#lib/services/Media';
+	import Image from '#lib/components/atoms/Image.svelte';
 
 
 	interface SharedProps {

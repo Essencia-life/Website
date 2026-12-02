@@ -1,10 +1,11 @@
-import { headerCmsConfig } from '$lib/components/templates/Header.svelte';
-import { footerCmsConfig } from '$lib/components/templates/Footer.svelte';
-import { peopleCmsConfig } from '$lib/components/templates/People.svelte';
-import EventTemplate, { eventCollection } from '$lib/components/templates/Event.svelte';
-import { pageCollection } from '$lib/components/templates/Page.svelte';
-import { svelteToReactWrapper, extractEntryData } from '../routes/admin/sveltePreviewMapper.svelte';
-import { transformEvent } from '$lib/utils/eventTransform';
+import { headerCmsConfig } from '#lib/cms/Header';
+import { footerCmsConfig } from '#lib/cms/Footer';
+import { peopleCmsConfig } from '#lib/cms/People';
+import EventTemplate from '#lib/components/templates/Event.svelte';
+import { eventCollection } from '#lib/cms/Event';
+import { pageCollection } from '#lib/cms/Page';
+import { svelteToReactWrapper, extractEntryData } from './sveltePreviewMapper.svelte';
+import { transformEvent } from '#lib/utils/eventTransform';
 import type { CustomPreviewTemplateProps } from '@sveltia/cms';
 import { astroPreview } from './astroPreview';
 
@@ -71,17 +72,14 @@ export async function initCms() {
 				{
 					name: 'social_media',
 					label: 'Social Media Platforms',
-					label_singular: 'Platform',
 					icon: 'share',
 					file: 'src/lib/content/social-media.json',
 					editor: { preview: false },
-					collapsed: 'auto',
 					fields: [
 						{
 							name: 'platforms',
 							label: 'Platforms',
-							label_singular: 'Platform',
-							widget: 'list',
+									widget: 'list',
 							fields: [
 								{ name: 'name', label: 'Name', widget: 'hidden' },
 								{ name: 'label', label: 'Label' },
@@ -102,7 +100,7 @@ export async function initCms() {
 	registerPreviewTemplate(
 		eventCollection?.name ?? 'events',
 		svelteToReactWrapper(EventTemplate, 'event', (entry: CustomPreviewTemplateProps['entry']) =>
-			transformEvent([entry.slug, extractEntryData(entry)])
+			transformEvent([entry.slug, extractEntryData(entry) as Parameters<typeof transformEvent>[0][1]])
 		)
 	);
 }

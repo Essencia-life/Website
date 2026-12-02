@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { headerCmsConfig } from '$lib/components/templates/Header.svelte';
-	import { footerCmsConfig } from '$lib/components/templates/Footer.svelte';
-	import { peopleCmsConfig } from '$lib/components/templates/People.svelte';
-	import PageTemplate, { pageCollection } from '$lib/components/templates/Page.svelte';
-	import EventTemplate, { eventCollection } from '$lib/components/templates/Event.svelte';
+	import { headerCmsConfig } from '#lib/cms/Header';
+	import { footerCmsConfig } from '#lib/cms/Footer';
+	import { peopleCmsConfig } from '#lib/cms/People';
+	import PageTemplate from '#lib/components/templates/Page.svelte';
+import { pageCollection } from '#lib/cms/Page';
+	import EventTemplate from '#lib/components/templates/Event.svelte';
+import { eventCollection } from '#lib/cms/Event';
 	import { extractEntryData, svelteToReactWrapper } from './sveltePreviewMapper.svelte';
-	import { transformEvent } from '$lib/utils/eventTransform';
+	import { transformEvent } from '#lib/utils/eventTransform';
 	import type { CustomPreviewTemplateProps } from '@sveltia/cms';
 	import { page } from '$app/state';
 

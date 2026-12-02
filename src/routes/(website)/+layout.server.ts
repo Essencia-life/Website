@@ -1,4 +1,4 @@
-import { LegacyPages } from '$lib/services/LegacyPages';
+import { LegacyPages } from '#lib/services/LegacyPages';
 import { VERCEL_PROJECT_PRODUCTION_URL, VERCEL_ENV } from '$env/static/private';
 
 export interface Metadata {

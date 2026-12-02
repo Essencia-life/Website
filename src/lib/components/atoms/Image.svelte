@@ -2,7 +2,7 @@
 	import type { HTMLImgAttributes } from 'svelte/elements';
 	import type { Picture } from 'vite-imagetools';
 	import { dev } from '$app/environment';
-	import { isCmsPreview } from '$lib/services/cmsPreview';
+	import { isCmsPreview } from '#lib/services/cmsPreview';
 
 	interface Props extends Omit<HTMLImgAttributes, 'src'> {
 		src: Picture;

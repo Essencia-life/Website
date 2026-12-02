@@ -2,7 +2,7 @@ import { type Handle, redirect } from '@sveltejs/kit';
 import { constants } from 'node:http2';
 import { createHandle } from 'flags/sveltekit';
 import { FLAGS_SECRET } from '$env/static/private';
-import * as flags from '$lib/server/flags';
+import * as flags from '#lib/server/flags';
 import { sequence } from '@sveltejs/kit/hooks';
 
 const flagsHandle = createHandle({ secret: FLAGS_SECRET, flags });

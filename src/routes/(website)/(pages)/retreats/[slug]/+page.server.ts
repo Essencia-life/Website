@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
-import { EventNotFound, Events } from '$lib/server/Events';
+import { EventNotFound, Events } from '#lib/server/Events';
 
 export const entries: EntryGenerator = () => {
 	return Events.getAllRetreatSlugs();

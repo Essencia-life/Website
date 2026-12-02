@@ -1,32 +1,6 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const instagramProfileWidgetField = {
-		name: 'instagram-profile',
-		label: 'Embedded Instagram Profile',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return instagramProfileWidgetField.name;
-				}
-			},
-			{
-				name: 'link',
-				label: 'Instagram Profile Link'
-			},
-			{
-				name: 'title',
-				label: 'Title'
-			}
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
+	import { instagramProfileWidgetField } from '#lib/cms/widgets/InstagramProfileWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 
 	interface Props {
 		widget: InferFieldsObject<typeof instagramProfileWidgetField.fields>;

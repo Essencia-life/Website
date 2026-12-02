@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { accommodations as accommodationsData } from '$lib/content/accommodations.json';
-	import { Media } from '$lib/services/Media';
-	import Image from '$lib/components/atoms/Image.svelte';
+	import { accommodations as accommodationsData } from '#lib/content/accommodations.json';
+	import { Media } from '#lib/services/Media';
+	import Image from '#lib/components/atoms/Image.svelte';
 
 	// TODO: store scroll position in snapshot
 </script>

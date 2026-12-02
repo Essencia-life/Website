@@ -1,29 +1,6 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const donorboxWidgetField = {
-		name: 'donorbox',
-		label: 'Donorbox',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return donorboxWidgetField.name;
-				}
-			},
-			{
-				name: 'campaign',
-				label: 'Campaign',
-				default: 'support-essencia'
-			}
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
+	import { donorboxWidgetField } from '#lib/cms/widgets/DonorboxWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 
 	interface Props {
 		widget: InferFieldsObject<typeof donorboxWidgetField.fields>;

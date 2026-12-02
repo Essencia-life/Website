@@ -1,31 +1,7 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const youtubeVideoWidgetField = {
-		name: 'youtube-video',
-		label: 'YouTube Video',
-		widget: 'object',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				default: 'youtube-video'
-			},
-			{
-				name: 'id',
-				label: 'Video ID'
-			},
-			{
-				name: 'title',
-				label: 'Title'
-			}
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
-	import YouTube from '$lib/components/organisms/YouTube.svelte';
+	import { youtubeVideoWidgetField } from '#lib/cms/widgets/YouTubeVideoWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import YouTube from '#lib/components/organisms/YouTube.svelte';
 
 	interface Props {
 		widget: InferFieldsObject<typeof youtubeVideoWidgetField.fields>;
