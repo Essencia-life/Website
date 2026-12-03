@@ -1,51 +1,10 @@
-<script lang="ts">
-	import { onMount } from 'svelte';
-	import { page } from '$app/state';
-	import homeData from '#lib/content/home.json';
-	import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
+---
+import homeData from '#lib/content/home.json';
+import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
+---
 
-	interface Props {
-		visibilityChange(visible: boolean): void;
-	}
-
-	let heroRef: HTMLDivElement;
-	let heroVideoRef: HTMLVideoElement;
-
-	const { visibilityChange }: Props = $props();
-
-	onMount(() => {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				visibilityChange(entry.isIntersecting);
-			},
-			{
-				threshold: 0.7
-			}
-		);
-
-		observer.observe(heroRef);
-	});
-
-	$effect(() => {
-		// FIXME: state overlays not in sync with overlays
-		if (page.state.overlays && page.state.overlays.length > 0) {
-			heroVideoRef.pause();
-		} else {
-			heroVideoRef.play();
-		}
-	});
-</script>
-
-<div class="hero" bind:this={heroRef}>
-	<video
-		bind:this={heroVideoRef}
-		muted
-		loop
-		playsinline
-		autoplay={!page.data.saveData}
-		poster={heroVideoPoster}
-		fetchpriority="high"
-	>
+<div class="hero" id="hero">
+	<video id="hero-video" muted loop playsinline autoplay poster={heroVideoPoster} fetchpriority="high">
 		<source src="media/hero_m.webm" type="video/webm" media="(width < 460px)" />
 		<source src="media/hero.webm" type="video/webm" />
 		<source src="media/hero_m.mp4" type="video/mp4" media="(width < 460px)" />
@@ -57,6 +16,13 @@
 		</div>
 	</div>
 </div>
+
+<script>
+	// the page is cached, so the Save-Data preference can only be honoured in the browser
+	if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+		document.querySelector<HTMLVideoElement>('#hero-video')?.pause();
+	}
+</script>
 
 <style>
 	.hero {

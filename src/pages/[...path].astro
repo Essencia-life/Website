@@ -1,11 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
-import Header from '#lib/components/templates/Header.astro';
-import Footer from '#lib/components/templates/Footer.astro';
-import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
+import { Media } from '#lib/services/Media';
 import type { InferCollectionType } from '#lib/types/cms-types';
 import type { pageCollection } from '#lib/cms/Page';
 
@@ -18,21 +16,9 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
+const { meta } = page;
 ---
 
-<Base title={page.meta.title} description={page.meta.description} noindex={page.meta.noindex}>
-	<div class="page">
-		<Header />
-		<div><Page page={page} /></div>
-		<Footer />
-		<FloatingContactButton />
-	</div>
-</Base>
-
-<style>
-	.page {
-		display: grid;
-		min-height: 100%;
-		grid-template-rows: auto 1fr auto;
-	}
-</style>
+<Site title={meta.title} description={meta.description} image={meta.cover && Media.getFile(meta.cover).img.src} noindex={meta.noindex}>
+	<Page page={page} />
+</Site>

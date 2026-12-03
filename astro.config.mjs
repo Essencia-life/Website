@@ -23,6 +23,12 @@ export default defineConfig({
 		}
 	],
 	adapter: vercel({
+		// pages that depend on the current date are rendered on demand and cached for an hour; everything dynamic below is excluded
+		isr: {
+			expiration: 60 * 60,
+			bypassToken: process.env.BYPASS_TOKEN,
+			exclude: [/^\/contact/, /^\/admin/, /^\/altcha/, /^\/_actions/]
+		},
 		imagesConfig: {
 			sizes: [480, 768, 1024, 1920, 2560, 3840],
 			formats: ['image/avif', 'image/webp'],
@@ -33,6 +39,7 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss(), imagetools()],
 		ssr: { noExternal: ['rrule'] },
+		environments: { prerender: { resolve: { noExternal: ['rrule'] } } },
 		resolve: {
 			// shortcut: SvelteKit modules are shimmed so the existing Svelte components render unchanged; drop once they no longer import $app/* or $env/*
 			alias: {

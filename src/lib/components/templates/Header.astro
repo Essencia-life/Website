@@ -7,12 +7,15 @@ import logoTreeSvg from '#lib/assets/logo_tree.svg?raw';
 import logoTitleSvg from '#lib/assets/logo_title.svg?raw';
 import logo from '#lib/assets/logo.svg';
 
+// on the homepage the header sits below the hero, so its menu opens upwards until the header sticks
+const { menuAbove = false } = Astro.props;
+
 const stripTitle = (svg: string) => svg.replace(/<title>.*?<\/title>/, '');
 const logoTree = stripTitle(logoTreeSvg);
 const logoTitle = stripTitle(logoTitleSvg);
 ---
 
-<header class="sticky top-0 z-11 bg-chrome border-b border-stone-50/50 dark:border-stone-200 shadow-md/25">
+<header class:list={["sticky top-0 z-11 bg-chrome border-b border-stone-50/50 dark:border-stone-200 shadow-md/25", { "menu-above": menuAbove }]}>
 	<div class="page-content">
 		<a href="/" class="home logo-tree" aria-hidden="true" tabindex="-1" set:html={logoTree} />
 
@@ -49,6 +52,10 @@ const logoTitle = stripTitle(logoTitleSvg);
 </script>
 
 <style>
+	header.menu-above {
+		container-type: scroll-state;
+	}
+
 	header .page-content {
 		display: flex;
 		height: 4.5rem;

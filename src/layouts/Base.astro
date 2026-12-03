@@ -8,11 +8,22 @@ import { titleSuffix } from '#lib/config';
 interface Props {
 	title: string;
 	description?: string;
+	/** absolute or root-relative URL of the share image */
+	image?: string;
 	noindex?: boolean;
+	/** `WebSite` (homepage) skips the title suffix; `Event` adds the extra schema fields */
+	type?: 'WebPage' | 'WebSite' | 'Event';
+	extra?: Record<string, unknown>;
+	canonicalPath?: string;
 }
 
-const { title, description, noindex } = Astro.props;
+const { title, description, image, noindex, type = 'WebPage', extra, canonicalPath } = Astro.props;
 const isProduction = process.env.VERCEL_ENV === 'production';
+const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const url = origin + (canonicalPath ?? Astro.url.pathname);
+const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
+const schema = { '@context': 'https://schema.org', '@type': type, name: title, description, image: absolute(image), url, ...extra };
 ---
 
 <!doctype html>
@@ -20,8 +31,21 @@ const isProduction = process.env.VERCEL_ENV === 'production';
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{`${title} ${titleSuffix}`}</title>
+		<title>{fullTitle}</title>
+		<link rel="canonical" href={url} />
 		{description && <meta name="description" content={description} />}
+		<meta property="og:title" content={title} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={url} />
+		{image && <meta property="og:image" content={absolute(image)} />}
+		<meta property="og:site_name" content="Essência Nature Retreat" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		{description && <meta name="twitter:description" content={description} />}
+		{image && <meta name="twitter:image" content={absolute(image)} />}
+		{/* escape < so content can't close the script tag (XSS) */}
+		<script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" href={logo.src ?? logo} />
 		<link rel="icon" href={logoSvg.src ?? logoSvg} type="image/svg+xml" sizes="any" />

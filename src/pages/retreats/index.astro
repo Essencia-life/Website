@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import EventsOverview from '#lib/components/templates/EventsOverview.astro';
+
+// rendered on demand and cached (ISR, see astro.config.mjs) so upcoming and past events stay current
+export const prerender = false;
+---
+
+<Site title="Retreats" description="Upcoming retreats at Essência Nature Retreat" canonicalPath="/retreats">
+	<EventsOverview filter="retreats" />
+</Site>

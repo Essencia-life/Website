@@ -117,6 +117,19 @@ const navigation = headerData.navigation as { label: string; link: string; child
 		min-width: 200px;
 	}
 
+	/* header below the hero: open upwards until the header is stuck to the top */
+	@container scroll-state(not (stuck: top)) {
+		.header .children {
+			top: auto;
+			bottom: 100%;
+		}
+
+		.header .children ul {
+			flex-direction: column-reverse;
+			padding: 1.5rem 1.5rem 1rem;
+		}
+	}
+
 	@media screen and (width < 800px) {
 		.header {
 			display: none;
