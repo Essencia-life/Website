@@ -191,7 +191,8 @@ const navigation = headerData.navigation as {
 		color: light-dark(var(--color-olive-700), var(--color-olive-300));
 	}
 
-	.sidebar details[open] .toggle {
+	/* rotate the icon only, the toggle's divider must stay on the left */
+	.sidebar details[open] .toggle :global(svg) {
 		rotate: 180deg;
 	}
 
