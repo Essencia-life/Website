@@ -23,7 +23,9 @@ export default defineConfig({
 		'/general-7': '/retreats/2025-09-06-harvest-of-the-heart'
 	},
 	// canonical URLs and the GoFundMe UTM host come from here
-	site: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined,
+	site: process.env.VERCEL_PROJECT_PRODUCTION_URL
+		? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+		: undefined,
 	integrations: [
 		svelte(),
 		{
@@ -47,7 +49,9 @@ export default defineConfig({
 			sizes: [480, 768, 1024, 1920, 2560, 3840],
 			formats: ['image/avif', 'image/webp'],
 			minimumCacheTTL: 7 * 24 * 60 * 60,
-			domains: process.env.VERCEL_PROJECT_PRODUCTION_URL ? [process.env.VERCEL_PROJECT_PRODUCTION_URL] : []
+			domains: process.env.VERCEL_PROJECT_PRODUCTION_URL
+				? [process.env.VERCEL_PROJECT_PRODUCTION_URL]
+				: []
 		}
 	}),
 	vite: {

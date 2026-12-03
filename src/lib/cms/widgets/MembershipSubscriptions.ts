@@ -46,15 +46,15 @@ export const membershipSubscriptionsWidgetField = {
 					fields: [
 						{
 							name: 'label',
-							label: 'Label',
+							label: 'Label'
 						},
 						{
 							name: 'link',
-							label: 'Link',
+							label: 'Link'
 						}
 					]
 				}
 			]
-		},
+		}
 	] as const
 } satisfies ObjectField;

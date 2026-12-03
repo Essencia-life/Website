@@ -11,13 +11,17 @@ import type { pageCollection } from '#lib/cms/Page';
 export const getStaticPaths = (async () => {
 	const entry = (await getEntry('pages', 'heal'))!;
 	const page = entry.data as InferCollectionType<typeof pageCollection>;
-	const offers = (page.sections ?? []).flatMap((section: any) => (section.type === 'healing-offers' ? section.offers : []));
+	const offers = (page.sections ?? []).flatMap((section: any) =>
+		section.type === 'healing-offers' ? section.offers : []
+	);
 	const categories = [...new Set(offers.map((offer: any) => offer.categoryId as string))];
 	const persons = [...new Set(offers.flatMap((offer: any) => offer.personIds as string[]))];
 
 	return [undefined, ...categories].flatMap((categoryId) =>
 		[undefined, ...persons].map((personId) => ({
-			params: { filter: [categoryId, personId && `by/${personId}`].filter(Boolean).join('/') || undefined },
+			params: {
+				filter: [categoryId, personId && `by/${personId}`].filter(Boolean).join('/') || undefined
+			},
 			props: { page, categoryId, personId }
 		}))
 	);
@@ -28,6 +32,12 @@ const { meta } = page;
 ---
 
 <!-- the filtered variants are the same content, so they all point to /heal -->
-<Site title={meta.title} description={meta.description} image={meta.cover && Media.getFile(meta.cover).img.src} noindex={meta.noindex} canonicalPath="/heal">
+<Site
+	title={meta.title}
+	description={meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	noindex={meta.noindex}
+	canonicalPath="/heal"
+>
 	<Page page={page} heal={{ categoryId, personId }} />
 </Site>

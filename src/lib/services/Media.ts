@@ -7,7 +7,7 @@ const mediaFiles = new Map(
 		import.meta.glob<{ default: Picture }>('#lib/assets/media/**/*', {
 			eager: true,
 			query: {
-				as: 'run',
+				as: 'run'
 			}
 		})
 	).map(([path, module]) => [path.match(pageRegExp)?.groups?.file, module.default])
@@ -29,12 +29,15 @@ export class Media {
 			return {
 				img: {
 					src: img.src,
-					get w() { return img.naturalWidth },
-					get h() { return img.naturalHeight }
+					get w() {
+						return img.naturalWidth;
+					},
+					get h() {
+						return img.naturalHeight;
+					}
 				}
 			};
 		} else {
-			// console.log(mediaFiles.keys());
 			throw new MediaFileNotFound(file);
 		}
 	}

@@ -22,26 +22,27 @@ interface Props {
 
 const { page, heal } = Astro.props;
 const sections = page.sections ?? [];
-// Sections without islands stay static Svelte components (0 KB JS); only DefaultSection hosts islands, so it is .astro.
 ---
 
-{
-	sections.map((section, index) => {
-		// the union of section types is narrowed by `section.type` at runtime
-		const props = { section: section as any, first: index === 0, last: index === sections.length - 1 };
-		switch (section.type) {
-			case heroSectionField.name:
-				return <HeroSection {...props} />;
-			case defaultSectionField.name:
-				return <DefaultSection {...props} />;
-			case peopleSectionField.name:
-				return <PeopleSection {...props} />;
-			case factsSectionField.name:
-				return <FactsSection {...props} />;
-			case joinUsColumnsSectionField.name:
-				return <JoinUsColumnsSection {...props} />;
-			case healingOffersSectionField.name:
-				return <HealingOffersSection {...props} {...heal} />;
-		}
-	})
-}
+{sections.map((section, index) => {
+	// the union of section types is narrowed by `section.type` at runtime
+	const props = {
+		section: section as any,
+		first: index === 0,
+		last: index === sections.length - 1
+	};
+	switch (section.type) {
+		case heroSectionField.name:
+			return <HeroSection {...props} />;
+		case defaultSectionField.name:
+			return <DefaultSection {...props} />;
+		case peopleSectionField.name:
+			return <PeopleSection {...props} />;
+		case factsSectionField.name:
+			return <FactsSection {...props} />;
+		case joinUsColumnsSectionField.name:
+			return <JoinUsColumnsSection {...props} />;
+		case healingOffersSectionField.name:
+			return <HealingOffersSection {...props} {...heal} />;
+	}
+})}

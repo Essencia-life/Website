@@ -17,9 +17,13 @@ const byDateIncrementing = (a: Event, b: Event) => a.start.getTime() - b.start.g
 const byDateDescending = (a: Event, b: Event) => b.start.getTime() - a.start.getTime();
 
 // the collection validates the files against the CMS schema; "next occurrence" depends on now, so it is computed per call
-const all = async () => (await getCollection('events')).map((entry) => transformEvent([entry.id, entry.data as EventRaw]));
+const all = async () =>
+	(await getCollection('events')).map((entry) =>
+		transformEvent([entry.id, entry.data as EventRaw])
+	);
 
-const isUpcoming = (event: Event) => (event.type === 'event' ? event.end : event.start).getTime() > Date.now();
+const isUpcoming = (event: Event) =>
+	(event.type === 'event' ? event.end : event.start).getTime() > Date.now();
 
 export class Events {
 	public static async getUpcomingEvents() {

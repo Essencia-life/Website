@@ -11,7 +11,7 @@
 </script>
 
 <div
-	class="mt-12 grid md:grid-cols-[repeat(var(--columns),1fr)] gap-8"
+	class="mt-12 grid gap-8 md:grid-cols-[repeat(var(--columns),1fr)]"
 	class:top-border-colored={widget.settings?.variant === 'top-border'}
 	style:--columns={widget.settings?.columns ?? widget.columns.length}
 >

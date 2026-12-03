@@ -41,8 +41,7 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 	if (event.recurrence) {
 		const recurrenceOptions: Record<string, unknown> = Object.fromEntries(
 			Object.entries(event.recurrence).filter(
-				([, value]) =>
-					value !== null && value !== '' && (!Array.isArray(value) || value.length > 0)
+				([, value]) => value !== null && value !== '' && (!Array.isArray(value) || value.length > 0)
 			)
 		);
 
@@ -72,6 +71,6 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 		type: event.type === 'event' || event.type === 'retreat' ? event.type : 'event',
 		start,
 		end,
-		frequency,
+		frequency
 	};
 }

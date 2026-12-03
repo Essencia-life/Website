@@ -35,8 +35,10 @@
 	</Card>
 {/snippet}
 
-<div class="grid gap-4 md:grid-cols-[repeat(var(--columns),1fr)]"
-		 style:--columns={widget.settings?.columns ?? widget.cards.length}>
+<div
+	class="grid gap-4 md:grid-cols-[repeat(var(--columns),1fr)]"
+	style:--columns={widget.settings?.columns ?? widget.cards.length}
+>
 	{#each widget.cards as card (card)}
 		{#if card.icon}
 			{@const Icon = iconMap[card.icon.name]}

@@ -17,7 +17,7 @@ export const peopleCmsConfig: CollectionFile = {
 				{
 					name: 'id',
 					widget: 'compute',
-					value: '{{uuid_short}}',
+					value: '{{uuid_short}}'
 				},
 				{
 					name: 'name',
@@ -37,12 +37,12 @@ export const peopleCmsConfig: CollectionFile = {
 					name: 'photo',
 					label: 'Photo',
 					widget: 'image',
-					choose_url: false,
+					choose_url: false
 				},
 				{
 					name: 'description',
 					label: 'Description',
-					widget: 'text',
+					widget: 'text'
 				},
 				{
 					name: 'talents',
@@ -63,15 +63,15 @@ export const peopleCmsConfig: CollectionFile = {
 					// TODO cloudinary media library?
 					accept: 'video/webm',
 					required: false,
-					choose_url: false,
+					choose_url: false
 				},
 				{
 					name: 'showHealingOffers',
 					label: 'Show healing offers (if available)',
 					widget: 'boolean',
 					required: false,
-					default: false,
-				},
+					default: false
+				}
 			]
 		}
 	]

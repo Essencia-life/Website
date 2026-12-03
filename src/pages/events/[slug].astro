@@ -20,8 +20,16 @@ if (event?.type !== 'event') return new Response(null, { status: 404 });
 		startDate: event.start.toISOString(),
 		endDate: event.end.toISOString(),
 		eventAttendanceMode: 'OfflineEventAttendanceMode',
-		location: { '@type': 'Place', name: 'Essência Nature Retreat', address: '66V7+GM, 8670-130, Portugal' },
-		organizer: { '@type': 'Organization', name: 'Essência Nature Retreat', url: 'https://essencia.life' }
+		location: {
+			'@type': 'Place',
+			name: 'Essência Nature Retreat',
+			address: '66V7+GM, 8670-130, Portugal'
+		},
+		organizer: {
+			'@type': 'Organization',
+			name: 'Essência Nature Retreat',
+			url: 'https://essencia.life'
+		}
 	}}
 >
 	<EventTemplate event={event} />

@@ -13,23 +13,41 @@ const iframeSrc = (link: string) =>
 ---
 
 {/* GoFundMe's embed script resizes the iframes; it sets a flag that blocks a second run, so reset it once loaded */}
-<script is:inline defer src="https://www.gofundme.com/static/js/embed.js" onload="delete window.gfmWidgetLoaded"
+<script
+	is:inline
+	defer
+	src="https://www.gofundme.com/static/js/embed.js"
+	onload="delete window.gfmWidgetLoaded"
 ></script>
 
-{
-	widget.projects.length === 1 ? (
-		<div class="flex justify-center">
-			<div class="w-full max-w-120">
-				<iframe title="GoFundMe" height="500" class="gfm-embed-iframe" width="100%" frameborder="0" scrolling="no" src={iframeSrc(widget.projects[0])}></iframe>
+{widget.projects.length === 1 ? (
+	<div class="flex justify-center">
+		<div class="w-full max-w-120">
+			<iframe
+				title="GoFundMe"
+				height="500"
+				class="gfm-embed-iframe"
+				width="100%"
+				frameborder="0"
+				scrolling="no"
+				src={iframeSrc(widget.projects[0])}
+			></iframe>
+		</div>
+	</div>
+) : (
+	<div class="grid gap-8 md:grid-cols-2">
+		{widget.projects.map((project) => (
+			<div class="mx-auto w-full max-w-120">
+				<iframe
+					title="GoFundMe"
+					height="500"
+					class="gfm-embed-iframe"
+					width="100%"
+					frameborder="0"
+					scrolling="no"
+					src={iframeSrc(project)}
+				></iframe>
 			</div>
-		</div>
-	) : (
-		<div class="grid gap-8 md:grid-cols-2">
-			{widget.projects.map((project) => (
-				<div class="mx-auto w-full max-w-120">
-					<iframe title="GoFundMe" height="500" class="gfm-embed-iframe" width="100%" frameborder="0" scrolling="no" src={iframeSrc(project)}></iframe>
-				</div>
-			))}
-		</div>
-	)
-}
+		))}
+	</div>
+)}

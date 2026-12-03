@@ -31,7 +31,8 @@ if (
 }
 Astro.response.headers.set('Cache-Control', 'no-store');
 Astro.response.headers.set('X-Robots-Tag', 'noindex');
-if (Number(headers.get('content-length') ?? 0) > 1_000_000) return new Response('Payload Too Large', { status: 413 });
+if (Number(headers.get('content-length') ?? 0) > 1_000_000)
+	return new Response('Payload Too Large', { status: 413 });
 
 let body: unknown;
 try {
@@ -41,22 +42,26 @@ try {
 }
 // while typing, required fields are often still empty: show what is missing instead of failing
 const parsed = schema.safeParse(body);
-const problems = parsed.success ? [] : parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`);
+const problems = parsed.success
+	? []
+	: parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`);
 const data = parsed.success ? (parsed.data as any) : undefined;
 const event = data && collection === 'events' ? transformEvent(['preview', data]) : undefined;
 ---
 
 <Base title={data?.meta?.title ?? data?.title ?? 'Preview'} noindex>
-	{
-		problems.length ? (
-			<div class="page-content py-8">
-				<h3>Preview not available yet</h3>
-				<ul>{problems.map((problem) => <li>{problem}</li>)}</ul>
-			</div>
-		) : collection === 'pages' ? (
-			<Page page={{ ...data, sections: data.sections ?? [] }} />
-		) : (
-			<EventTemplate event={event!} />
-		)
-	}
+	{problems.length ? (
+		<div class="page-content py-8">
+			<h3>Preview not available yet</h3>
+			<ul>
+				{problems.map((problem) => (
+					<li>{problem}</li>
+				))}
+			</ul>
+		</div>
+	) : collection === 'pages' ? (
+		<Page page={{ ...data, sections: data.sections ?? [] }} />
+	) : (
+		<EventTemplate event={event!} />
+	)}
 </Base>

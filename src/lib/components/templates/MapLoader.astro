@@ -23,10 +23,16 @@
 		/** @param {any} map */
 		const init = async (map) => {
 			await loadApi();
-			await Promise.all(['maps', 'marker', 'places'].map((name) => google.maps.importLibrary(name)));
+			await Promise.all(
+				['maps', 'marker', 'places'].map((name) => google.maps.importLibrary(name))
+			);
 			await customElements.whenDefined('gmp-map');
-			map.innerMap.setOptions({ backgroundColor: 'var(--color-stone-100)', disableDefaultUI: true });
-			if ('terrain' in map.dataset) map.innerMap.setOptions({ mapTypeId: google.maps.MapTypeId.TERRAIN, scrollwheel: false });
+			map.innerMap.setOptions({
+				backgroundColor: 'var(--color-stone-100)',
+				disableDefaultUI: true
+			});
+			if ('terrain' in map.dataset)
+				map.innerMap.setOptions({ mapTypeId: google.maps.MapTypeId.TERRAIN, scrollwheel: false });
 			map.querySelector('.loading')?.remove();
 		};
 

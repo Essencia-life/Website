@@ -13,7 +13,11 @@ export const server = {
 			name: z.string().refine(isValidName, 'Please enter a valid name'),
 			email: z.string().refine(isValidEmail, 'Please enter a valid email'),
 			// Astro turns empty form fields into null
-			phone: z.string().nullable().transform((value) => value ?? '').refine(isValidPhoneOrEmpty, 'Please enter a valid phone number'),
+			phone: z
+				.string()
+				.nullable()
+				.transform((value) => value ?? '')
+				.refine(isValidPhoneOrEmpty, 'Please enter a valid phone number'),
 			message: z.string().refine((value) => value.trim() !== '', 'Please enter a message')
 		}),
 		handler: async ({ topic, name, email, phone, message }, { cookies }) => {

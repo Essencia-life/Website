@@ -9,6 +9,6 @@ export const peopleSectionField = {
 			name: 'type',
 			widget: 'hidden',
 			default: 'people'
-		},
+		}
 	] as const
 } satisfies ObjectField;

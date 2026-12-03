@@ -27,7 +27,13 @@ const logoTitle = stripTitle(logoTitleSvg);
 
 		<Navigation variant="header" />
 
-		<button id="menu-button" type="button" command="show-modal" commandfor="sidebar" aria-label="Menu">
+		<button
+			id="menu-button"
+			type="button"
+			command="show-modal"
+			commandfor="sidebar"
+			aria-label="Menu"
+		>
 			<Menu />
 		</button>
 	</div>
@@ -35,10 +41,22 @@ const logoTitle = stripTitle(logoTitleSvg);
 
 <!-- native dialog: focus lock, Esc and backdrop come for free -->
 <dialog id="sidebar" closedby="any" aria-label="Menu">
-	<button type="button" class="icon-button" command="close" commandfor="sidebar" aria-label="Close menu">
+	<button
+		type="button"
+		class="icon-button"
+		command="close"
+		commandfor="sidebar"
+		aria-label="Close menu"
+	>
 		<X />
 	</button>
-	<img src={logo.src ?? logo} alt="" width="320" height="320" class="w-full max-w-80 self-center aspect-square" />
+	<img
+		src={logo.src ?? logo}
+		alt=""
+		width="320"
+		height="320"
+		class="w-full max-w-80 self-center aspect-square"
+	/>
 	<Navigation variant="sidebar" />
 </dialog>
 
@@ -153,7 +171,6 @@ const logoTitle = stripTitle(logoTitleSvg);
 		}
 	}
 
-	/* same as the former overlay backdrop */
 	dialog::backdrop {
 		background: color-mix(in oklab, light-dark(var(--color-taupe-700), black) 70%, transparent);
 		backdrop-filter: blur(4px);

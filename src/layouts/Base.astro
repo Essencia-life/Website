@@ -23,7 +23,15 @@ const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
 const origin = Astro.site?.origin ?? Astro.url.origin;
 const url = origin + (canonicalPath ?? Astro.url.pathname);
 const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
-const schema = { '@context': 'https://schema.org', '@type': type, name: title, description, image: absolute(image), url, ...extra };
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': type,
+	name: title,
+	description,
+	image: absolute(image),
+	url,
+	...extra
+};
 ---
 
 <!doctype html>
@@ -45,7 +53,10 @@ const schema = { '@context': 'https://schema.org', '@type': type, name: title, d
 		{description && <meta name="twitter:description" content={description} />}
 		{image && <meta name="twitter:image" content={absolute(image)} />}
 		{/* escape < so content can't close the script tag (XSS) */}
-		<script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+		/>
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" href={logo.src ?? logo} />
 		<link rel="icon" href={logoSvg.src ?? logoSvg} type="image/svg+xml" sizes="any" />
@@ -55,7 +66,9 @@ const schema = { '@context': 'https://schema.org', '@type': type, name: title, d
 		{(!isProduction || noindex) && <meta name="robots" content="noindex,follow" />}
 	</head>
 	<body>
-		<main><slot /></main>
+		<main>
+			<slot />
+		</main>
 	</body>
 </html>
 
@@ -66,14 +79,23 @@ const schema = { '@context': 'https://schema.org', '@type': type, name: title, d
 </script>
 
 <script is:inline>
-	// Own tiny prefetch instead of astro:prefetch: inline, so no extra request chain (HTML > page.js > prefetch.js).
+	// Inline prefetch on hover/touch: no extra request chain.
 	// Hover (desktop) and touchstart (touch) like SvelteKit's preload.
 	(() => {
 		if (/** @type {any} */ (navigator).connection?.saveData) return;
 		const done = new Set();
 		const prefetch = (/** @type {Event} */ event) => {
-			const a = /** @type {HTMLAnchorElement | null} */ (/** @type {Element} */ (event.target).closest?.('a[href]'));
-			if (!a || a.origin !== location.origin || a.pathname === location.pathname || a.target || done.has(a.href)) return;
+			const a = /** @type {HTMLAnchorElement | null} */ (
+				/** @type {Element} */ (event.target).closest?.('a[href]')
+			);
+			if (
+				!a ||
+				a.origin !== location.origin ||
+				a.pathname === location.pathname ||
+				a.target ||
+				done.has(a.href)
+			)
+				return;
 			done.add(a.href);
 			const link = document.createElement('link');
 			link.rel = 'prefetch';
@@ -86,7 +108,7 @@ const schema = { '@context': 'https://schema.org', '@type': type, name: title, d
 </script>
 
 <style is:global>
-	/* native cross-document view transitions replace SvelteKit's onNavigate hook, no JS needed */
+	/* native cross-document view transitions, no JS needed */
 	@view-transition {
 		navigation: auto;
 	}

@@ -16,8 +16,8 @@ export const gofundmeWidgetField = {
 			widget: 'list',
 			field: {
 				name: 'link',
-				label: 'Gofundme Link',
+				label: 'Gofundme Link'
 			}
-		},
+		}
 	] as const
 } satisfies ObjectField;

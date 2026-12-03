@@ -18,7 +18,7 @@
 
 	const iconPlatformMap = new Map([
 		['Airbnb', SiAirbnb],
-		['Google Maps', SiGooglemaps],
+		['Google Maps', SiGooglemaps]
 	]);
 </script>
 

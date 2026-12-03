@@ -12,13 +12,20 @@ type PageData = InferCollectionType<typeof pageCollection>;
 export const getStaticPaths = (async () => {
 	const pages = await getCollection('pages');
 	// contact renders on demand (src/pages/contact.astro), heal has its own filter paths (src/pages/heal)
-	return pages.filter(({ id }) => id !== 'contact' && id !== 'heal').map(({ id, data }) => ({ params: { path: id }, props: { page: data as PageData } }));
+	return pages
+		.filter(({ id }) => id !== 'contact' && id !== 'heal')
+		.map(({ id, data }) => ({ params: { path: id }, props: { page: data as PageData } }));
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
 const { meta } = page;
 ---
 
-<Site title={meta.title} description={meta.description} image={meta.cover && Media.getFile(meta.cover).img.src} noindex={meta.noindex}>
+<Site
+	title={meta.title}
+	description={meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	noindex={meta.noindex}
+>
 	<Page page={page} />
 </Site>

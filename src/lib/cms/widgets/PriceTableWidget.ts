@@ -21,7 +21,7 @@ export const priceTableWidgetField = {
 			fields: [
 				{
 					name: 'headline',
-					label: 'Headline',
+					label: 'Headline'
 				},
 				{
 					name: 'prices',
@@ -32,12 +32,12 @@ export const priceTableWidgetField = {
 					fields: [
 						{
 							name: 'label',
-							label: 'Label',
+							label: 'Label'
 						},
 						{
 							name: 'price',
-							label: 'Price',
-						},
+							label: 'Price'
+						}
 					]
 				}
 			]

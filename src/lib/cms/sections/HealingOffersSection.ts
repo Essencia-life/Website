@@ -25,12 +25,12 @@ export const healingOffersSectionField = {
 					name: 'photo',
 					label: 'Photo',
 					widget: 'image',
-					choose_url: false,
+					choose_url: false
 				},
 				{
 					name: 'description',
 					label: 'Description',
-					widget: 'text',
+					widget: 'text'
 				},
 				{
 					name: 'categoryId',
@@ -75,10 +75,9 @@ export const healingOffersSectionField = {
 						value_field: '{{people.*.id}}',
 						display_fields: ['{{people.*.name}}'],
 						search_fields: ['{{people.*.name}}'],
-						dropdown_threshold: 0,
+						dropdown_threshold: 0
 					}
-				},
-
+				}
 			]
 		}
 	] as const

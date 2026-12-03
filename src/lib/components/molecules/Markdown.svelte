@@ -3,11 +3,21 @@
 	import { fromMarkdown } from 'mdast-util-from-markdown';
 
 	// https://github.com/syntax-tree/mdast#nodes
-	import type { Blockquote, Emphasis, Heading, Image as ImageType, Link, List, ListItem, Paragraph, Parent, Strong } from 'mdast';
+	import type {
+		Blockquote,
+		Emphasis,
+		Heading,
+		Image as ImageType,
+		Link,
+		List,
+		ListItem,
+		Paragraph,
+		Parent,
+		Strong
+	} from 'mdast';
 	import type { Snippet } from 'svelte';
 	import { Media } from '#lib/services/Media';
 	import Image from '#lib/components/atoms/Image.svelte';
-
 
 	interface SharedProps {
 		headlineNode?: Snippet<[Heading, SharedProps]>;
@@ -34,22 +44,22 @@
 		emphasisNode?: Snippet<[Emphasis, SharedProps]>;
 	}
 
-	const { 
-		content, 
-		headlineNode = defaultHeadlineNode, 
-		listNode = defaultListNode, 
+	const {
+		content,
+		headlineNode = defaultHeadlineNode,
+		listNode = defaultListNode,
 		listItemNode = defaultListItemNode,
 		paragraphNode = defaultParagraphNode,
 		imageNode = defaultImageNode,
 		linkNode = defaultLinkNode,
 		blockquoteNode = defaultBlockquoteNode,
 		strongNode = defaultStrongNode,
-		emphasisNode = defaultEmphasisNode,
+		emphasisNode = defaultEmphasisNode
 	}: Props = $props();
 
-	const sharedProps: SharedProps = $derived({ 
-		headlineNode, 
-		listNode, 
+	const sharedProps: SharedProps = $derived({
+		headlineNode,
+		listNode,
 		listItemNode,
 		paragraphNode,
 		imageNode,
@@ -59,11 +69,7 @@
 		emphasisNode
 	});
 
-	const contentModel = $derived(
-		typeof content !== 'string'
-			? content
-			: fromMarkdown(content)
-	);
+	const contentModel = $derived(typeof content !== 'string' ? content : fromMarkdown(content));
 </script>
 
 {#snippet childMarkdown(node: Parent)}

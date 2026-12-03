@@ -40,7 +40,7 @@ interface Props {
 
 const { section, first, last } = Astro.props;
 const settings = section.settings;
-// shortcut: widget union has no common `settings` in the CMS types, so it is read loosely like the old Svelte version
+// shortcut: widget union has no common `settings` in the CMS types, so it is read loosely
 const widgets: any[] = section.widget ?? [];
 
 const classes: string[] = [];
@@ -52,28 +52,35 @@ else classes.push('py-16', ...(last ? ['pb-50'] : []));
 ---
 
 <section id={section.id} class={classes.join(' ')}>
-	<div class:list={['page-content grid grid-cols-1 items-center gap-12', { 'md:grid-cols-2': settings?.layout?.startsWith('column') }]}>
-		{
-			widgets.map((widget) => (
-				<div class:list={{ 'text-center': widget.settings?.textCenter }}>
-					{widget.type === contentWidgetField.name && <ContentWidget widget={widget} first={first} />}
-					{widget.type === cardGridWidgetField.name && <CardGridWidget widget={widget} />}
-					{widget.type === galleryGridWidgetField.name && <GalleryGridWidget widget={widget} />}
-					{widget.type === columnsWidgetField.name && <ColumnsWidget widget={widget} />}
-					{widget.type === stepsWidgetField.name && <StepsWidget widget={widget} />}
-					{widget.type === youtubeVideoWidgetField.name && <YouTubeVideoWidget widget={widget} />}
-					{widget.type === instagramProfileWidgetField.name && <InstagramProfileWidget widget={widget} />}
-					{widget.type === tallyFormWidgetField.name && <TallyFormWidget widget={widget} />}
-					{widget.type === slideshowWidgetField.name && <SlideshowWidget widget={widget} />}
-					{widget.type === priceTableWidgetField.name && <PriceTableWidget widget={widget} />}
-					{widget.type === gofundmeWidgetField.name && <GofundmeWidget widget={widget} />}
-					{widget.type === donorboxWidgetField.name && <DonorboxWidget widget={widget} />}
-					{widget.type === membershipSubscriptionsWidgetField.name && <MembershipSubscriptions widget={widget} />}
-					{widget.type === contactFormWidgetField.name && <ContactFormWidget widget={widget} />}
-					{widget.type === mapWidgetField.name && <MapWidget widget={widget} />}
-				</div>
-			))
-		}
+	<div
+		class:list={[
+			'page-content grid grid-cols-1 items-center gap-12',
+			{ 'md:grid-cols-2': settings?.layout?.startsWith('column') }
+		]}
+	>
+		{widgets.map((widget) => (
+			<div class:list={{ 'text-center': widget.settings?.textCenter }}>
+				{widget.type === contentWidgetField.name && <ContentWidget widget={widget} first={first} />}
+				{widget.type === cardGridWidgetField.name && <CardGridWidget widget={widget} />}
+				{widget.type === galleryGridWidgetField.name && <GalleryGridWidget widget={widget} />}
+				{widget.type === columnsWidgetField.name && <ColumnsWidget widget={widget} />}
+				{widget.type === stepsWidgetField.name && <StepsWidget widget={widget} />}
+				{widget.type === youtubeVideoWidgetField.name && <YouTubeVideoWidget widget={widget} />}
+				{widget.type === instagramProfileWidgetField.name && (
+					<InstagramProfileWidget widget={widget} />
+				)}
+				{widget.type === tallyFormWidgetField.name && <TallyFormWidget widget={widget} />}
+				{widget.type === slideshowWidgetField.name && <SlideshowWidget widget={widget} />}
+				{widget.type === priceTableWidgetField.name && <PriceTableWidget widget={widget} />}
+				{widget.type === gofundmeWidgetField.name && <GofundmeWidget widget={widget} />}
+				{widget.type === donorboxWidgetField.name && <DonorboxWidget widget={widget} />}
+				{widget.type === membershipSubscriptionsWidgetField.name && (
+					<MembershipSubscriptions widget={widget} />
+				)}
+				{widget.type === contactFormWidgetField.name && <ContactFormWidget widget={widget} />}
+				{widget.type === mapWidgetField.name && <MapWidget widget={widget} />}
+			</div>
+		))}
 	</div>
 </section>
 

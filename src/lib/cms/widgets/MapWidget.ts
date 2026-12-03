@@ -21,6 +21,6 @@ export const mapWidgetField = {
 			label: 'Google Maps Place ID',
 			widget: 'string',
 			required: false
-		},
+		}
 	] as const
 } satisfies ObjectField;

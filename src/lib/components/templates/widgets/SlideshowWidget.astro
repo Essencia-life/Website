@@ -11,7 +11,10 @@ interface Props {
 
 const { widget } = Astro.props;
 // Resolve images here so the island receives plain data and never bundles the media index.
-const photos = widget.pictures.map(({ photo, caption }) => ({ photo: Media.getFile(photo), caption }));
+const photos = widget.pictures.map(({ photo, caption }) => ({
+	photo: Media.getFile(photo),
+	caption
+}));
 // the feature the CSS-only variant needs; the island hydrates only without it
 const feature = 'scroll-marker-group: after';
 ---
@@ -19,16 +22,21 @@ const feature = 'scroll-marker-group: after';
 <!-- CSS-only variant: scroll markers and scroll buttons need no JS -->
 <div class:list={['css-slideshow', { single: photos.length < 2 }]}>
 	<div class="gallery flex snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden rounded-2xl shadow-md">
-		{
-			photos.map(({ photo, caption }) => (
-				<figure class="relative m-0 min-w-full snap-center snap-always overflow-hidden rounded-2xl">
-					<Image src={photo} alt={caption ?? ''} loading="lazy" class="w-full h-full max-w-full object-cover aspect-3/2" />
-					{caption && (
-						<figcaption class="absolute inset-0 top-auto bg-linear-to-t from-black/95 to-black/0 p-4 pt-12 italic">{caption}</figcaption>
-					)}
-				</figure>
-			))
-		}
+		{photos.map(({ photo, caption }) => (
+			<figure class="relative m-0 min-w-full snap-center snap-always overflow-hidden rounded-2xl">
+				<Image
+					src={photo}
+					alt={caption ?? ''}
+					loading="lazy"
+					class="w-full h-full max-w-full object-cover aspect-3/2"
+				/>
+				{caption && (
+					<figcaption class="absolute inset-0 top-auto bg-linear-to-t from-black/95 to-black/0 p-4 pt-12 italic">
+						{caption}
+					</figcaption>
+				)}
+			</figure>
+		))}
 	</div>
 </div>
 
@@ -37,7 +45,12 @@ const feature = 'scroll-marker-group: after';
 	<Slideshow
 		client:unsupported={feature}
 		photos={photos}
-		classes={{ gallery: 'rounded-2xl shadow-md', figure: 'rounded-2xl', caption: 'italic', image: 'aspect-3/2' }}
+		classes={{
+			gallery: 'rounded-2xl shadow-md',
+			figure: 'rounded-2xl',
+			caption: 'italic',
+			image: 'aspect-3/2'
+		}}
 	/>
 </div>
 

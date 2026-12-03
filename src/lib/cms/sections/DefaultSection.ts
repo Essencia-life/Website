@@ -10,11 +10,15 @@ import { tallyFormWidgetField } from '../widgets/TallyFormWidget';
 import { columnsWidgetField } from '../widgets/ColumnsWidget';
 import { instagramProfileWidgetField } from '../widgets/InstagramProfileWidget';
 import { slideshowWidgetField } from '../widgets/SlideshowWidget';
-import { priceTableWidgetField } from '../widgets/PriceTableWidget';import { membershipSubscriptionsWidgetField } from '../widgets/MembershipSubscriptions';import { contactFormWidgetField } from '../widgets/ContactFormWidget';import { mapWidgetField } from '../widgets/MapWidget';export const defaultSectionField = {
+import { priceTableWidgetField } from '../widgets/PriceTableWidget';
+import { membershipSubscriptionsWidgetField } from '../widgets/MembershipSubscriptions';
+import { contactFormWidgetField } from '../widgets/ContactFormWidget';
+import { mapWidgetField } from '../widgets/MapWidget';
+export const defaultSectionField = {
 	name: 'default-section',
 	label: 'Default Section',
 	widget: 'object',
-	summary: "{{fields.widget.0.headline}}{{fields.widget.1.headline}}",
+	summary: '{{fields.widget.0.headline}}{{fields.widget.1.headline}}',
 	fields: [
 		{
 			name: 'type',
@@ -50,7 +54,7 @@ import { priceTableWidgetField } from '../widgets/PriceTableWidget';import { mem
 				donorboxWidgetField,
 				membershipSubscriptionsWidgetField,
 				contactFormWidgetField,
-				mapWidgetField,
+				mapWidgetField
 			]
 		},
 		{
@@ -78,7 +82,7 @@ import { priceTableWidgetField } from '../widgets/PriceTableWidget';import { mem
 					required: false,
 					options: [
 						{ label: 'Row', value: null },
-						{ label: 'Column', value: 'column' },
+						{ label: 'Column', value: 'column' }
 					]
 				},
 				{
@@ -89,10 +93,10 @@ import { priceTableWidgetField } from '../widgets/PriceTableWidget';import { mem
 					options: [
 						{ label: 'Default', value: null },
 						{ label: 'Top only', value: 'top' },
-						{ label: 'Bottom only', value: 'bottom' },
+						{ label: 'Bottom only', value: 'bottom' }
 					]
 				}
 			]
-		},
+		}
 	] as const
 } satisfies ObjectField;

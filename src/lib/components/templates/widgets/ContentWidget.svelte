@@ -34,7 +34,7 @@
 		tent: Tent,
 		bed: Bed,
 		van: Van,
-		seasons: SunSnow,
+		seasons: SunSnow
 	};
 </script>
 
@@ -52,21 +52,21 @@
 {#if widget.content}
 	{#if widget.settings?.listIcons}
 		{@const iconNames = widget.settings?.listIcons.split(',')}
-			<Markdown content={widget.content}>
-				{#snippet listNode(node, sharedProps)}
-					<ul	class="py-4">
-						{#each node.children as listItem, index (index)}
-							{@const Icon = iconMap[iconNames[index]] ?? DoorClosed}
-							<li class="pl-1 flex gap-2 py-1 [&_p]:my-0">
-								<Icon size={16} class="shrink-0 mt-1" />
-								<Markdown content={listItem} {...sharedProps} />
-							</li>
-						{/each}
-					</ul>
-				{/snippet}
-			</Markdown>
-		{:else}
-			<Markdown content={widget.content} />
+		<Markdown content={widget.content}>
+			{#snippet listNode(node, sharedProps)}
+				<ul class="py-4">
+					{#each node.children as listItem, index (index)}
+						{@const Icon = iconMap[iconNames[index]] ?? DoorClosed}
+						<li class="flex gap-2 py-1 pl-1 [&_p]:my-0">
+							<Icon size={16} class="mt-1 shrink-0" />
+							<Markdown content={listItem} {...sharedProps} />
+						</li>
+					{/each}
+				</ul>
+			{/snippet}
+		</Markdown>
+	{:else}
+		<Markdown content={widget.content} />
 	{/if}
 {/if}
 

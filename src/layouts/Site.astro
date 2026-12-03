@@ -8,19 +8,12 @@ type Props = Parameters<typeof Base>[0];
 ---
 
 <Base {...Astro.props}>
-	<div class="page">
+	<div class="grid min-h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]">
 		<Header />
-		<div><slot /></div>
+		<div>
+			<slot />
+		</div>
 		<Footer />
 		<FloatingContactButton />
 	</div>
 </Base>
-
-<style>
-	.page {
-		display: grid;
-		min-height: 100%;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: auto 1fr auto;
-	}
-</style>

@@ -15,7 +15,7 @@
 					src={Media.getFile(accommodation.photo)}
 					alt=""
 					loading="lazy"
-					class="w-full h-auto aspect-square object-cover rounded-full"
+					class="aspect-square h-auto w-full rounded-full object-cover"
 					sizes="(max-width: 335px) 80vw, 268px"
 				/>
 			</a>

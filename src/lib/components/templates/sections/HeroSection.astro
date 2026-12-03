@@ -12,22 +12,18 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<section
-	class="relative flex min-h-96 flex-col items-center justify-center gap-4 bg-forest px-4 py-16 text-center text-stonewhite scheme-dark"
->
-	{
-		section.backgroundImage && (
-			<>
-				<Image
-					src={Media.getFile(section.backgroundImage)}
-					class="absolute inset-0 h-full w-full object-cover"
-					fetchpriority="high"
-					sizes="100vw"
-				/>
-				<div class="absolute inset-0 bg-linear-to-b from-olive-950/50 from-50% to-olive-950/95" />
-			</>
-		)
-	}
+<section class="relative flex min-h-96 flex-col items-center justify-center gap-4 bg-forest px-4 py-16 text-center text-stonewhite scheme-dark">
+	{section.backgroundImage && (
+		<>
+			<Image
+				src={Media.getFile(section.backgroundImage)}
+				class="absolute inset-0 h-full w-full object-cover"
+				fetchpriority="high"
+				sizes="100vw"
+			/>
+			<div class="absolute inset-0 bg-linear-to-b from-olive-950/50 from-50% to-olive-950/95" />
+		</>
+	)}
 
 	<div class="relative max-w-2xl">
 		<h2 class="mb-4 text-stonewhite">
@@ -37,12 +33,10 @@ const { section } = Astro.props;
 
 		<Markdown content={section.content} />
 
-		{
-			section.button && (
-				<a class="button button-outline mt-10" href={section.button.link}>
-					{section.button.label}
-				</a>
-			)
-		}
+		{section.button && (
+			<a class="button button-outline mt-10" href={section.button.link}>
+				{section.button.label}
+			</a>
+		)}
 	</div>
 </section>

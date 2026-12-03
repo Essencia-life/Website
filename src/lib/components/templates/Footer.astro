@@ -9,8 +9,15 @@ import { titleSuffix } from '#lib/config';
 import Image from '#lib/components/atoms/Image.svelte';
 import footerImage from '#lib/assets/media/footer.png?as=run:0';
 
-const platforms = footerData.platforms.map((name) => socialMediaData.platforms.find((it) => it.name === name)!);
-const icons: Record<string, any> = { instagram: SiInstagram, telegram: SiTelegram, youtube: SiYoutube, facebook: SiFacebook };
+const platforms = footerData.platforms.map((name) =>
+	socialMediaData.platforms.find((it) => it.name === name)!
+);
+const icons: Record<string, any> = {
+	instagram: SiInstagram,
+	telegram: SiTelegram,
+	youtube: SiYoutube,
+	facebook: SiFacebook
+};
 ---
 
 <footer class="-mt-34">
@@ -28,33 +35,31 @@ const icons: Record<string, any> = { instagram: SiInstagram, telegram: SiTelegra
 		<div class="page-content grid gap-4 text-parchment md:grid-cols-4 md:min-h-32">
 			<div class="flex flex-row-reverse justify-between md:flex-col">
 				<div>
-					<a href={footerData.cta.link} class="button button-primary">{footerData.cta.label}</a>
+					<a href={footerData.cta.link} class="button button-primary">
+						{footerData.cta.label}
+					</a>
 				</div>
 
 				<div class="flex gap-3 items-center opacity-75">
-					{
-						platforms.map((platform) => {
-							const Icon = icons[platform.name];
-							return (
-								<a href={platform.link} target="_blank" aria-label={platform.label} class="no-link">
-									<Icon title="" />
-								</a>
-							);
-						})
-					}
+					{platforms.map((platform) => {
+						const Icon = icons[platform.name];
+						return (
+							<a href={platform.link} target="_blank" aria-label={platform.label} class="no-link">
+								<Icon title="" />
+							</a>
+						);
+					})}
 				</div>
 			</div>
-			{
-				footerData.links.map((group) => (
-					<div class="flex flex-col gap-3">
-						{group.map(({ link, label }) => (
-							<a href={link} class="text-inherit">
-								{label}
-							</a>
-						))}
-					</div>
-				))
-			}
+			{footerData.links.map((group) => (
+				<div class="flex flex-col gap-3">
+					{group.map(({ link, label }) => (
+						<a href={link} class="text-inherit">
+							{label}
+						</a>
+					))}
+				</div>
+			))}
 		</div>
 
 		<div class="page-content text-parchment text-center text-xs mt-8 border-t border-t-parchment/30 py-4">

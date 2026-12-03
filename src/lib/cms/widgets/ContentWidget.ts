@@ -74,6 +74,6 @@ export const contentWidgetField = {
 					]
 				}
 			]
-		},
+		}
 	] as const
 } satisfies ObjectField;

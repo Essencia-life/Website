@@ -17,6 +17,11 @@ const page = entry.data as PageData;
 const { meta } = page;
 ---
 
-<Site title={meta.title} description={meta.description} image={meta.cover && Media.getFile(meta.cover).img.src} noindex={meta.noindex}>
+<Site
+	title={meta.title}
+	description={meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	noindex={meta.noindex}
+>
 	<Page page={page} />
 </Site>

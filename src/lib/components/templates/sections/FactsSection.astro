@@ -12,20 +12,16 @@ const { section } = Astro.props;
 
 <section class="dark py-8">
 	<div class="page-content">
-		<ul
-			class="mb-8 flex flex-wrap gap-8 *:not-last:border-white/50 *:not-last:pr-8 md:*:not-last:border-r"
-		>
-			{
-				section.facts.map((fact) => (
-					<li>
-						<b class="mb-1 block font-serif text-3xl leading-none font-bold">
-							{fact.title}
-							{fact.suffix && <span class="text-base">{fact.suffix}</span>}
-						</b>
-						<i class="text-sm">{fact.subtitle}</i>
-					</li>
-				))
-			}
+		<ul class="mb-8 flex flex-wrap gap-8 *:not-last:border-white/50 *:not-last:pr-8 md:*:not-last:border-r">
+			{section.facts.map((fact) => (
+				<li>
+					<b class="mb-1 block font-serif text-3xl leading-none font-bold">
+						{fact.title}
+						{fact.suffix && <span class="text-base">{fact.suffix}</span>}
+					</b>
+					<i class="text-sm">{fact.subtitle}</i>
+				</li>
+			))}
 		</ul>
 
 		<Markdown content={section.content} />

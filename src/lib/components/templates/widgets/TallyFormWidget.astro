@@ -26,7 +26,10 @@ const src = `https://tally.so/embed/${widget.id}?alignLeft=1&hideTitle=1&transpa
 		script.src = scriptSrc;
 		script.onload = script.onerror = () => {
 			if (window.Tally) window.Tally.loadEmbeds();
-			else document.querySelectorAll<HTMLIFrameElement>('iframe[data-tally-src]:not([src])').forEach((el) => (el.src = el.dataset.tallySrc!));
+			else
+				document
+					.querySelectorAll<HTMLIFrameElement>('iframe[data-tally-src]:not([src])')
+					.forEach((el) => (el.src = el.dataset.tallySrc!));
 		};
 		document.body.append(script);
 	}

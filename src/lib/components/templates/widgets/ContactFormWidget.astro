@@ -21,92 +21,123 @@ const failed = result?.error && !isInputError(result.error);
 // values come back from the submitted form so a failed send does not lose the message
 let values: Record<string, string> = {};
 if (result?.error) {
-	const form = await Astro.request.clone().formData().catch(() => undefined);
-	values = Object.fromEntries([...(form?.entries() ?? [])].map(([key, value]) => [key, String(value)]));
+	const form = await Astro.request
+		.clone()
+		.formData()
+		.catch(() => undefined);
+	values = Object.fromEntries(
+		[...(form?.entries() ?? [])].map(([key, value]) => [key, String(value)])
+	);
 }
 const topic = values.topic ?? Astro.url.searchParams.get('topic') ?? '';
 const err = (name: string) => fieldErrors[name as keyof typeof fieldErrors]?.[0];
 const classes = (name?: string) =>
 	`focus:ring-opacity-50 mt-1 block w-full rounded-md shadow-sm focus:ring user-invalid:border-rose-400 ${
-		name && err(name) ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-300' : 'border-gray-400 focus:border-olive-500 focus:ring-olive-300'
+		name && err(name)
+			? 'border-rose-400 focus:border-rose-500 focus:ring-rose-300'
+			: 'border-gray-400 focus:border-olive-500 focus:ring-olive-300'
 	}`;
 ---
 
-{
-	success ? (
-		<div id="success" class="mb-8 rounded-lg bg-olive-100 p-4 text-olive-800">
-			<Markdown content={widget.successMessage} />
+{success ? (
+	<div id="success" class="mb-8 rounded-lg bg-olive-100 p-4 text-olive-800">
+		<Markdown content={widget.successMessage} />
+	</div>
+) : (
+	<form
+		method="POST"
+		action={`${Astro.url.pathname}${actions.contact}`}
+		class="mb-8 gap-x-12 gap-y-4 lg:flex lg:flex-row-reverse"
+	>
+		<div class="flex flex-col items-center gap-8 p-4 text-center">
+			<Image
+				src={Media.getFile(widget.image)}
+				class="aspect-square w-86 justify-self-end object-cover drop-shadow-2xl/35"
+				style="border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%"
+			/>
+			<p class="text-terra/70 max-w-55 text-[0.92rem] leading-relaxed italic">{widget.caption}</p>
 		</div>
-	) : (
-		<form method="POST" action={`${Astro.url.pathname}${actions.contact}`} class="mb-8 gap-x-12 gap-y-4 lg:flex lg:flex-row-reverse">
-			<div class="flex flex-col items-center gap-8 p-4 text-center">
-				<Image
-					src={Media.getFile(widget.image)}
-					class="aspect-square w-86 justify-self-end object-cover drop-shadow-2xl/35"
-					style="border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%"
-				/>
-				<p class="text-terra/70 max-w-55 text-[0.92rem] leading-relaxed italic">{widget.caption}</p>
-			</div>
 
-			<div id="form" class="flex flex-1 flex-col gap-4">
-				<FormField label="Topic">
-					<select required name="topic" class={classes()}>
-						<option value="" selected={!topic} disabled>
-							Why you approach us?
+		<div id="form" class="flex flex-1 flex-col gap-4">
+			<FormField label="Topic">
+				<select required name="topic" class={classes()}>
+					<option value="" selected={!topic} disabled>
+						Why you approach us?
+					</option>
+					{Object.entries(topicMap).map(([key, { label }]) => (
+						<option value={key} selected={key === topic}>
+							{label}
 						</option>
-						{Object.entries(topicMap).map(([key, { label }]) => (
-							<option value={key} selected={key === topic}>
-								{label}
-							</option>
-						))}
-					</select>
-				</FormField>
+					))}
+				</select>
+			</FormField>
 
-				<FormField label="Your Name" error={err('name')}>
-					<input type="text" name="name" required minlength="3" maxlength="100" value={values.name ?? ''} class={classes('name')} placeholder="Enter your name" />
-				</FormField>
+			<FormField label="Your Name" error={err('name')}>
+				<input
+					type="text"
+					name="name"
+					required
+					minlength="3"
+					maxlength="100"
+					value={values.name ?? ''}
+					class={classes('name')}
+					placeholder="Enter your name"
+				/>
+			</FormField>
 
-				<FormField label="Your Email" error={err('email')}>
-					<input type="email" name="email" required maxlength="254" value={values.email ?? ''} class={classes('email')} placeholder="Enter your Email address" />
-				</FormField>
+			<FormField label="Your Email" error={err('email')}>
+				<input
+					type="email"
+					name="email"
+					required
+					maxlength="254"
+					value={values.email ?? ''}
+					class={classes('email')}
+					placeholder="Enter your Email address"
+				/>
+			</FormField>
 
-				<FormField label="Your Phone (optional)" error={err('phone')}>
-					<input
-						type="tel"
-						name="phone"
-						pattern="\+?[\d\s()./\-]{6,20}"
-						value={values.phone ?? ''}
-						class={classes('phone')}
-						placeholder="Enter your phone number"
-					/>
-				</FormField>
+			<FormField label="Your Phone (optional)" error={err('phone')}>
+				<input
+					type="tel"
+					name="phone"
+					pattern="\+?[\d\s()./\-]{6,20}"
+					value={values.phone ?? ''}
+					class={classes('phone')}
+					placeholder="Enter your phone number"
+				/>
+			</FormField>
 
-				<FormField label="Your Message" error={err('message')} class="col-span-2">
-					<textarea name="message" required class={`min-h-40 ${classes('message')}`} placeholder="Write your message here...">{values.message ?? ''}</textarea>
-				</FormField>
+			<FormField label="Your Message" error={err('message')} class="col-span-2">
+				<textarea
+					name="message"
+					required
+					class={`min-h-40 ${classes('message')}`}
+					placeholder="Write your message here..."
+				>{values.message ?? ''}</textarea>
+			</FormField>
 
-				<altcha-widget challenge="/altcha/challenge" />
+			<altcha-widget challenge="/altcha/challenge" />
 
-				{failed && (
-					<div class="mb-8 rounded-lg bg-rose-100 p-4 text-rose-800">
-						<Markdown content={widget.errorMessage} />
-					</div>
-				)}
-
-				<noscript>
-					<p class="text-sm">
-						The form needs JavaScript for its spam protection. Without it, please write to us on
-						<a href="https://wa.me/351911514554">WhatsApp</a>.
-					</p>
-				</noscript>
-
-				<div>
-					<button class="button button-primary">Submit</button>
+			{failed && (
+				<div class="mb-8 rounded-lg bg-rose-100 p-4 text-rose-800">
+					<Markdown content={widget.errorMessage} />
 				</div>
+			)}
+
+			<noscript>
+				<p class="text-sm">
+					The form needs JavaScript for its spam protection. Without it, please write to us on
+					<a href="https://wa.me/351911514554">WhatsApp</a>.
+				</p>
+			</noscript>
+
+			<div>
+				<button class="button button-primary">Submit</button>
 			</div>
-		</form>
-	)
-}
+		</div>
+	</form>
+)}
 
 <script>
 	import 'altcha';

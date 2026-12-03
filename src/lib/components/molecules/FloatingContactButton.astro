@@ -13,32 +13,39 @@ const SiWhatsapp = icon(SiWhatsappIcon);
 const show = !Astro.url.pathname.startsWith('/contact');
 ---
 
-{
-	show && (
-		<aside class="fixed right-4 bottom-4">
-			<div popover id="contact-options" class="flex flex-col gap-2 p-2">
-				<a href="/contact#form" class="fab small no-link text-teal-700 dark:text-teal-300" aria-label="Contact form">
-					<Mail size={20} />
-				</a>
-				<a href="https://wa.me/351911514554" target="_blank" class="fab small no-link text-lime-600 dark:text-lime-400" aria-label="WhatsApp">
-					<SiWhatsapp size={20} />
-				</a>
-			</div>
-			<button class="fab" popovertarget="contact-options" aria-label="Contact">
-				<span class="closed-icon">
-					<MessageSquare size={24} />
-				</span>
-				<span class="opened-icon">
-					<Close size={24} />
-				</span>
-			</button>
-			{/* without popover support the button is replaced by a plain link */}
-			<a href="/contact#form" class="fab no-link fallback" aria-label="Contact">
-				<MessageSquare size={24} />
+{show && (
+	<aside class="fixed right-4 bottom-4">
+		<div popover id="contact-options" class="flex flex-col gap-2 p-2">
+			<a
+				href="/contact#form"
+				class="fab small no-link text-teal-700 dark:text-teal-300"
+				aria-label="Contact form"
+			>
+				<Mail size={20} />
 			</a>
-		</aside>
-	)
-}
+			<a
+				href="https://wa.me/351911514554"
+				target="_blank"
+				class="fab small no-link text-lime-600 dark:text-lime-400"
+				aria-label="WhatsApp"
+			>
+				<SiWhatsapp size={20} />
+			</a>
+		</div>
+		<button class="fab" popovertarget="contact-options" aria-label="Contact">
+			<span class="closed-icon">
+				<MessageSquare size={24} />
+			</span>
+			<span class="opened-icon">
+				<Close size={24} />
+			</span>
+		</button>
+		{/* without popover support the button is replaced by a plain link */}
+		<a href="/contact#form" class="fab no-link fallback" aria-label="Contact">
+			<MessageSquare size={24} />
+		</a>
+	</aside>
+)}
 
 <style>
 	.fallback {

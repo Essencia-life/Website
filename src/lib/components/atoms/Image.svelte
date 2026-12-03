@@ -10,7 +10,7 @@
 	}
 
 	function lqipToBackground(lqip) {
-		return lqip[0] === '#' ? lqip : `url(data:image/webp;base64,${lqip}) no-repeat center/cover`
+		return lqip[0] === '#' ? lqip : `url(data:image/webp;base64,${lqip}) no-repeat center/cover`;
 	}
 
 	function srcsetVercel(src: string, widths: string | number[] = [], quality = 100) {
@@ -34,7 +34,7 @@
 				if (import.meta.env.DEV || inPreview) vercelUrl = `${src}#${vercelUrl}`;
 				return `${vercelUrl} ${width}w`;
 			})
-			.join(', ')
+			.join(', ');
 	}
 
 	const {
@@ -56,7 +56,7 @@
 <img
 	width={width || img?.w}
 	height={height || img?.h}
-	style:background={background}
+	style:background
 	{...restProps}
 	{srcset}
 	{sizes}

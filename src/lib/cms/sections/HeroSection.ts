@@ -13,7 +13,7 @@ export const heroSectionField = {
 		{
 			name: 'supline',
 			label: 'Superline',
-			hint: 'Is part of the headline but displayed above',
+			hint: 'Is part of the headline but displayed above'
 		},
 		{
 			name: 'headline',
@@ -30,7 +30,7 @@ export const heroSectionField = {
 			hint: 'Choose horizontal image. It will be stretched to cover to whole section and display behind an overlay',
 			widget: 'image',
 			choose_url: false,
-			required: false,
+			required: false
 		},
 		{
 			name: 'button',

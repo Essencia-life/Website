@@ -10,22 +10,27 @@ interface Props {
 const { widget } = Astro.props;
 ---
 
-<div class="grid md:grid-cols-[repeat(var(--columns),1fr)] gap-4 text-sm mt-4" style={`--columns:${widget.priceGroups.length}`}>
-	{
-		widget.priceGroups.map((group) => (
-			<Card>
-				<h4 class="uppercase mb-2">{group.headline}</h4>
-				<table class="w-full">
-					{group.prices.map((price) => (
-						<tr>
-							<th class="font-normal text-gray-600 dark:text-stone-600 text-left py-1">{price.label}</th>
-							<td class="text-right font-semibold py-1">{price.price}</td>
-						</tr>
-					))}
-				</table>
-			</Card>
-		))
-	}
+<div
+	class="grid md:grid-cols-[repeat(var(--columns),1fr)] gap-4 text-sm mt-4"
+	style={`--columns:${widget.priceGroups.length}`}
+>
+	{widget.priceGroups.map((group) => (
+		<Card>
+			<h4 class="uppercase mb-2">{group.headline}</h4>
+			<table class="w-full">
+				{group.prices.map((price) => (
+					<tr>
+						<th class="font-normal text-gray-600 dark:text-stone-600 text-left py-1">
+							{price.label}
+						</th>
+						<td class="text-right font-semibold py-1">{price.price}</td>
+					</tr>
+				))}
+			</table>
+		</Card>
+	))}
 </div>
 <div class="italic text-xs mt-2 mb-6 text-gray-500 dark:text-stone-500">{widget.subtext}</div>
-<a href={widget.button.link} class="button button-primary">{widget.button.label}</a>
+<a href={widget.button.link} class="button button-primary">
+	{widget.button.label}
+</a>

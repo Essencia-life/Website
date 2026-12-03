@@ -29,15 +29,18 @@ const { event } = Astro.props;
 const isMoreThanOneDay = event.end.getTime() - event.start.getTime() > 24 * 60 * 60 * 1000;
 const isPast = event.start.getTime() < Date.now();
 const date = (value: Date) => value.toLocaleDateString('en', { dateStyle: 'long' });
-const time = (value: Date) => value.toLocaleTimeString('en', { timeZone: 'Europe/Lisbon', hour: 'numeric', minute: '2-digit' });
-const external = { target: '_blank', rel: 'noopener noreferrer', referrerpolicy: 'no-referrer' } as const;
+const time = (value: Date) =>
+	value.toLocaleTimeString('en', { timeZone: 'Europe/Lisbon', hour: 'numeric', minute: '2-digit' });
+const external = {
+	target: '_blank',
+	rel: 'noopener noreferrer',
+	referrerpolicy: 'no-referrer'
+} as const;
 const buttonClass = 'button w-full gap-4! px-4!';
 const showButtons = ((event.booking_link || event.car_sharing_link) && !isPast) || event.info_link;
 ---
 
-<div
-	class="lg:[grid-template-areas:'cover_content''cover_description''buttons_description''organizers_description'] overflow-hidden wrap-break-word lg:mx-auto lg:grid lg:max-w-300 lg:grid-cols-[30%_auto] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8 lg:px-8 lg:pt-16 pb-50"
->
+<div class="lg:[grid-template-areas:'cover_content''cover_description''buttons_description''organizers_description'] overflow-hidden wrap-break-word lg:mx-auto lg:grid lg:max-w-300 lg:grid-cols-[30%_auto] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8 lg:px-8 lg:pt-16 pb-50">
 	<div style="grid-area: cover">
 		<Image
 			src={Media.getFile(event.cover_image)}
@@ -59,52 +62,48 @@ const showButtons = ((event.booking_link || event.car_sharing_link) && !isPast) 
 
 			<div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 font-medium">
 				<Calendar size={20} />
-				{
-					isMoreThanOneDay ? (
+				{isMoreThanOneDay ? (
+					<time>
+						{date(event.start)} &mdash; {date(event.end)}
+					</time>
+				) : (
+					<>
 						<time>
-							{date(event.start)} &mdash; {date(event.end)}
+							{date(event.start)} {event.frequency && `(${event.frequency})`}
 						</time>
-					) : (
-						<>
-							<time>
-								{date(event.start)} {event.frequency && `(${event.frequency})`}
-							</time>
-							<Clock size={20} />
-							<time>
-								{time(event.start)} &ndash; {time(event.end)}
-							</time>
-						</>
-					)
-				}
+						<Clock size={20} />
+						<time>
+							{time(event.start)} &ndash; {time(event.end)}
+						</time>
+					</>
+				)}
 				<MapPin size={20} />
 				<address class="not-italic">Essência Shala, Aljezur, Portugal</address>
 			</div>
 		</div>
 
-		{
-			showButtons && (
-				<div style="grid-area: buttons" class="mt-8 flex flex-col gap-4">
-					{event.booking_link && !isPast && (
-						<a href={event.booking_link} class={`${buttonClass} button-primary`} {...external}>
-							{event.type === 'retreat' ? <CalendarCheck size={20} /> : <Ticket size={20} />}
-							{event.type === 'retreat' ? 'Book your spot' : 'Get your ticket'}
-						</a>
-					)}
-					{event.type !== 'retreat' && event.car_sharing_link && !isPast && (
-						<a href={event.car_sharing_link} class={buttonClass} {...external}>
-							<Car size={20} />
-							Car-Sharing Telegram Group
-						</a>
-					)}
-					{event.info_link && (
-						<a href={event.info_link} class={buttonClass} {...external}>
-							<SquareArrowOutUpRight size={20} />
-							More information
-						</a>
-					)}
-				</div>
-			)
-		}
+		{showButtons && (
+			<div style="grid-area: buttons" class="mt-8 flex flex-col gap-4">
+				{event.booking_link && !isPast && (
+					<a href={event.booking_link} class={`${buttonClass} button-primary`} {...external}>
+						{event.type === 'retreat' ? <CalendarCheck size={20} /> : <Ticket size={20} />}
+						{event.type === 'retreat' ? 'Book your spot' : 'Get your ticket'}
+					</a>
+				)}
+				{event.type !== 'retreat' && event.car_sharing_link && !isPast && (
+					<a href={event.car_sharing_link} class={buttonClass} {...external}>
+						<Car size={20} />
+						Car-Sharing Telegram Group
+					</a>
+				)}
+				{event.info_link && (
+					<a href={event.info_link} class={buttonClass} {...external}>
+						<SquareArrowOutUpRight size={20} />
+						More information
+					</a>
+				)}
+			</div>
+		)}
 
 		<div style="grid-area: description">
 			<hr class="my-8" />
@@ -112,24 +111,28 @@ const showButtons = ((event.booking_link || event.car_sharing_link) && !isPast) 
 			<Markdown content={event.description} />
 		</div>
 
-		{
-			event.organizers?.length ? (
-				<div style="grid-area: organizers">
-					<hr class="my-8" />
+		{event.organizers?.length ? (
+			<div style="grid-area: organizers">
+				<hr class="my-8" />
 
-					<h3 class="mt-0! text-xs! font-bold tracking-widest uppercase opacity-70">Hosted by:</h3>
+				<h3 class="mt-0! text-xs! font-bold tracking-widest uppercase opacity-70">Hosted by:</h3>
 
-					{event.organizers.map((organizer) => (
-						<div class:list={['mt-4 grid gap-x-4 gap-y-1', { 'grid-cols-[auto_1fr]': organizer.photo }]}>
-							<div class="row-span-2 aspect-square w-14 overflow-hidden rounded-full">
-								<Image src={Media.getFile(organizer.photo)} alt={`Photo of ${organizer.name}`} class="max-h-full object-cover" />
-							</div>
-							<div class="font-medium">{organizer.name}</div>
-							<div>{organizer.description}</div>
+				{event.organizers.map((organizer) => (
+					<div
+						class:list={['mt-4 grid gap-x-4 gap-y-1', { 'grid-cols-[auto_1fr]': organizer.photo }]}
+					>
+						<div class="row-span-2 aspect-square w-14 overflow-hidden rounded-full">
+							<Image
+								src={Media.getFile(organizer.photo)}
+								alt={`Photo of ${organizer.name}`}
+								class="max-h-full object-cover"
+							/>
 						</div>
-					))}
-				</div>
-			) : null
-		}
+						<div class="font-medium">{organizer.name}</div>
+						<div>{organizer.description}</div>
+					</div>
+				))}
+			</div>
+		) : null}
 	</div>
 </div>

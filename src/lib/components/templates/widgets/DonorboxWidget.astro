@@ -14,7 +14,11 @@ const { widget } = Astro.props;
 <div class="flex justify-center">
 	<div class="shadow-xl">
 		<div class="overflow-hidden rounded-xl">
-			<dbox-widget campaign={widget.campaign} type="donation_form" enable-auto-scroll="true"></dbox-widget>
+			<dbox-widget
+				campaign={widget.campaign}
+				type="donation_form"
+				enable-auto-scroll="true"
+			></dbox-widget>
 		</div>
 	</div>
 </div>

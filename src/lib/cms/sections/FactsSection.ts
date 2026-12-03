@@ -19,7 +19,7 @@ export const factsSectionField = {
 			fields: [
 				{
 					name: 'title',
-					label: 'Title',
+					label: 'Title'
 				},
 				{
 					name: 'suffix',

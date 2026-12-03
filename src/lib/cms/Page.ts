@@ -18,8 +18,8 @@ export const pageCollection = {
 	folder: 'src/lib/content/pages',
 	nested: {
 		depth: 2,
-		summary: "{{meta.title}}",
-		subfolders: false,
+		summary: '{{meta.title}}',
+		subfolders: false
 	},
 	meta: {
 		path: {}
@@ -51,7 +51,7 @@ export const pageCollection = {
 					widget: 'boolean',
 					hint: 'This page should not be indexed by search engine crawlers/robots',
 					required: false,
-					default: false,
+					default: false
 				}
 			] as const
 		},
@@ -68,7 +68,7 @@ export const pageCollection = {
 				peopleSectionField,
 				factsSectionField,
 				joinUsColumnsSectionField,
-				healingOffersSectionField,
+				healingOffersSectionField
 			] as const
 		}
 	] as const

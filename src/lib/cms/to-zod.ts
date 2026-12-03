@@ -9,12 +9,27 @@ import { z } from 'astro/zod';
  */
 type CmsField = Record<string, any>;
 
-const strings = new Set(['string', 'text', 'markdown', 'richtext', 'code', 'color', 'uuid', 'file', 'image', 'map', 'hidden', 'compute', 'datetime']);
+const strings = new Set([
+	'string',
+	'text',
+	'markdown',
+	'richtext',
+	'code',
+	'color',
+	'uuid',
+	'file',
+	'image',
+	'map',
+	'hidden',
+	'compute',
+	'datetime'
+]);
 
 const optionValue = (option: unknown) =>
 	typeof option === 'object' && option !== null ? (option as { value: unknown }).value : option;
 
-const selectValue = (option: unknown): z.ZodTypeAny => z.literal(optionValue(option) as string | number | boolean | null);
+const selectValue = (option: unknown): z.ZodTypeAny =>
+	z.literal(optionValue(option) as string | number | boolean | null);
 
 function widgetToZod(field: CmsField): z.ZodTypeAny {
 	const widget: string = field.widget ?? 'string';
@@ -30,9 +45,14 @@ function widgetToZod(field: CmsField): z.ZodTypeAny {
 		case 'select': {
 			const options: unknown[] = field.options ?? [];
 			const [first, ...rest] = options.map(selectValue);
-			const one = first ? (rest.length ? z.union([first, rest[0], ...rest.slice(1)]) : first) : z.string();
+			const one = first
+				? rest.length
+					? z.union([first, rest[0], ...rest.slice(1)])
+					: first
+				: z.string();
 			// the "empty" option (value null) is stored by Sveltia as an empty string
-			if (options.some((option) => optionValue(option) === null)) return z.union([one, z.literal('')]).nullish();
+			if (options.some((option) => optionValue(option) === null))
+				return z.union([one, z.literal('')]).nullish();
 			return field.multiple ? z.array(one) : one;
 		}
 		case 'relation':
@@ -54,7 +74,10 @@ function listToZod(field: CmsField): z.ZodTypeAny {
 		const variants = (field.types as CmsField[]).map((type) =>
 			fieldsToZod(type.fields ?? []).extend({ [typeKey]: z.literal(type.name) })
 		);
-		item = z.discriminatedUnion(typeKey, variants as [(typeof variants)[number], ...typeof variants]);
+		item = z.discriminatedUnion(
+			typeKey,
+			variants as [(typeof variants)[number], ...typeof variants]
+		);
 	} else if (field.fields) {
 		item = fieldsToZod(field.fields);
 	} else if (field.field) {

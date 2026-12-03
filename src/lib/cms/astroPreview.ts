@@ -2,9 +2,7 @@ import { Component, type ComponentType } from 'react';
 import type { CustomPreviewTemplateProps } from '@sveltia/cms';
 
 /** Plain entry data out of the CMS's immutable entry object. */
-export function extractEntryData(
-	entry: CustomPreviewTemplateProps['entry']
-): unknown {
+export function extractEntryData(entry: CustomPreviewTemplateProps['entry']): unknown {
 	if (!entry) return entry;
 	try {
 		if (typeof entry.getIn === 'function') {

@@ -6,7 +6,7 @@
  * (2 spaces, trailing newline, key order of the collection), same file locations and the
  * same commit message format as configured in /admin/+page.svelte.
  *
- * This module has no SvelteKit imports, so it can be tested in plain Node.
+ * No framework imports, so it can be tested in plain Node.
  */
 
 export type TallyFile = {

@@ -14,34 +14,38 @@ const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', mont
 ---
 
 <div class="events">
-	{
-		events.map((event) => {
-			const linkUrl = `/${event.type}s/${event.slug}`;
-			const isMoreThanOneDay = event.end.getTime() - event.start.getTime() > ms('1d');
-			return (
-				<a href={linkUrl} class="event no-link">
-					<EventRibbon event={event}>
-						<Image
-							src={Media.getFile(event.cover_image)}
-							alt=""
-							loading="lazy"
-							style={`view-transition-name: event-cover-${event.slug}`}
-							class="aspect-4/5 object-cover max-sm:h-auto max-sm:w-full sm:h-[38vh] sm:w-auto"
-						/>
-					</EventRibbon>
-					<div style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
-						<div style="display: flex; justify-content: space-between">
-							<small class={`type-${event.type}`}>{event.type}</small>
-							<time datetime={event.start.toISOString()} style="font-weight: 500">
-								{isMoreThanOneDay ? <>{day(event.start)} &mdash; {day(event.end)}</> : day(event.start)}
-							</time>
-						</div>
-						<h3>{event.title}</h3>
+	{events.map((event) => {
+		const linkUrl = `/${event.type}s/${event.slug}`;
+		const isMoreThanOneDay = event.end.getTime() - event.start.getTime() > ms('1d');
+		return (
+			<a href={linkUrl} class="event no-link">
+				<EventRibbon event={event}>
+					<Image
+						src={Media.getFile(event.cover_image)}
+						alt=""
+						loading="lazy"
+						style={`view-transition-name: event-cover-${event.slug}`}
+						class="aspect-4/5 object-cover max-sm:h-auto max-sm:w-full sm:h-[38vh] sm:w-auto"
+					/>
+				</EventRibbon>
+				<div style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
+					<div style="display: flex; justify-content: space-between">
+						<small class={`type-${event.type}`}>{event.type}</small>
+						<time datetime={event.start.toISOString()} style="font-weight: 500">
+							{isMoreThanOneDay ? (
+								<>
+									{day(event.start)} &mdash; {day(event.end)}
+								</>
+							) : (
+								day(event.start)
+							)}
+						</time>
 					</div>
-				</a>
-			);
-		})
-	}
+					<h3>{event.title}</h3>
+				</div>
+			</a>
+		);
+	})}
 </div>
 
 <style>

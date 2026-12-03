@@ -10,17 +10,41 @@ interface Props {
 }
 
 const { variant } = Astro.props;
-const navigation = headerData.navigation as { label: string; link: string; children?: { label: string; link: string }[] }[];
+const navigation = headerData.navigation as {
+	label: string;
+	link: string;
+	children?: { label: string; link: string }[];
+}[];
 ---
 
 <nav class={variant}>
 	<ul>
-		{
-			navigation.map((item) =>
-				item.children?.length ? (
-					variant === 'header' ? (
-						<li>
-							<a href={item.link} class="root">{item.label}</a>
+		{navigation.map((item) =>
+			item.children?.length ? (
+				variant === 'header' ? (
+					<li>
+						<a href={item.link} class="root">
+							{item.label}
+						</a>
+						<div class="children">
+							<ul>
+								{item.children.map((child) => (
+									<li>
+										<a href={child.link}>{child.label}</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					</li>
+				) : (
+					<li>
+						<details>
+							<summary class="root">
+								<a href={item.link}>{item.label}</a>
+								<span class="toggle" aria-hidden="true">
+									<ChevronDown />
+								</span>
+							</summary>
 							<div class="children">
 								<ul>
 									{item.children.map((child) => (
@@ -30,37 +54,17 @@ const navigation = headerData.navigation as { label: string; link: string; child
 									))}
 								</ul>
 							</div>
-						</li>
-					) : (
-						<li>
-							<details>
-								<summary class="root">
-									<a href={item.link}>{item.label}</a>
-									<span class="toggle" aria-hidden="true">
-										<ChevronDown />
-									</span>
-								</summary>
-								<div class="children">
-									<ul>
-										{item.children.map((child) => (
-											<li>
-												<a href={child.link}>{child.label}</a>
-											</li>
-										))}
-									</ul>
-								</div>
-							</details>
-						</li>
-					)
-				) : (
-					<li>
-						<a href={item.link} class="root">
-							{item.label}
-						</a>
+						</details>
 					</li>
 				)
+			) : (
+				<li>
+					<a href={item.link} class="root">
+						{item.label}
+					</a>
+				</li>
 			)
-		}
+		)}
 	</ul>
 </nav>
 
@@ -68,7 +72,10 @@ const navigation = headerData.navigation as { label: string; link: string; child
 	// keep the opened submenu in view inside the scrollable sidebar
 	document.querySelectorAll<HTMLDetailsElement>('.sidebar details').forEach((details) =>
 		details.addEventListener('toggle', () => {
-			if (details.open) details.querySelector('.children')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+			if (details.open)
+				details
+					.querySelector('.children')
+					?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 		})
 	);
 </script>

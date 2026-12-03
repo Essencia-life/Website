@@ -29,6 +29,6 @@ export const contactFormWidgetField = {
 			name: 'errorMessage',
 			label: 'Error message',
 			widget: 'richtext'
-		},
+		}
 	] as const
 } satisfies ObjectField;

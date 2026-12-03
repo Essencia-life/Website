@@ -75,7 +75,7 @@ export async function initCms() {
 						{
 							name: 'platforms',
 							label: 'Platforms',
-									widget: 'list',
+							widget: 'list',
 							fields: [
 								{ name: 'name', label: 'Name', widget: 'hidden' },
 								{ name: 'label', label: 'Label' },

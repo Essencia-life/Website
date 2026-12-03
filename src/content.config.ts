@@ -5,7 +5,10 @@ import { pageCollection } from '#lib/cms/Page';
 import { eventCollection } from '#lib/cms/Event';
 
 // Folder and schema come from the Sveltia config, so a content file the CMS can write is one the build accepts.
-const collection = (config: { folder: string; fields: readonly Record<string, any>[] }, pattern: string) =>
+const collection = (
+	config: { folder: string; fields: readonly Record<string, any>[] },
+	pattern: string
+) =>
 	defineCollection({
 		loader: glob({ base: config.folder, pattern }),
 		schema: collectionToZod(config)

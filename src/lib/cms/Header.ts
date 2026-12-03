@@ -7,7 +7,7 @@ const labelAndLinkFields: Field[] = [
 		label: 'Link',
 		widget: 'relation',
 		collection: 'pages',
-		value_field: '/{{slug}}',
+		value_field: '/{{slug}}'
 	}
 ];
 
