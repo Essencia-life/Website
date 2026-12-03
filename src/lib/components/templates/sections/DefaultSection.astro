@@ -52,7 +52,7 @@ else classes.push('py-16', ...(last ? ['pb-50'] : []));
 ---
 
 <section id={section.id} class={classes.join(' ')}>
-	<div class:list={['page-content grid items-center gap-12', { 'md:grid-cols-2': settings?.layout?.startsWith('column') }]}>
+	<div class:list={['page-content grid grid-cols-1 items-center gap-12', { 'md:grid-cols-2': settings?.layout?.startsWith('column') }]}>
 		{
 			widgets.map((widget) => (
 				<div class:list={{ 'text-center': widget.settings?.textCenter }}>

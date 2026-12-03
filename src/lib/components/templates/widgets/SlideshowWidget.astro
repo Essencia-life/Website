@@ -22,7 +22,7 @@ const feature = 'scroll-marker-group: after';
 		{
 			photos.map(({ photo, caption }) => (
 				<figure class="relative m-0 min-w-full snap-center snap-always overflow-hidden rounded-2xl">
-					<Image src={photo} alt={caption ?? ''} loading="lazy" class="h-full max-w-full object-cover aspect-3/2" />
+					<Image src={photo} alt={caption ?? ''} loading="lazy" class="w-full h-full max-w-full object-cover aspect-3/2" />
 					{caption && (
 						<figcaption class="absolute inset-0 top-auto bg-linear-to-t from-black/95 to-black/0 p-4 pt-12 italic">{caption}</figcaption>
 					)}
