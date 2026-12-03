@@ -37,9 +37,9 @@ export default defineConfig({
 	adapter: vercel({
 		// the Tally webhook downloads images and talks to GitHub
 		maxDuration: 60,
-		// pages that depend on the current date are rendered on demand and cached for an hour; everything dynamic below is excluded
+		// pages that depend on the current date are rendered on demand and cached for six hours; everything dynamic below is excluded
 		isr: {
-			expiration: 60 * 60,
+			expiration: 6 * 60 * 60,
 			bypassToken: process.env.BYPASS_TOKEN,
 			exclude: [/^\/contact/, /^\/admin/, /^\/altcha/, /^\/_actions/]
 		},

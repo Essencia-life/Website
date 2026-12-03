@@ -1,16 +1,14 @@
 ---
-import type { GetStaticPaths } from 'astro';
 import Site from '../../layouts/Site.astro';
 import EventTemplate from '#lib/components/templates/Event.astro';
 import { Events } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
 
-export const getStaticPaths = (async () =>
-	Promise.all(
-		(await Events.getAllRetreatSlugs()).map(async ({ slug }) => ({ params: { slug }, props: { event: await Events.getEvent(slug) } }))
-	)) satisfies GetStaticPaths;
+// rendered on demand and cached (ISR, see astro.config.mjs): the next date of recurring events and the "past" state depend on now
+export const prerender = false;
 
-const { event } = Astro.props;
+const event = await Events.getEvent(Astro.params.slug!).catch(() => undefined);
+if (event?.type !== 'retreat') return new Response(null, { status: 404 });
 ---
 
 <Site

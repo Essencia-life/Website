@@ -53,18 +53,6 @@ export class Events {
 
 		return transformEvent([entry.id, entry.data as EventRaw]);
 	}
-
-	public static async getAllEventSlugs() {
-		return Events.slugsOfType('event');
-	}
-
-	public static async getAllRetreatSlugs() {
-		return Events.slugsOfType('retreat');
-	}
-
-	private static async slugsOfType(type: string) {
-		return (await getCollection('events')).filter((entry) => entry.data.type === type).map((entry) => ({ slug: entry.id }));
-	}
 }
 
 export class EventNotFound extends Error {
