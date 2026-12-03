@@ -17,7 +17,7 @@ const feature = 'scroll-marker-group: after';
 ---
 
 <!-- CSS-only variant: scroll markers and scroll buttons need no JS -->
-<div class="css-slideshow">
+<div class:list={['css-slideshow', { single: photos.length < 2 }]}>
 	<div class="gallery flex snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden rounded-2xl shadow-md">
 		{
 			photos.map(({ photo, caption }) => (
@@ -65,8 +65,27 @@ const feature = 'scroll-marker-group: after';
 		.gallery::scroll-marker-group {
 			display: flex;
 			justify-content: center;
+			align-items: center;
 			gap: 0.5rem;
-			padding: 0.75rem;
+			height: 2rem;
+		}
+
+		figcaption {
+			color: var(--color-stonewhite);
+		}
+
+		/* like the island: arrows only while hovering */
+		.gallery:not(:hover, :focus-within)::scroll-button(*) {
+			opacity: 0;
+		}
+
+		/* nothing to navigate with a single photo */
+		.single .gallery {
+			scroll-marker-group: none;
+		}
+
+		.single .gallery::scroll-button(*) {
+			display: none;
 		}
 
 		figure::scroll-marker {
