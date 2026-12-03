@@ -75,13 +75,17 @@ type FieldNames<Fields extends readonly any[]> = Fields extends readonly (infer 
  * Optional properties are marked with ? if required: false
  */
 export type InferFieldsObject<Fields extends readonly any[]> = {
-	[K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
-		? never
-		: K]: ExtractFieldByName<Fields, K & string> extends infer F ? InferFieldType<F> : never;
+	[
+		K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
+			? never
+			: K
+	]: ExtractFieldByName<Fields, K & string> extends infer F ? InferFieldType<F> : never;
 } & {
-	[K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
-		? K
-		: never]?: ExtractFieldByName<Fields, K & string> extends infer F
+	[
+		K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
+			? K
+			: never
+	]?: ExtractFieldByName<Fields, K & string> extends infer F
 		? Exclude<InferFieldType<F>, undefined>
 		: never;
 };
