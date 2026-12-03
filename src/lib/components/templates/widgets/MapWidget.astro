@@ -1,5 +1,5 @@
 ---
-import MapLoader from '../MapLoader.astro';
+import GoogleMap from '#lib/components/molecules/GoogleMap.astro';
 import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
 import type { InferFieldsObject } from '#lib/types/cms-types';
 
@@ -14,25 +14,5 @@ const position = `${lat}, ${lng}`;
 ---
 
 <div class="relative mb-50 min-h-128 overflow-hidden rounded-md">
-	<!-- the Maps script is only loaded once the map scrolls into view -->
-	<gmp-map map-id="4f26b6a2d5047a295c2a62b8" center={position} zoom="10" class="absolute inset-0 bg-stone-100">
-		<div class="loading absolute inset-0 flex items-stretch">
-			<div style="margin: auto">Loading Google Maps</div>
-		</div>
-
-		{
-			widget.placeId && (
-				<div class="widget-container" slot="control-block-end-inline-center">
-					<gmp-place-details-compact orientation="HORIZONTAL" class="max-w-[calc(100vw-4rem)] mb-8 w-md scheme-light">
-						<gmp-place-details-place-request place={widget.placeId} />
-						<gmp-place-all-content />
-					</gmp-place-details-compact>
-				</div>
-			)
-		}
-
-		<gmp-advanced-marker position={position} />
-	</gmp-map>
+	<GoogleMap position={position} placeId={widget.placeId} />
 </div>
-
-<MapLoader />
