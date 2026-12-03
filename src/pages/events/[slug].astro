@@ -5,8 +5,10 @@ import EventTemplate from '#lib/components/templates/Event.astro';
 import { Events } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
 
-export const getStaticPaths = (() =>
-	Events.getAllEventSlugs().map(({ slug }) => ({ params: { slug }, props: { event: Events.getEvent(slug) } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (async () =>
+	Promise.all(
+		(await Events.getAllEventSlugs()).map(async ({ slug }) => ({ params: { slug }, props: { event: await Events.getEvent(slug) } }))
+	)) satisfies GetStaticPaths;
 
 const { event } = Astro.props;
 ---

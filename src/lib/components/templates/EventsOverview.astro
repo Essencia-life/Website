@@ -15,8 +15,8 @@ interface Props {
 }
 
 const { filter } = Astro.props;
-const upcoming = filter === 'events' ? Events.getUpcomingEvents() : filter === 'retreats' ? Events.getUpcomingRetreats() : Events.getAllUpcoming();
-const past = filter === 'events' ? Events.getPastEvents() : filter === 'retreats' ? Events.getPastRetreats() : Events.getAllPast();
+const upcoming = await (filter === 'events' ? Events.getUpcomingEvents() : filter === 'retreats' ? Events.getUpcomingRetreats() : Events.getAllUpcoming());
+const past = await (filter === 'events' ? Events.getPastEvents() : filter === 'retreats' ? Events.getPastRetreats() : Events.getAllPast());
 
 const today = new Date();
 const eventsByYear = Map.groupBy(upcoming, (event) => event.start.getFullYear());

@@ -18,7 +18,7 @@ import { Events } from '#lib/server/Events';
 // rendered on demand and cached (ISR, see astro.config.mjs) so upcoming events stay current
 export const prerender = false;
 
-const upcomingEvents = Events.getAllUpcoming();
+const upcomingEvents = await Events.getAllUpcoming();
 const layout = (id: string) =>
 	id === 'about' ? 'flex-col-reverse lg:flex-row-reverse' : id === 'healing-center' ? 'flex-col lg:flex-row-reverse' : 'flex-col lg:flex-row';
 ---
