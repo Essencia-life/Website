@@ -6,7 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { imagetools } from './vite/plugins/imagetools.js';
 
 export default defineConfig({
-	// pages are separate documents, so links are prefetched on hover/focus to make clicks feel instant
+	// inline all CSS: no render-blocking stylesheet requests (about 14 KB gzip more HTML per page, not cached across pages)
+	build: { inlineStylesheets: 'always' },
+	// pages are separate documents, links are prefetched on hover/touch by a small inline script in Base.astro
 	redirects: {
 		'/about-3': '/eco-village',
 		'/kidstemple': '/eco-village/kids-temple',
