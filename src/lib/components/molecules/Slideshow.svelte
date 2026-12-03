@@ -141,6 +141,7 @@
 	}
 
 	.indicators > button {
+		cursor: pointer;
 		width: 0.5rem;
 		height: 0.5rem;
 		border-radius: 100%;
