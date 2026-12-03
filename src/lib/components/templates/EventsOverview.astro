@@ -221,6 +221,14 @@ const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : '
 	</div>
 </section>
 
+<script>
+	// bring the expanded hosting details into view once the transition has finished
+	const hosting = document.querySelector<HTMLElement>('#hosting');
+	hosting?.addEventListener('transitionend', () => {
+		if (hosting.matches(':target')) hosting.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+</script>
+
 <style is:global>
 	body:has(#hosting:target) a[href='#hosting'] {
 		display: none;
