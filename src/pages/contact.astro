@@ -1,0 +1,32 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Page from '#lib/components/templates/Page.astro';
+import Header from '#lib/components/templates/Header.astro';
+import Footer from '#lib/components/templates/Footer.astro';
+import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
+
+// form submissions (Astro Action) are rendered on demand
+export const prerender = false;
+
+const entry = await getEntry('pages', 'contact');
+if (!entry) return new Response(null, { status: 404 });
+const page = entry.data;
+---
+
+<Base title={page.meta.title} description={page.meta.description} noindex={page.meta.noindex}>
+	<div class="page">
+		<Header />
+		<div><Page page={page} /></div>
+		<Footer />
+		<FloatingContactButton />
+	</div>
+</Base>
+
+<style>
+	.page {
+		display: grid;
+		min-height: 100%;
+		grid-template-rows: auto 1fr auto;
+	}
+</style>

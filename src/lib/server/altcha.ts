@@ -1,43 +1,35 @@
-import { create, deriveHmacKeySecret, randomInt, CappedMap } from 'altcha-lib/frameworks/sveltekit';
+import { createChallenge, randomInt } from 'altcha-lib';
+import { deriveHmacKeySecret, verify } from 'altcha-lib/frameworks/shared';
 import { deriveKey } from 'altcha-lib/algorithms/pbkdf2';
-import { env } from '$env/dynamic/private';
 import { redis } from '#lib/server/redis';
 import ms from 'ms';
 
 const expiresIn = ms('10m');
+// the widget stores its solved payload in this cookie (see `setCookie` in the challenge)
+export const altchaCookie = { name: 'altcha', path: '/' };
 
-export const altcha = create({
-	// Verification HMAC secrets
-	hmacSignatureSecret: env.HMAC_SECRET ?? 'secret',
-	hmacKeySignatureSecret: await deriveHmacKeySecret(env.HMAC_SECRET ?? 'secret'),
+const hmacSignatureSecret = process.env.HMAC_SECRET ?? 'secret';
+const hmacKeySignatureSecret = await deriveHmacKeySecret(hmacSignatureSecret);
 
-	// Adjust challenge parameters
-	createChallengeParameters: () => {
-		return {
-			algorithm: 'PBKDF2/SHA-256',
-			// Adjust cost and counter depending on the algorithm
-			cost: 5_000,
-			counter: randomInt(5_000, 10_000),
-			expiresAt: new Date(Date.now() + expiresIn)
-		};
-	},
+const store = {
+	get: (key: string) => redis.get(`website:altcha:${key}`),
+	set: (key: string) => redis.set(`website:altcha:${key}`, 1, { ex: Math.floor(expiresIn / 1000) })
+};
 
-	// Key derivation function for the selected algorithm
-	deriveKey,
+export async function createAltchaChallenge() {
+	const challenge = await createChallenge({
+		deriveKey,
+		hmacSignatureSecret,
+		hmacKeySignatureSecret,
+		algorithm: 'PBKDF2/SHA-256',
+		cost: 5_000,
+		counter: randomInt(5_000, 10_000),
+		expiresAt: new Date(Date.now() + expiresIn)
+	});
 
-	// Use a cookie instead of form data to send the payload
-	setCookie: {
-		name: 'altcha',
-		path: '/'
-	},
+	return { configuration: { setCookie: altchaCookie }, ...challenge };
+}
 
-	// In distributed environments, use Redis or another shared store
-	store: {
-		get(key: string) {
-			return redis.get(`website:altcha:${key}`);
-		},
-		set(key: string) {
-			return redis.set(`website:altcha:${key}`, 1, { ex: Math.floor(expiresIn / 1000) });
-		}
-	}
-});
+/** Verifies the payload the widget stored in the cookie; a missing payload (no JS) fails. */
+export const verifyAltcha = (payload: string | undefined) =>
+	verify(payload, deriveKey, hmacSignatureSecret, hmacKeySignatureSecret, store);

@@ -13,7 +13,6 @@ export function isValidEmail(str: string) {
 }
 
 export function isValidPhoneOrEmpty(value: string | null | undefined) {
-	console.log(value);
 	if (value == null) return true;
 
 	const trimmed = value.trim();
