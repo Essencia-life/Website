@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+const env = process.env;
 
 /**
  * List of supported OAuth providers.

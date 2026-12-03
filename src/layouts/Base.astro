@@ -59,6 +59,12 @@ const schema = { '@context': 'https://schema.org', '@type': type, name: title, d
 	</body>
 </html>
 
+<script>
+	import { injectSpeedInsights } from '@vercel/speed-insights';
+
+	injectSpeedInsights();
+</script>
+
 <style is:global>
 	/* native cross-document view transitions replace SvelteKit's onNavigate hook, no JS needed */
 	@view-transition {

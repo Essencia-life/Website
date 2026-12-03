@@ -1,6 +1,5 @@
-import type { RequestHandler } from './$types';
-import { json } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import type { APIRoute } from 'astro';
+const env = process.env;
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import {
 	EVENT_FORM_ID,
@@ -30,8 +29,7 @@ import { redis } from '#lib/server/redis';
  * Webhook URL: https://<host>/admin/webhook/tally
  */
 
-// Downloading images and talking to GitHub takes a few seconds.
-export const config = { maxDuration: 60 };
+const json = (body: unknown, init?: ResponseInit) => Response.json(body, init);
 
 const MAX_BODY_BYTES = 256 * 1024;
 const LOCK_KEPT_SECONDS = 7 * 24 * 60 * 60;
@@ -45,7 +43,9 @@ const signaturesMatch = (expected: string, received: string): boolean => {
 const sign = (secret: string, payload: string): string =>
 	createHmac('sha256', secret).update(payload).digest('base64');
 
-export const POST: RequestHandler = async ({ request }) => {
+export const prerender = false;
+
+export const POST: APIRoute = async ({ request }) => {
 	const secret = env.TALLY_SIGNING_SECRET;
 
 	if (!secret) {

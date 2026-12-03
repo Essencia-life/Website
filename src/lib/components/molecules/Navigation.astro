@@ -117,16 +117,19 @@ const navigation = headerData.navigation as { label: string; link: string; child
 		min-width: 200px;
 	}
 
-	/* header below the hero: open upwards until the header is stuck to the top */
-	@container scroll-state(not (stuck: top)) {
-		.header .children {
-			top: auto;
-			bottom: 100%;
+	/* the menu opens below the item and flips upwards where there is no room (e.g. header below the hero) */
+	@supports (position-area: bottom) {
+		.header li {
+			anchor-scope: --item;
+			anchor-name: --item;
 		}
 
-		.header .children ul {
-			flex-direction: column-reverse;
-			padding: 1.5rem 1.5rem 1rem;
+		.header .children {
+			position-anchor: --item;
+			position-area: block-end span-inline-end;
+			position-try-fallbacks: flip-block;
+			top: auto;
+			margin: 0 0 0 -1.5rem;
 		}
 	}
 

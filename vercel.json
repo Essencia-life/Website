@@ -1,0 +1,37 @@
+{
+	"redirects": [
+		{
+			"source": "/heal",
+			"has": [
+				{ "type": "query", "key": "category", "value": "(?<category>.+)" },
+				{ "type": "query", "key": "practitioner", "value": "(?<practitioner>.+)" }
+			],
+			"destination": "/heal/:category/by/:practitioner",
+			"permanent": true
+		},
+		{
+			"source": "/heal",
+			"has": [{ "type": "query", "key": "category", "value": "(?<category>.+)" }],
+			"destination": "/heal/:category",
+			"permanent": true
+		},
+		{
+			"source": "/heal",
+			"has": [{ "type": "query", "key": "practitioner", "value": "(?<practitioner>.+)" }],
+			"destination": "/heal/by/:practitioner",
+			"permanent": true
+		},
+		{
+			"source": "/events-and-retreats",
+			"has": [{ "type": "query", "key": "filter", "value": "events" }],
+			"destination": "/events",
+			"permanent": true
+		},
+		{
+			"source": "/events-and-retreats",
+			"has": [{ "type": "query", "key": "filter", "value": "retreats" }],
+			"destination": "/retreats",
+			"permanent": true
+		}
+	]
+}

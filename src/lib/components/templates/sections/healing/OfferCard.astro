@@ -1,0 +1,43 @@
+---
+import Card from '#lib/components/organisms/Card.svelte';
+import Image from '#lib/components/atoms/Image.svelte';
+import { Media } from '#lib/services/Media';
+
+interface Props {
+	offer: any;
+	categoryLabel: string;
+	persons: { id: string; name: string; photo: string }[];
+}
+
+const { offer, categoryLabel, persons } = Astro.props;
+const listFormatter = new Intl.ListFormat('en', { style: 'short', type: 'conjunction' });
+const euro = (value: number) => value.toLocaleString('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+---
+
+<Card image={offer.photo}>
+	<div slot="overlays" class="absolute bottom-2 left-2 uppercase py-1 px-3 bg-olive-900/60 rounded-full text-white/80 text-xs font-medium">
+		{categoryLabel}
+	</div>
+	<div class="flex flex-col gap-2 h-full">
+		<div class="flex items-center gap-2 text-stone-600 text-sm">
+			{
+				persons.map((person, index) => (
+					<a href={`/eco-village/people#${person.id}`} class:list={{ '-ml-3': index > 0 }} title={person.name}>
+						<Image src={Media.getFile(person.photo)} class="size-6 rounded-full" loading="lazy" alt={`Photo of ${person.name}`} />
+					</a>
+				))
+			}
+			with {listFormatter.format(persons.map((person) => person.name))}
+		</div>
+		<h4>{offer.title}</h4>
+		<p>{offer.description}</p>
+		<div class="flex justify-between items-center mt-auto py-2">
+			<div class="font-serif font-semibold text-lg">
+				{euro(offer.priceMin)}
+				{offer.priceMax && <>– {euro(offer.priceMax)}</>}
+			</div>
+			<div class="text-stone-600 text-sm">{offer.duration}</div>
+		</div>
+		<a href="/contact?topic=healing" class="button button-primary w-full justify-center">Book this session</a>
+	</div>
+</Card>

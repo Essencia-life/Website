@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { HTMLImgAttributes } from 'svelte/elements';
 	import type { Picture } from 'vite-imagetools';
-	import { dev } from '$app/environment';
 	import { isCmsPreview } from '#lib/services/cmsPreview';
 
 	interface Props extends Omit<HTMLImgAttributes, 'src'> {
@@ -32,7 +31,7 @@
 			.sort((a, b) => a - b)
 			.map((width) => {
 				let vercelUrl = `/_vercel/image?url=${encodeURIComponent(src.startsWith('/') ? src : new URL(src).pathname)}&w=${width}&q=${quality}`;
-				if (dev || inPreview) vercelUrl = `${src}#${vercelUrl}`;
+				if (import.meta.env.DEV || inPreview) vercelUrl = `${src}#${vercelUrl}`;
 				return `${vercelUrl} ${width}w`;
 			})
 			.join(', ')

@@ -1,12 +1,8 @@
 import { headerCmsConfig } from '#lib/cms/Header';
 import { footerCmsConfig } from '#lib/cms/Footer';
 import { peopleCmsConfig } from '#lib/cms/People';
-import EventTemplate from '#lib/components/templates/Event.svelte';
 import { eventCollection } from '#lib/cms/Event';
 import { pageCollection } from '#lib/cms/Page';
-import { svelteToReactWrapper, extractEntryData } from './sveltePreviewMapper.svelte';
-import { transformEvent } from '#lib/utils/eventTransform';
-import type { CustomPreviewTemplateProps } from '@sveltia/cms';
 import { astroPreview } from './astroPreview';
 
 export async function initCms() {
@@ -94,13 +90,7 @@ export async function initCms() {
 		}
 	});
 
-	// shortcut: events still need the CSS of the Svelte preview, which the old preview-css Vite plugin built; it is not ported yet
-	// Pages render through the Astro template on the server; events still use the Svelte preview until Event.astro exists
+	// both collections render through their Astro template on the server
 	registerPreviewTemplate(pageCollection?.name ?? 'pages', astroPreview('pages'));
-	registerPreviewTemplate(
-		eventCollection?.name ?? 'events',
-		svelteToReactWrapper(EventTemplate, 'event', (entry: CustomPreviewTemplateProps['entry']) =>
-			transformEvent([entry.slug, extractEntryData(entry) as Parameters<typeof transformEvent>[0][1]])
-		)
-	);
+	registerPreviewTemplate(eventCollection?.name ?? 'events', astroPreview('events'));
 }

@@ -1,6 +1,26 @@
 import { Component, type ComponentType } from 'react';
 import type { CustomPreviewTemplateProps } from '@sveltia/cms';
-import { extractEntryData } from './sveltePreviewMapper.svelte';
+
+/** Plain entry data out of the CMS's immutable entry object. */
+export function extractEntryData(
+	entry: CustomPreviewTemplateProps['entry']
+): unknown {
+	if (!entry) return entry;
+	try {
+		if (typeof entry.getIn === 'function') {
+			const maybe = entry.getIn(['data']);
+			if (maybe && typeof maybe.toJS === 'function') return maybe.toJS();
+			if (entry.toJS) return entry.toJS().data ?? entry.toJS();
+		}
+		if (typeof entry.toJS === 'function') {
+			const js = entry.toJS();
+			return js.data ?? js;
+		}
+	} catch {
+		// ignore
+	}
+	return entry;
+}
 
 const MARKER = 'data-astro-preview';
 

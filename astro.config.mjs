@@ -3,13 +3,24 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
-import { fileURLToPath } from 'node:url';
 import { imagetools } from './vite/plugins/imagetools.js';
 
-const shim = (name) => fileURLToPath(new URL(`./src/astro/shims/${name}.ts`, import.meta.url));
-
-// shortcut: legacy redirects from hooks.server.ts are not ported yet, add them under `redirects` in phase 4
 export default defineConfig({
+	redirects: {
+		'/about-3': '/eco-village',
+		'/kidstemple': '/eco-village/kids-temple',
+		'/joinus': '/join-us',
+		'/eco-village/join': '/join-us',
+		'/journeys': '/heal',
+		'/healing-center': '/heal',
+		'/workshops': '/events',
+		'/the-art-of-touch': '/events/2025-10-27-the-art-of-touch',
+		'/copy-of-retreats': '/retreats',
+		'/theembodiedvoice2026': '/retreats/2026-03-05-the-embodied-voice',
+		'/autumn-yoga-retreat-with-ehud': '/retreats/2025-10-31-autum-yoga-retreat',
+		'/the-embodied-woman-retreat': '/retreats/2025-10-07-the-embodied-woman-retreat',
+		'/general-7': '/retreats/2025-09-06-harvest-of-the-heart'
+	},
 	// canonical URLs and the GoFundMe UTM host come from here
 	site: process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined,
 	integrations: [
@@ -18,11 +29,13 @@ export default defineConfig({
 			name: 'client-unsupported',
 			hooks: {
 				'astro:config:setup': ({ addClientDirective }) =>
-					addClientDirective({ name: 'unsupported', entrypoint: './src/astro/client-unsupported.js' })
+					addClientDirective({ name: 'unsupported', entrypoint: './src/client-unsupported.js' })
 			}
 		}
 	],
 	adapter: vercel({
+		// the Tally webhook downloads images and talks to GitHub
+		maxDuration: 60,
 		// pages that depend on the current date are rendered on demand and cached for an hour; everything dynamic below is excluded
 		isr: {
 			expiration: 60 * 60,
@@ -39,17 +52,6 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss(), imagetools()],
 		ssr: { noExternal: ['rrule'] },
-		environments: { prerender: { resolve: { noExternal: ['rrule'] } } },
-		resolve: {
-			// shortcut: SvelteKit modules are shimmed so the existing Svelte components render unchanged; drop once they no longer import $app/* or $env/*
-			alias: {
-				'$app/environment': shim('app-environment'),
-				'$app/state': shim('app-state'),
-				'$app/navigation': shim('app-navigation'),
-				'$app/paths': shim('app-paths'),
-				'$app/forms': shim('app-forms'),
-				'$env/dynamic/private': shim('env-dynamic-private')
-			}
-		}
+		environments: { prerender: { resolve: { noExternal: ['rrule'] } } }
 	}
 });
