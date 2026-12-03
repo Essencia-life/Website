@@ -43,20 +43,6 @@ const logoTitle = stripTitle(logoTitleSvg);
 </dialog>
 
 <script>
-	// keep Tab inside the open menu (modal dialogs otherwise let focus leave to the browser UI or the page)
-	const sidebar = document.querySelector<HTMLDialogElement>('#sidebar')!;
-	sidebar.addEventListener('keydown', (event) => {
-		if (event.key !== 'Tab') return;
-		const items = [...sidebar.querySelectorAll<HTMLElement>('a[href], button, summary')].filter((el) => el.checkVisibility());
-		const edge = event.shiftKey ? items[0] : items.at(-1);
-		if (document.activeElement === edge) {
-			event.preventDefault();
-			(event.shiftKey ? items.at(-1) : items[0])?.focus();
-		}
-	});
-</script>
-
-<script>
 	// Invoker Commands / closedby are not available everywhere yet
 	if (!('command' in HTMLButtonElement.prototype)) {
 		const dialog = document.querySelector<HTMLDialogElement>('#sidebar')!;
