@@ -27,10 +27,19 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 </div>
 
 <script>
+	const video = document.querySelector<HTMLVideoElement>('#hero-video')!;
 	// the page is cached, so the Save-Data preference can only be honoured in the browser
-	if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
-		document.querySelector<HTMLVideoElement>('#hero-video')?.pause();
-	}
+	const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+		?.saveData;
+	if (saveData) video.pause();
+
+	// the open attribute changes however the menu is opened or closed (button, Esc, backdrop, fallbacks)
+	const sidebar = document.querySelector<HTMLDialogElement>('#sidebar');
+	if (sidebar && !saveData)
+		new MutationObserver(() => (sidebar.open ? video.pause() : video.play())).observe(sidebar, {
+			attributes: true,
+			attributeFilter: ['open']
+		});
 </script>
 
 <style>
