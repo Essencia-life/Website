@@ -60,6 +60,10 @@ const feature = 'scroll-marker-group: after';
 		.gallery {
 			scroll-marker-group: after;
 			scrollbar-width: none;
+
+			@media (prefers-reduced-motion: no-preference) {
+				scroll-behavior: smooth;
+			}
 		}
 
 		.gallery::scroll-marker-group {
