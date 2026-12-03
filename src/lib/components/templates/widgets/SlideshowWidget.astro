@@ -74,11 +74,6 @@ const feature = 'scroll-marker-group: after';
 			color: var(--color-stonewhite);
 		}
 
-		/* like the island: arrows only while hovering */
-		.gallery:not(:hover, :focus-within)::scroll-button(*) {
-			opacity: 0;
-		}
-
 		/* nothing to navigate with a single photo */
 		.single .gallery {
 			scroll-marker-group: none;
@@ -126,6 +121,11 @@ const feature = 'scroll-marker-group: after';
 
 		.gallery::scroll-button(*):disabled {
 			opacity: 0.3;
+		}
+
+		/* like the island: arrows only while hovering (after :disabled, equal specificity) */
+		.gallery:not(:hover, :focus-within)::scroll-button(*) {
+			opacity: 0;
 		}
 	}
 </style>

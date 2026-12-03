@@ -64,6 +64,15 @@ const navigation = headerData.navigation as { label: string; link: string; child
 	</ul>
 </nav>
 
+<script>
+	// keep the opened submenu in view inside the scrollable sidebar
+	document.querySelectorAll<HTMLDetailsElement>('.sidebar details').forEach((details) =>
+		details.addEventListener('toggle', () => {
+			if (details.open) details.querySelector('.children')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		})
+	);
+</script>
+
 <style>
 	nav ul {
 		list-style: none;

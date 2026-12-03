@@ -148,8 +148,10 @@ const logoTitle = stripTitle(logoTitleSvg);
 		}
 	}
 
+	/* same as the former overlay backdrop */
 	dialog::backdrop {
-		background: rgb(0 0 0 / 40%);
+		background: color-mix(in oklab, light-dark(var(--color-taupe-700), black) 70%, transparent);
+		backdrop-filter: blur(4px);
 	}
 
 	dialog > button {
