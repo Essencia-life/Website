@@ -137,6 +137,8 @@ const navigation = headerData.navigation as { label: string; link: string; child
 		}
 
 		.header .children {
+			/* fixed: the containing block is the viewport, an absolute one would be the (sticky) header with no room below */
+			position: fixed;
 			position-anchor: --item;
 			position-area: block-end span-inline-end;
 			position-try-fallbacks: flip-block;
