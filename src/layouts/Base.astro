@@ -65,6 +65,20 @@ const schema = { '@context': 'https://schema.org', '@type': type, name: title, d
 	injectSpeedInsights();
 </script>
 
+<script>
+	import { prefetch } from 'astro:prefetch';
+
+	// Astro's hover strategy ignores touch; SvelteKit also preloaded on touchstart
+	document.addEventListener(
+		'touchstart',
+		(e) => {
+			const a = (e.target as Element).closest('a');
+			if (a?.origin === location.origin) prefetch(a.href);
+		},
+		{ passive: true }
+	);
+</script>
+
 <style is:global>
 	/* native cross-document view transitions replace SvelteKit's onNavigate hook, no JS needed */
 	@view-transition {
