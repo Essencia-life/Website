@@ -16,7 +16,7 @@ const show = !Astro.url.pathname.startsWith('/contact');
 {
 	show && (
 		<aside class="fixed right-4 bottom-4">
-			<div popover="hint" id="contact-options" class="flex flex-col gap-2 p-2">
+			<div popover id="contact-options" class="flex flex-col gap-2 p-2">
 				<a href="/contact#form" class="fab small no-link text-teal-700 dark:text-teal-300" aria-label="Contact form">
 					<Mail size={20} />
 				</a>
@@ -56,8 +56,14 @@ const show = !Astro.url.pathname.startsWith('/contact');
 		}
 	}
 
+	/* explicit anchor: Safari does not resolve the implicit popovertarget anchor */
+	button.fab {
+		anchor-name: --contact;
+	}
+
 	#contact-options {
 		inset: auto;
+		position-anchor: --contact;
 		position-area: top;
 		background: transparent;
 		transform-origin: bottom;
