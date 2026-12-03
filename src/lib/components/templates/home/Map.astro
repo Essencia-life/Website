@@ -1,11 +1,12 @@
 ---
+import MapLoader from '../MapLoader.astro';
 import { LatLng } from '#lib/utils/latlng';
 
 const place = 'ChIJiSJsYkY_Gw0R7xII6XgQPU0';
 ---
 
 <!-- the Maps script is only loaded once the map scrolls into view -->
-<gmp-map map-id="4f26b6a2d5047a295c2a62b8" center={new LatLng(37.241162694069175, -8.788955256741307).toString()} zoom="10">
+<gmp-map data-terrain map-id="4f26b6a2d5047a295c2a62b8" center={new LatLng(37.241162694069175, -8.788955256741307).toString()} zoom="10">
 	<div class="loading">
 		<div style="margin: auto">Loading Google Maps</div>
 	</div>
@@ -27,16 +28,7 @@ const place = 'ChIJiSJsYkY_Gw0R7xII6XgQPU0';
 	<gmp-advanced-marker position={new LatLng(37.244036099999995, -8.7859634).toString()} />
 </gmp-map>
 
-<script>
-	import { lazyMap } from '#lib/utils/google-maps';
-
-	document.querySelectorAll<HTMLElement>('gmp-map').forEach((map) =>
-		lazyMap(map, (el) => {
-			const inner = (el as google.maps.MapElement).innerMap;
-			inner.setOptions({ mapTypeId: google.maps.MapTypeId.TERRAIN, scrollwheel: false });
-		})
-	);
-</script>
+<MapLoader />
 
 <style>
 	gmp-map {

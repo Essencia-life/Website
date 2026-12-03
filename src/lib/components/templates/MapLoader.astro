@@ -1,0 +1,44 @@
+---
+// Inline on purpose: a bundled module would add requests (entry > shared chunk > preload helper) to the critical chain.
+// Loads the Maps API shortly before a <gmp-map> scrolls into view. Safe to include several times per page.
+---
+
+<script is:inline>
+	(() => {
+		if (/** @type {any} */ (window).mapLoaderStarted) return;
+		/** @type {any} */ (window).mapLoaderStarted = true;
+
+		let loading;
+		const loadApi = () =>
+			(loading ||= new Promise((resolve, reject) => {
+				const script = document.createElement('script');
+				script.src =
+					'https://maps.googleapis.com/maps/api/js?key=AIzaSyDGHnHScGXo1BsjYXxfvpHOvTij4VKROHY&v=quarterly&language=en&loading=async&libraries=maps,marker,places';
+				script.async = true;
+				script.onload = resolve;
+				script.onerror = reject;
+				document.head.append(script);
+			}));
+
+		/** @param {any} map */
+		const init = async (map) => {
+			await loadApi();
+			await Promise.all(['maps', 'marker', 'places'].map((name) => google.maps.importLibrary(name)));
+			await customElements.whenDefined('gmp-map');
+			map.innerMap.setOptions({ backgroundColor: 'var(--color-stone-100)', disableDefaultUI: true });
+			if ('terrain' in map.dataset) map.innerMap.setOptions({ mapTypeId: google.maps.MapTypeId.TERRAIN, scrollwheel: false });
+			map.querySelector('.loading')?.remove();
+		};
+
+		const observer = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+					observer.unobserve(entry.target);
+					init(entry.target);
+				}),
+			{ rootMargin: '600px' }
+		);
+		document.querySelectorAll('gmp-map').forEach((map) => observer.observe(map));
+	})();
+</script>
