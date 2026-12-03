@@ -32,7 +32,7 @@ const show = !Astro.url.pathname.startsWith('/contact');
 					<Close size={24} />
 				</span>
 			</button>
-			{/* without popover/anchor positioning support the button is replaced by a plain link */}
+			{/* without popover support the button is replaced by a plain link */}
 			<a href="/contact#form" class="fab no-link fallback" aria-label="Contact">
 				<MessageSquare size={24} />
 			</a>
@@ -45,7 +45,7 @@ const show = !Astro.url.pathname.startsWith('/contact');
 		display: none;
 	}
 
-	@supports not (position-area: top) {
+	@supports not selector(:popover-open) {
 		.fallback {
 			display: grid;
 		}
@@ -56,15 +56,12 @@ const show = !Astro.url.pathname.startsWith('/contact');
 		}
 	}
 
-	/* explicit anchor: Safari does not resolve the implicit popovertarget anchor */
-	button.fab {
-		anchor-name: --contact;
-	}
-
+	/* plain fixed position above the (fixed) button: anchor positioning scrolled away with the page in Safari */
 	#contact-options {
-		inset: auto;
-		position-anchor: --contact;
-		position-area: top;
+		inset: auto 1rem 5rem auto;
+		width: 3.5rem;
+		align-items: center;
+		padding-inline: 0;
 		background: transparent;
 		transform-origin: bottom;
 		transition:
