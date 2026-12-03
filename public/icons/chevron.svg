@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='48' height='48' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+	<!-- Lucide chevron. One file, picked with the URL fragment (used for ::scroll-button, which only Chromium has):
+	     #right, #left          themed stroke (dark on light, light on dark)
+	     #right-shadow, #left-shadow   white with a soft shadow, for use on photos -->
+	<style>
+		g { display: none; }
+		.plain path { stroke: #292524; }
+		#right:target ~ .plain, #left:target ~ .plain, #right-shadow:target ~ .shadow, #left-shadow:target ~ .shadow { display: inline; }
+		#left:target ~ g, #left-shadow:target ~ g { transform: rotate(180deg); transform-origin: 12px 12px; }
+		@media (prefers-color-scheme: dark) { .plain path { stroke: #e7e2d8; } }
+	</style>
+	<view id='right' viewBox='0 0 24 24' />
+	<view id='left' viewBox='0 0 24 24' />
+	<view id='right-shadow' viewBox='-3 -3 30 30' />
+	<view id='left-shadow' viewBox='-3 -3 30 30' />
+	<filter id='b' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='1.2' /></filter>
+	<g class='plain'><path d='m9 18 6-6-6-6' /></g>
+	<g class='shadow'>
+		<path d='m9 18 6-6-6-6' stroke='black' stroke-opacity='.8' filter='url(#b)' />
+		<path d='m9 18 6-6-6-6' stroke='white' />
+	</g>
+</svg>
