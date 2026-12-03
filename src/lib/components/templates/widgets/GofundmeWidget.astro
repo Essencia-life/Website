@@ -12,8 +12,14 @@ const iframeSrc = (link: string) =>
 	`${link}/widget/large?utm_content=${hostname}&utm_medium=referral&utm_source=widget#:~:tcm-regime=GDPR&tcm-prompt=Hidden`;
 ---
 
-{/* resizes the iframes */}
-<script is:inline defer src="https://www.gofundme.com/static/js/embed.js"></script>
+{/* a bundled script is emitted once per page however many widgets there are, an is:inline tag would repeat */}
+<script>
+	document.body.append(
+		Object.assign(document.createElement('script'), {
+			src: 'https://www.gofundme.com/static/js/embed.js'
+		})
+	);
+</script>
 
 {widget.projects.length === 1 ? (
 	<div class="flex justify-center">
