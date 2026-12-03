@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { imagetools } from './vite/plugins/imagetools.js';
 
 export default defineConfig({
+	// pages are separate documents, so links are prefetched on hover/focus to make clicks feel instant
+	prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 	redirects: {
 		'/about-3': '/eco-village',
 		'/kidstemple': '/eco-village/kids-temple',
