@@ -14,17 +14,9 @@
 
 	interface Props {
 		photos: Photo[];
-		classes?: {
-			slideshow?: string;
-			gallery?: string;
-			figure?: string;
-			image?: string;
-			caption?: string;
-			indicators?: string;
-		};
 	}
 
-	const { photos, classes = {} }: Props = $props();
+	const { photos }: Props = $props();
 
 	let photosRef: HTMLDivElement | undefined = $state();
 	let currentPhoto: HTMLElement | undefined = $state();
@@ -75,24 +67,30 @@
 	}
 </script>
 
-<div class="slideshow relative {classes.slideshow}">
+<!--
+	One markup for both variants: with CSS scroll markers/buttons support the browser draws the
+	controls and this component is never hydrated; otherwise it hydrates and renders them itself
+	(the controls below only exist on the client, so they are not part of the server HTML).
+-->
+<div class="slideshow relative" class:single={photos.length < 2}>
 	<div
-		class="gallery flex snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden {classes.gallery}"
+		class="gallery flex snap-x snap-mandatory items-center gap-4 overflow-x-auto overflow-y-hidden rounded-2xl shadow-md"
 		bind:this={photosRef}
 	>
 		{#each photos as photo, index (index)}
 			<figure
 				{@attach observe}
-				class="relative m-0 min-w-full snap-center snap-always overflow-hidden {classes.figure}"
+				class="relative m-0 min-w-full snap-center snap-always overflow-hidden rounded-2xl"
 			>
 				<Image
 					src={photo.photo}
 					alt={photo.caption ?? ''}
-					class="h-full max-w-full object-cover {classes.image}"
+					loading="lazy"
+					class="aspect-3/2 h-full max-w-full object-cover"
 				/>
 				{#if photo.caption}
 					<figcaption
-						class="absolute inset-0 top-auto bg-linear-to-t from-black/95 to-black/0 p-4 pt-12 {classes.caption}"
+						class="absolute inset-0 top-auto bg-linear-to-t from-black/95 to-black/0 p-4 pt-12 italic"
 					>
 						{photo.caption}
 					</figcaption>
@@ -101,7 +99,7 @@
 		{/each}
 	</div>
 	{#if intersectionRatioMap.size > 1}
-		<div class="indicators flex justify-center gap-2 p-2 {classes.indicators}">
+		<div class="indicators">
 			{#each intersectionRatioMap as [target, ratio], index (target)}
 				<button
 					aria-label="Photo {index + 1}"
@@ -186,5 +184,78 @@
 
 	.gallery::-webkit-scrollbar {
 		display: none;
+	}
+
+	@supports (scroll-marker-group: after) {
+		.gallery {
+			scroll-marker-group: after;
+			scrollbar-width: none;
+
+			@media (prefers-reduced-motion: no-preference) {
+				scroll-behavior: smooth;
+			}
+		}
+
+		.gallery::scroll-marker-group {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 0.5rem;
+			height: 2rem;
+		}
+
+		/* nothing to navigate with a single photo */
+		.single .gallery {
+			scroll-marker-group: none;
+		}
+
+		.single .gallery::scroll-button(*) {
+			display: none;
+		}
+
+		figure::scroll-marker {
+			content: '';
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: 100%;
+			background: color-mix(in oklab, var(--color-stone-900) 25%, transparent);
+		}
+
+		figure::scroll-marker:target-current {
+			background: color-mix(in oklab, var(--color-stone-900) 70%, transparent);
+		}
+
+		.gallery::scroll-button(left),
+		.gallery::scroll-button(right) {
+			position: absolute;
+			top: 50%;
+			translate: 0 -50%;
+			width: 3rem;
+			height: 3rem;
+			background: none no-repeat center / contain;
+			border: 0;
+			cursor: pointer;
+		}
+
+		.gallery::scroll-button(left) {
+			content: '' / 'Previous photo';
+			background-image: url('/icons/chevron.svg#left-shadow');
+			left: 0.5rem;
+		}
+
+		.gallery::scroll-button(right) {
+			content: '' / 'Next photo';
+			background-image: url('/icons/chevron.svg#right-shadow');
+			right: 0.5rem;
+		}
+
+		.gallery::scroll-button(*):disabled {
+			opacity: 0.3;
+		}
+
+		/* arrows only while hovering (after :disabled, equal specificity) */
+		.gallery:not(:hover, :focus-within)::scroll-button(*) {
+			opacity: 0;
+		}
 	}
 </style>
