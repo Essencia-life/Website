@@ -39,7 +39,7 @@ const cards = (list: typeof offers) =>
 ---
 
 <section class="py-12">
-	<nav class="page-content flex flex-wrap gap-2 py-2 mb-12">
+	<nav data-keep-scroll class="page-content flex flex-wrap gap-2 py-2 mb-12">
 		<a href={href()} class:list={[chip, { [active]: !categoryId }]} aria-current={!categoryId ? 'page' : undefined}>All Offerings</a>
 
 		{
@@ -87,3 +87,21 @@ const cards = (list: typeof offers) =>
 		}
 	</div>
 </section>
+
+<script is:inline>
+	// static pages reload from the top, keep the position when switching the category filter
+	(() => {
+		const key = 'keepScroll';
+		document.querySelector('nav[data-keep-scroll]')?.addEventListener('click', (e) => {
+			if (/** @type {Element} */ (e.target).closest('a')) sessionStorage.setItem(key, String(scrollY));
+		});
+		const restore = () => {
+			const y = sessionStorage.getItem(key);
+			sessionStorage.removeItem(key);
+			if (y) scrollTo({ top: +y, behavior: 'instant' });
+		};
+		// pagereveal runs before the first paint (and the view transition), DOMContentLoaded otherwise
+		if ('onpagereveal' in window) addEventListener('pagereveal', restore);
+		else addEventListener('DOMContentLoaded', restore);
+	})();
+</script>
