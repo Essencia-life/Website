@@ -1,16 +1,14 @@
 ---
 // Inline on purpose: a bundled module would add requests (entry > shared chunk > preload helper) to the critical chain.
-// Loads the Maps API shortly before a <gmp-map> scrolls into view. Safe to include several times per page.
+// Loads the Maps API shortly before a <gmp-map> scrolls into view. Every copy handles the maps rendered before it, a map is initialised once, the API loads once.
 ---
 
 <script is:inline>
 	(() => {
-		if (/** @type {any} */ (window).mapLoaderStarted) return;
-		/** @type {any} */ (window).mapLoaderStarted = true;
-
-		let loading;
+		/** @type {any} */
+		const w = window;
 		const loadApi = () =>
-			(loading ||= new Promise((resolve, reject) => {
+			(w.mapApiLoading ||= new Promise((resolve, reject) => {
 				const script = document.createElement('script');
 				script.src =
 					'https://maps.googleapis.com/maps/api/js?key=AIzaSyDGHnHScGXo1BsjYXxfvpHOvTij4VKROHY&v=quarterly&language=en&loading=async&libraries=maps,marker,places';
@@ -22,6 +20,8 @@
 
 		/** @param {any} map */
 		const init = async (map) => {
+			if ('ready' in map.dataset) return;
+			map.dataset.ready = '';
 			await loadApi();
 			await Promise.all(
 				['maps', 'marker', 'places'].map((name) => google.maps.importLibrary(name))
