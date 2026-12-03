@@ -4,6 +4,7 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 ---
 
 <div class="hero" id="hero">
+	<!-- the spread: Astro's video typings lack fetchpriority -->
 	<video
 		id="hero-video"
 		muted
@@ -19,7 +20,7 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 		<source src="media/hero.mp4" type="video/mp4" />
 	</video>
 	<div class="overlay">
-		<div class="page-content" style="margin-top: auto">
+		<div class="page-content mt-auto">
 			<h2 class="slogan">{homeData.hero.slogan}</h2>
 		</div>
 	</div>

@@ -58,29 +58,57 @@ else classes.push('py-16', ...(last ? ['pb-50'] : []));
 			{ 'md:grid-cols-2': settings?.layout?.startsWith('column') }
 		]}
 	>
-		{widgets.map((widget) => (
-			<div class:list={{ 'text-center': widget.settings?.textCenter }}>
-				{widget.type === contentWidgetField.name && <ContentWidget widget={widget} first={first} />}
-				{widget.type === cardGridWidgetField.name && <CardGridWidget widget={widget} />}
-				{widget.type === galleryGridWidgetField.name && <GalleryGridWidget widget={widget} />}
-				{widget.type === columnsWidgetField.name && <ColumnsWidget widget={widget} />}
-				{widget.type === stepsWidgetField.name && <StepsWidget widget={widget} />}
-				{widget.type === youtubeVideoWidgetField.name && <YouTubeVideoWidget widget={widget} />}
-				{widget.type === instagramProfileWidgetField.name && (
-					<InstagramProfileWidget widget={widget} />
-				)}
-				{widget.type === tallyFormWidgetField.name && <TallyFormWidget widget={widget} />}
-				{widget.type === slideshowWidgetField.name && <SlideshowWidget widget={widget} />}
-				{widget.type === priceTableWidgetField.name && <PriceTableWidget widget={widget} />}
-				{widget.type === gofundmeWidgetField.name && <GofundmeWidget widget={widget} />}
-				{widget.type === donorboxWidgetField.name && <DonorboxWidget widget={widget} />}
-				{widget.type === membershipSubscriptionsWidgetField.name && (
-					<MembershipSubscriptions widget={widget} />
-				)}
-				{widget.type === contactFormWidgetField.name && <ContactFormWidget widget={widget} />}
-				{widget.type === mapWidgetField.name && <MapWidget widget={widget} />}
-			</div>
-		))}
+		{widgets.map((widget) => {
+			let content;
+			switch (widget.type) {
+				case contentWidgetField.name:
+					content = <ContentWidget widget={widget} first={first} />;
+					break;
+				case cardGridWidgetField.name:
+					content = <CardGridWidget widget={widget} />;
+					break;
+				case galleryGridWidgetField.name:
+					content = <GalleryGridWidget widget={widget} />;
+					break;
+				case columnsWidgetField.name:
+					content = <ColumnsWidget widget={widget} />;
+					break;
+				case stepsWidgetField.name:
+					content = <StepsWidget widget={widget} />;
+					break;
+				case youtubeVideoWidgetField.name:
+					content = <YouTubeVideoWidget widget={widget} />;
+					break;
+				case instagramProfileWidgetField.name:
+					content = <InstagramProfileWidget widget={widget} />;
+					break;
+				case tallyFormWidgetField.name:
+					content = <TallyFormWidget widget={widget} />;
+					break;
+				case slideshowWidgetField.name:
+					content = <SlideshowWidget widget={widget} />;
+					break;
+				case priceTableWidgetField.name:
+					content = <PriceTableWidget widget={widget} />;
+					break;
+				case gofundmeWidgetField.name:
+					content = <GofundmeWidget widget={widget} />;
+					break;
+				case donorboxWidgetField.name:
+					content = <DonorboxWidget widget={widget} />;
+					break;
+				case membershipSubscriptionsWidgetField.name:
+					content = <MembershipSubscriptions widget={widget} />;
+					break;
+				case contactFormWidgetField.name:
+					content = <ContactFormWidget widget={widget} />;
+					break;
+				case mapWidgetField.name:
+					content = <MapWidget widget={widget} />;
+					break;
+			}
+			return <div class:list={{ 'text-center': widget.settings?.textCenter }}>{content}</div>;
+		})}
 	</div>
 </section>
 

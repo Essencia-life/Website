@@ -13,6 +13,5 @@ declare module '*?as=run:0' {
 }
 
 interface Window {
-	gfmWidgetLoaded?: unknown;
 	Tally?: { loadEmbeds(): void };
 }

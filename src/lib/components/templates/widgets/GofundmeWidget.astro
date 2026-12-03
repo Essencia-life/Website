@@ -12,13 +12,8 @@ const iframeSrc = (link: string) =>
 	`${link}/widget/large?utm_content=${hostname}&utm_medium=referral&utm_source=widget#:~:tcm-regime=GDPR&tcm-prompt=Hidden`;
 ---
 
-{/* GoFundMe's embed script resizes the iframes; it sets a flag that blocks a second run, so reset it once loaded */}
-<script
-	is:inline
-	defer
-	src="https://www.gofundme.com/static/js/embed.js"
-	onload="delete window.gfmWidgetLoaded"
-></script>
+{/* resizes the iframes */}
+<script is:inline defer src="https://www.gofundme.com/static/js/embed.js"></script>
 
 {widget.projects.length === 1 ? (
 	<div class="flex justify-center">

@@ -28,10 +28,10 @@ const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', mont
 						class="aspect-4/5 object-cover max-sm:h-auto max-sm:w-full sm:h-[38vh] sm:w-auto"
 					/>
 				</EventRibbon>
-				<div style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
-					<div style="display: flex; justify-content: space-between">
+				<div class="flex flex-1 flex-col gap-2">
+					<div class="flex justify-between">
 						<small class={`type-${event.type}`}>{event.type}</small>
-						<time datetime={event.start.toISOString()} style="font-weight: 500">
+						<time datetime={event.start.toISOString()} class="font-medium">
 							{isMoreThanOneDay ? (
 								<>
 									{day(event.start)} &mdash; {day(event.end)}
