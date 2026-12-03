@@ -1,6 +1,3 @@
-import { browser } from '$app/environment';
-import { setOptions } from '@googlemaps/js-api-loader';
-
 import type { ObjectField } from '@sveltia/cms';
 
 export const mapWidgetField = {
@@ -27,11 +24,3 @@ export const mapWidgetField = {
 		},
 	] as const
 } satisfies ObjectField;
-
-if (browser) {
-	setOptions({
-		key: 'AIzaSyDGHnHScGXo1BsjYXxfvpHOvTij4VKROHY',
-		v: 'quarterly',
-		language: 'en'
-	});
-}
