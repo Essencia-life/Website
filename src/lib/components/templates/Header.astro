@@ -43,11 +43,16 @@ const logoTitle = stripTitle(logoTitleSvg);
 </dialog>
 
 <script>
-	// Invoker Commands / closedby are not available everywhere yet
+	// Fallbacks for browsers without Invoker Commands (`command`, Safari < 26.2, Firefox < 144) or without `closedby` (Safari)
+	const dialog = document.querySelector<HTMLDialogElement>('#sidebar')!;
+
 	if (!('command' in HTMLButtonElement.prototype)) {
-		const dialog = document.querySelector<HTMLDialogElement>('#sidebar')!;
 		document.querySelector('#menu-button')!.addEventListener('click', () => dialog.showModal());
 		dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+	}
+
+	// a click on the backdrop targets the dialog element itself
+	if (!('closedBy' in HTMLDialogElement.prototype)) {
 		dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
 	}
 </script>
