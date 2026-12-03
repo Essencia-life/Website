@@ -1,6 +1,9 @@
 ---
 import headerData from '#lib/content/header.json';
-import ChevronDown from '@lucide/svelte/icons/chevron-down';
+import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+import { icon } from '#lib/utils/svelte-icon';
+
+const ChevronDown = icon(ChevronDownIcon);
 
 interface Props {
 	variant: 'header' | 'sidebar';

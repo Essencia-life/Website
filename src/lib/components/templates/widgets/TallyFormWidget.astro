@@ -25,7 +25,7 @@ const src = `https://tally.so/embed/${widget.id}?alignLeft=1&hideTitle=1&transpa
 		const script = document.createElement('script');
 		script.src = scriptSrc;
 		script.onload = script.onerror = () => {
-			if (typeof Tally !== 'undefined') Tally.loadEmbeds();
+			if (window.Tally) window.Tally.loadEmbeds();
 			else document.querySelectorAll<HTMLIFrameElement>('iframe[data-tally-src]:not([src])').forEach((el) => (el.src = el.dataset.tallySrc!));
 		};
 		document.body.append(script);

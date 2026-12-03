@@ -27,7 +27,8 @@ const sections = page.sections ?? [];
 
 {
 	sections.map((section, index) => {
-		const props = { section, first: index === 0, last: index === sections.length - 1 };
+		// the union of section types is narrowed by `section.type` at runtime
+		const props = { section: section as any, first: index === 0, last: index === sections.length - 1 };
 		switch (section.type) {
 			case heroSectionField.name:
 				return <HeroSection {...props} />;

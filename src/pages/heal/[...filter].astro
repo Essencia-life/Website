@@ -11,7 +11,7 @@ import type { pageCollection } from '#lib/cms/Page';
 export const getStaticPaths = (async () => {
 	const entry = (await getEntry('pages', 'heal'))!;
 	const page = entry.data as InferCollectionType<typeof pageCollection>;
-	const offers = page.sections.flatMap((section: any) => (section.type === 'healing-offers' ? section.offers : []));
+	const offers = (page.sections ?? []).flatMap((section: any) => (section.type === 'healing-offers' ? section.offers : []));
 	const categories = [...new Set(offers.map((offer: any) => offer.categoryId as string))];
 	const persons = [...new Set(offers.flatMap((offer: any) => offer.personIds as string[]))];
 

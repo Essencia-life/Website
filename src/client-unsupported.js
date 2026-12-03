@@ -1,5 +1,5 @@
-// `client:unsupported="<css declaration>"` hydrates only if the browser lacks CSS support for the
-// declaration (CSS.supports) and the island is visible, so capable browsers ship zero JS for it.
+// @ts-check
+/** @type {import('astro').ClientDirective} */
 export default (load, options, el) => {
 	if (CSS.supports(options.value)) return;
 

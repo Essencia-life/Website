@@ -12,11 +12,13 @@ interface Props {
 	personId?: string;
 }
 
-const { section, categoryId, personId } = Astro.props;
+const { categoryId, personId } = Astro.props;
+// the CMS config types relation fields loosely
+const section = Astro.props.section as unknown as { offers: any[] };
 
 const peopleMap = new Map(people.map((person) => [person.id, person]));
 const categoryMap = new Map(categories.map(({ id, label }) => [id, label]));
-const usedCategoryIds = [...new Set(section.offers.map((offer) => offer.categoryId))];
+const usedCategoryIds = [...new Set(section.offers.map((offer: any) => offer.categoryId as string))];
 const offers = section.offers.filter((offer) => !categoryId || offer.categoryId === categoryId);
 const by = personId ? `/by/${personId}` : '';
 const href = (category?: string) => `/heal${category ? `/${category}` : ''}${by}`;
@@ -31,8 +33,8 @@ const active = 'bg-olive-600 text-stonewhite border-transparent';
 const cards = (list: typeof offers) =>
 	list.flatMap((offer) => {
 		const label = categoryMap.get(offer.categoryId);
-		const persons = offer.personIds.map((id) => peopleMap.get(id));
-		return label && persons.every(Boolean) ? [{ offer, label, persons: persons as NonNullable<(typeof persons)[number]>[] }] : [];
+		const persons = offer.personIds.map((id: string) => peopleMap.get(id));
+		return label && persons.every(Boolean) ? [{ offer, categoryLabel: label, persons: persons as NonNullable<(typeof persons)[number]>[] }] : [];
 	});
 ---
 
@@ -41,7 +43,7 @@ const cards = (list: typeof offers) =>
 		<a href={href()} class:list={[chip, { [active]: !categoryId }]} aria-current={!categoryId ? 'page' : undefined}>All Offerings</a>
 
 		{
-			usedCategoryIds.map((id) =>
+			usedCategoryIds.map((id: string) =>
 				categoryMap.has(id) ? (
 					<a href={href(id)} class:list={[chip, { [active]: categoryId === id }]} aria-current={categoryId === id ? 'page' : undefined}>
 						{categoryMap.get(id)}

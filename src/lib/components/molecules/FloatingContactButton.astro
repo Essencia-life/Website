@@ -1,8 +1,14 @@
 ---
-import Mail from '@lucide/svelte/icons/mail';
-import MessageSquare from '@lucide/svelte/icons/message-square';
-import Close from '@lucide/svelte/icons/x';
-import SiWhatsapp from '@icons-pack/svelte-simple-icons/icons/SiWhatsapp';
+import MailIcon from '@lucide/svelte/icons/mail';
+import MessageSquareIcon from '@lucide/svelte/icons/message-square';
+import CloseIcon from '@lucide/svelte/icons/x';
+import SiWhatsappIcon from '@icons-pack/svelte-simple-icons/icons/SiWhatsapp';
+import { icon } from '#lib/utils/svelte-icon';
+
+const Mail = icon(MailIcon);
+const MessageSquare = icon(MessageSquareIcon);
+const Close = icon(CloseIcon);
+const SiWhatsapp = icon(SiWhatsappIcon);
 
 const show = !Astro.url.pathname.startsWith('/contact');
 ---

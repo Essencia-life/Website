@@ -3,13 +3,22 @@ import type { Event } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
 import Markdown from '#lib/components/molecules/Markdown.svelte';
 import Image from '#lib/components/atoms/Image.svelte';
-import Calendar from '@lucide/svelte/icons/calendar';
-import Clock from '@lucide/svelte/icons/clock';
-import MapPin from '@lucide/svelte/icons/map-pin';
-import Ticket from '@lucide/svelte/icons/ticket';
-import Car from '@lucide/svelte/icons/car';
-import CalendarCheck from '@lucide/svelte/icons/calendar-check';
-import SquareArrowOutUpRight from '@lucide/svelte/icons/square-arrow-out-up-right';
+import CalendarIcon from '@lucide/svelte/icons/calendar';
+import ClockIcon from '@lucide/svelte/icons/clock';
+import MapPinIcon from '@lucide/svelte/icons/map-pin';
+import TicketIcon from '@lucide/svelte/icons/ticket';
+import CarIcon from '@lucide/svelte/icons/car';
+import CalendarCheckIcon from '@lucide/svelte/icons/calendar-check';
+import SquareArrowOutUpRightIcon from '@lucide/svelte/icons/square-arrow-out-up-right';
+import { icon } from '#lib/utils/svelte-icon';
+
+const Calendar = icon(CalendarIcon);
+const Clock = icon(ClockIcon);
+const MapPin = icon(MapPinIcon);
+const Ticket = icon(TicketIcon);
+const Car = icon(CarIcon);
+const CalendarCheck = icon(CalendarCheckIcon);
+const SquareArrowOutUpRight = icon(SquareArrowOutUpRightIcon);
 
 interface Props {
 	event: Event;

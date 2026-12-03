@@ -1,11 +1,14 @@
 ---
-import ArrowRight from '@lucide/svelte/icons/arrow-right';
+import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 import type { Event } from '#lib/server/Events';
 import { Events } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
 import EventRibbon from '#lib/components/atoms/EventRibbon.svelte';
 import Image from '#lib/components/atoms/Image.svelte';
 import Card from '#lib/components/organisms/Card.svelte';
+import { icon } from '#lib/utils/svelte-icon';
+
+const ArrowRight = icon(ArrowRightIcon);
 
 interface Props {
 	filter?: 'events' | 'retreats';

@@ -7,6 +7,6 @@
 		"checkJs": true,
 		"skipLibCheck": true,
 		"paths": { "#lib/*": ["./src/lib/*"] },
-		"types": ["svelte", "vite-imagetools/client"]
+		"types": ["google.maps", "svelte", "vite-imagetools/client"]
 	}
 }

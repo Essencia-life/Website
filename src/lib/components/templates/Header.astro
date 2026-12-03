@@ -1,11 +1,15 @@
 ---
-import Menu from '@lucide/svelte/icons/menu';
-import X from '@lucide/svelte/icons/x';
+import MenuIcon from '@lucide/svelte/icons/menu';
+import XIcon from '@lucide/svelte/icons/x';
 import Navigation from '../molecules/Navigation.astro';
 // inlined, so the SVGs follow the colour scheme (prefers-color-scheme) of the page
 import logoTreeSvg from '#lib/assets/logo_tree.svg?raw';
 import logoTitleSvg from '#lib/assets/logo_title.svg?raw';
 import logo from '#lib/assets/logo.svg';
+import { icon } from '#lib/utils/svelte-icon';
+
+const Menu = icon(MenuIcon);
+const X = icon(XIcon);
 
 const stripTitle = (svg: string) => svg.replace(/<title>.*?<\/title>/, '');
 const logoTree = stripTitle(logoTreeSvg);
