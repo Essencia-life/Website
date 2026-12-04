@@ -226,6 +226,13 @@ const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', mont
 			right: anchor(right);
 		}
 
+		/* swiping is enough on small screens */
+		@media screen and (width < 600px) {
+			.events::scroll-button(*) {
+				display: none;
+			}
+		}
+
 		.events::scroll-button(*):disabled {
 			opacity: 0.3;
 			cursor: default;
