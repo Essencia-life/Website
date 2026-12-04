@@ -27,7 +27,7 @@ export default defineConfig({
 		isr: {
 			expiration: 6 * 60 * 60,
 			bypassToken: process.env.BYPASS_TOKEN,
-			exclude: [/^\/contact/, /^\/admin/, /^\/altcha/, /^\/_actions/]
+			exclude: [/^\/_server-islands/, /^\/contact/, /^\/admin/, /^\/altcha/, /^\/_actions/]
 		},
 		imagesConfig: {
 			sizes: [480, 768, 1024, 1920, 2560, 3840],

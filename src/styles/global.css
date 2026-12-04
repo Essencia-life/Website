@@ -356,3 +356,8 @@
 		}
 	}
 }
+
+/* server islands (<server-island>) must not take part in the layout of their parent */
+server-island {
+	display: contents;
+}

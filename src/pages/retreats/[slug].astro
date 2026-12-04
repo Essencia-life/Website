@@ -1,44 +1,40 @@
 ---
 import Site from '../../layouts/Site.astro';
-import NotFound from '#lib/components/templates/NotFound.astro';
 import EventTemplate from '#lib/components/templates/Event.astro';
 import { Events } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
 
-// rendered on demand and cached (ISR, see astro.config.mjs): the next date of recurring events and the "past" state depend on now
-export const prerender = false;
+export async function getStaticPaths() {
+	const all = [...(await Events.getAllUpcoming()), ...(await Events.getAllPast())];
+	return all
+		.filter((event) => event.type === 'retreat')
+		.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
 
-const event = await Events.getEvent(Astro.params.slug!)
-	.then((found) => (found.type === 'retreat' ? found : undefined))
-	.catch(() => undefined);
-// the error page is rendered here, an empty 404 response would reach the visitor without a body
-if (!event) Astro.response.status = 404;
+// start, end and "past" are computed at build time here, the visible date part is a server island in EventTemplate
+const { event } = Astro.props;
 ---
 
-{event ? (
-	<Site
-		title={`${event.start.toLocaleDateString()} · ${event.title}`}
-		description={event.short_description}
-		image={Media.getFile(event.cover_image).img.src}
-		type="Event"
-		extra={{
-			startDate: event.start.toISOString(),
-			endDate: event.end.toISOString(),
-			eventAttendanceMode: 'OfflineEventAttendanceMode',
-			location: {
-				'@type': 'Place',
-				name: 'Essência Nature Retreat',
-				address: '66V7+GM, 8670-130, Portugal'
-			},
-			organizer: {
-				'@type': 'Organization',
-				name: 'Essência Nature Retreat',
-				url: 'https://essencia.life'
-			}
-		}}
-	>
-		<EventTemplate event={event} />
-	</Site>
-) : (
-	<NotFound />
-)}
+<Site
+	title={`${event.start.toLocaleDateString()} · ${event.title}`}
+	description={event.short_description}
+	image={Media.getFile(event.cover_image).img.src}
+	type="Event"
+	extra={{
+		startDate: event.start.toISOString(),
+		endDate: event.end.toISOString(),
+		eventAttendanceMode: 'OfflineEventAttendanceMode',
+		location: {
+			'@type': 'Place',
+			name: 'Essência Nature Retreat',
+			address: '66V7+GM, 8670-130, Portugal'
+		},
+		organizer: {
+			'@type': 'Organization',
+			name: 'Essência Nature Retreat',
+			url: 'https://essencia.life'
+		}
+	}}
+>
+	<EventTemplate event={event} defer />
+</Site>
