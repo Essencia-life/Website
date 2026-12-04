@@ -41,8 +41,7 @@ const showButtons = ((event.booking_link || event.car_sharing_link) && !isPast) 
 <div style="grid-area: content" class="flex flex-col">
 	<h2 class="mt-4! mb-8! leading-none lg:mt-0">{event.title}</h2>
 	<h3 class="-order-1 m-0! text-xs! font-bold tracking-widest uppercase opacity-70 max-md:mt-4!">
-		{isPast ? 'Past' : 'Upcoming'}
-		{event.type === 'retreat' ? 'Retreat' : 'Event'}
+		{`${isPast ? 'Past' : 'Upcoming'} ${event.type === 'retreat' ? 'Retreat' : 'Event'}`}
 	</h3>
 
 	<p class="mb-8!">{event.short_description}</p>
