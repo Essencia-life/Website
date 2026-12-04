@@ -13,42 +13,71 @@ const { events } = Astro.props;
 const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', month: 'short' });
 ---
 
-<div class="events">
-	{events.map((event) => {
-		const linkUrl = `/${event.type}s/${event.slug}`;
-		const isMoreThanOneDay = event.end.getTime() - event.start.getTime() > ms('1d');
-		return (
-			<a href={linkUrl} class="event no-link">
-				<EventRibbon event={event}>
-					<Image
-						src={Media.getFile(event.cover_image)}
-						alt=""
-						loading="lazy"
-						style={`view-transition-name: event-cover-${event.slug}`}
-						class="aspect-4/5 object-cover max-sm:h-auto max-sm:w-full sm:h-[38vh] sm:w-auto"
-					/>
-				</EventRibbon>
-				<div class="flex flex-1 flex-col gap-2">
-					<div class="flex justify-between">
-						<small class={`type-${event.type}`}>{event.type}</small>
-						<time datetime={event.start.toISOString()} class="font-medium">
-							{isMoreThanOneDay ? (
-								<>
-									{day(event.start)} &mdash; {day(event.end)}
-								</>
-							) : (
-								day(event.start)
-							)}
-						</time>
+<div class="carousel">
+	<div class="events">
+		{events.map((event) => {
+			const linkUrl = `/${event.type}s/${event.slug}`;
+			const isMoreThanOneDay = event.end.getTime() - event.start.getTime() > ms('1d');
+			return (
+				<a href={linkUrl} class="event no-link">
+					<EventRibbon event={event}>
+						<Image
+							src={Media.getFile(event.cover_image)}
+							alt=""
+							loading="lazy"
+							style={`view-transition-name: event-cover-${event.slug}`}
+							class="aspect-4/5 object-cover max-sm:h-auto max-sm:w-full sm:h-[38vh] sm:w-auto"
+						/>
+					</EventRibbon>
+					<div class="flex flex-1 flex-col gap-2">
+						<div class="flex justify-between">
+							<small class={`type-${event.type}`}>{event.type}</small>
+							<time datetime={event.start.toISOString()} class="font-medium">
+								{isMoreThanOneDay ? (
+									<>
+										{day(event.start)} &mdash; {day(event.end)}
+									</>
+								) : (
+									day(event.start)
+								)}
+							</time>
+						</div>
+						<h3>{event.title}</h3>
 					</div>
-					<h3>{event.title}</h3>
-				</div>
-			</a>
-		);
-	})}
+				</a>
+			);
+		})}
+	</div>
+	<!-- arrows for browsers without ::scroll-button, see the script and styles -->
+	<button type="button" class="arrow left" aria-label="Previous"></button>
+	<button type="button" class="arrow right" aria-label="Next"></button>
 </div>
 
+<script>
+	if (!CSS.supports('selector(::scroll-button(left))')) {
+		const carousel = document.querySelector('.carousel')!;
+		const events = carousel.querySelector<HTMLElement>('.events')!;
+		const [left, right] = carousel.querySelectorAll<HTMLButtonElement>('.arrow');
+		const update = () => {
+			left.disabled = events.scrollLeft <= 0;
+			right.disabled = events.scrollLeft + events.clientWidth + 1 >= events.scrollWidth;
+		};
+		left.addEventListener('click', () => events.scrollBy({ left: -events.clientWidth }));
+		right.addEventListener('click', () => events.scrollBy({ left: events.clientWidth }));
+		events.addEventListener('scroll', update, { passive: true });
+		update();
+	}
+</script>
+
 <style>
+	.carousel {
+		position: relative;
+	}
+
+	.arrow {
+		display: none;
+	}
+
 	h3 {
 		margin: 0;
 	}
@@ -120,6 +149,43 @@ const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', mont
 	@media (hover: hover) {
 		.event:hover {
 			transform: scale(1.05);
+		}
+	}
+
+	@supports not selector(::scroll-button(left)) {
+		.arrow {
+			display: block;
+			position: absolute;
+			top: 50%;
+			translate: 0 -50%;
+			border: 0;
+			border-radius: 100%;
+			width: 3rem;
+			height: 3rem;
+			cursor: pointer;
+			background: var(--color-stone-50) no-repeat center / 1.75rem;
+			box-shadow: 0 1px 4px color-mix(in oklab, var(--color-shadow) 30%, transparent);
+		}
+
+		.arrow.left {
+			left: 1rem;
+			background-image: url('/icons/chevron.svg#left');
+		}
+
+		.arrow.right {
+			right: 1rem;
+			background-image: url('/icons/chevron.svg#right');
+		}
+
+		.arrow:disabled {
+			opacity: 0.3;
+			cursor: default;
+		}
+
+		@media screen and (width < 600px) {
+			.arrow {
+				display: none;
+			}
 		}
 	}
 
