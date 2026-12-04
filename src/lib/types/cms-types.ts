@@ -75,13 +75,17 @@ type FieldNames<Fields extends readonly any[]> = Fields extends readonly (infer 
  * Optional properties are marked with ? if required: false
  */
 export type InferFieldsObject<Fields extends readonly any[]> = {
-	[K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
-		? never
-		: K]: ExtractFieldByName<Fields, K & string> extends infer F ? InferFieldType<F> : never;
+	[
+		K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
+			? never
+			: K
+	]: ExtractFieldByName<Fields, K & string> extends infer F ? InferFieldType<F> : never;
 } & {
-	[K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
-		? K
-		: never]?: ExtractFieldByName<Fields, K & string> extends infer F
+	[
+		K in FieldNames<Fields> as ExtractFieldByName<Fields, K & string> extends { required: false }
+			? K
+			: never
+	]?: ExtractFieldByName<Fields, K & string> extends infer F
 		? Exclude<InferFieldType<F>, undefined>
 		: never;
 };
@@ -132,43 +136,3 @@ export type InferListTypes<Types extends readonly any[]> = Types extends readonl
 			: never
 		: never
 	: never;
-
-/**
- * Helper: Infer type from a Field array directly
- * Useful for: InferFieldsObject<typeof myField.fields>
- */
-export type InferFromFields<F extends readonly any[]> = {
-	[K in F extends readonly (infer Field)[]
-		? Field extends { name: infer N }
-			? N
-			: never
-		: never as K]: F extends readonly (infer Field)[]
-		? Field extends { name: K }
-			? InferFieldType<Field>
-			: never
-		: never;
-};
-
-/**
- * Alternative: Use this if your Field arrays aren't strictly typed
- * This version is more lenient with type inference
- */
-export type InferFieldsObjectLenient<Fields extends readonly any[] = readonly Field[]> = {
-	[K in Fields extends readonly (infer F)[]
-		? F extends { name: infer N }
-			? N
-			: never
-		: never]: Fields extends readonly (infer F)[]
-		? F extends { name: infer N; widget: infer W }
-			? W extends 'list' | 'object'
-				? F extends { fields: infer SubFields }
-					? SubFields extends Field[]
-						? InferFieldsObjectLenient<SubFields> | InferFieldsObjectLenient<SubFields>[]
-						: any
-					: any
-				: W extends keyof WidgetTypeMap
-					? WidgetTypeMap[W]
-					: string
-			: string
-		: never;
-};

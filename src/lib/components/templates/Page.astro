@@ -1,0 +1,48 @@
+---
+import type { InferCollectionType } from '#lib/types/cms-types';
+import type { pageCollection } from '#lib/cms/Page';
+import HeroSection from './sections/HeroSection.astro';
+import { heroSectionField } from '#lib/cms/sections/HeroSection';
+import PeopleSection from '#lib/components/templates/sections/PeopleSection.astro';
+import { peopleSectionField } from '#lib/cms/sections/PeopleSection';
+import FactsSection from './sections/FactsSection.astro';
+import { factsSectionField } from '#lib/cms/sections/FactsSection';
+import JoinUsColumnsSection from '#lib/components/templates/sections/JoinUsColumnsSection.astro';
+import { joinUsColumnsSectionField } from '#lib/cms/sections/JoinUsColumnsSection';
+import HealingOffersSection from '#lib/components/templates/sections/HealingOffersSection.astro';
+import { healingOffersSectionField } from '#lib/cms/sections/HealingOffersSection';
+import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
+import DefaultSection from './sections/DefaultSection.astro';
+
+interface Props {
+	page: InferCollectionType<typeof pageCollection>;
+	/** filters of the healing offers section (from the /heal/... path) */
+	heal?: { categoryId?: string; personId?: string };
+}
+
+const { page, heal } = Astro.props;
+const sections = page.sections ?? [];
+---
+
+{sections.map((section, index) => {
+	// the union of section types is narrowed by `section.type` at runtime
+	const props = {
+		section: section as any,
+		first: index === 0,
+		last: index === sections.length - 1
+	};
+	switch (section.type) {
+		case heroSectionField.name:
+			return <HeroSection {...props} />;
+		case defaultSectionField.name:
+			return <DefaultSection {...props} />;
+		case peopleSectionField.name:
+			return <PeopleSection {...props} />;
+		case factsSectionField.name:
+			return <FactsSection {...props} />;
+		case joinUsColumnsSectionField.name:
+			return <JoinUsColumnsSection {...props} />;
+		case healingOffersSectionField.name:
+			return <HealingOffersSection {...props} {...heal} />;
+	}
+})}

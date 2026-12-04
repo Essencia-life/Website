@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+const env = process.env;
 import type { components } from '@octokit/openapi-types';
 import { createAppJwt, readPrivateKey } from './githubAppJwt';
 import type { EventDraft, RepoState } from './tallyEvent';

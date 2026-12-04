@@ -1,0 +1,18 @@
+---
+import GoogleMap from '#lib/components/molecules/GoogleMap.astro';
+import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
+import type { InferFieldsObject } from '#lib/types/cms-types';
+
+interface Props {
+	widget: InferFieldsObject<typeof mapWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+// GeoJSON is [lng, lat], Google Maps wants "lat, lng"
+const [lng, lat] = JSON.parse(widget.marker).coordinates;
+const position = `${lat}, ${lng}`;
+---
+
+<div class="relative mb-50 min-h-128 overflow-hidden rounded-md">
+	<GoogleMap position={position} placeId={widget.placeId} />
+</div>

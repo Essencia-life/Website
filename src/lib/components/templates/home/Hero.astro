@@ -1,0 +1,116 @@
+---
+import homeData from '#lib/content/home.json';
+import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
+---
+
+<div class="hero" id="hero">
+	<!-- the spread: Astro's video typings lack fetchpriority -->
+	<video
+		id="hero-video"
+		muted
+		loop
+		playsinline
+		autoplay
+		poster={heroVideoPoster}
+		{...{ fetchpriority: 'high' }}
+	>
+		<source src="media/hero_m.webm" type="video/webm" media="(width < 460px)" />
+		<source src="media/hero.webm" type="video/webm" />
+		<source src="media/hero_m.mp4" type="video/mp4" media="(width < 460px)" />
+		<source src="media/hero.mp4" type="video/mp4" />
+	</video>
+	<!-- runs while the page is parsed, so Save-Data visitors never start the download -->
+	<script is:inline>
+		if (/** @type {any} */ (navigator).connection?.saveData) {
+			const video = /** @type {HTMLVideoElement} */ (
+				/** @type {HTMLScriptElement} */ (document.currentScript).previousElementSibling
+			);
+			video.removeAttribute('autoplay');
+			video.preload = 'none';
+		}
+	</script>
+	<div class="overlay">
+		<div class="page-content mt-auto">
+			<h2 class="slogan">{homeData.hero.slogan}</h2>
+		</div>
+	</div>
+	<button
+		id="hero-play"
+		type="button"
+		aria-label="Play background video"
+		class="icon-button absolute right-4 bottom-4 hidden cursor-pointer bg-olive-800 text-white"
+	>
+		<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+			<path d="M8 5v14l11-7z" fill="currentColor"></path>
+		</svg>
+	</button>
+</div>
+
+<script>
+	const video = document.querySelector<HTMLVideoElement>('#hero-video')!;
+	// the page is cached, so the Save-Data preference can only be honoured in the browser: the video waits for a tap
+	const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+		?.saveData;
+	if (saveData) {
+		const button = document.querySelector<HTMLButtonElement>('#hero-play')!;
+		button.classList.remove('hidden');
+		button.addEventListener('click', () => {
+			video.play();
+			button.remove();
+		});
+	}
+
+	// the open attribute changes however the menu is opened or closed (button, Esc, backdrop, fallbacks)
+	const sidebar = document.querySelector<HTMLDialogElement>('#sidebar');
+	let resume = false;
+	if (sidebar)
+		new MutationObserver(() => {
+			if (sidebar.open) {
+				resume = !video.paused;
+				video.pause();
+			} else if (resume) video.play();
+		}).observe(sidebar, { attributes: true, attributeFilter: ['open'] });
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		height: calc(100vh - 4.5rem);
+	}
+
+	@supports (height: 100svh) {
+		.hero {
+			height: calc(100svh - 4.5rem);
+		}
+	}
+
+	@media screen and (width > 800px) {
+		.hero {
+			/* Max video height */
+			max-height: 818px;
+		}
+	}
+
+	.hero .overlay {
+		position: absolute;
+		top: 0;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		width: 100%;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.1) 300px);
+	}
+
+	.hero .slogan {
+		color: #f8f6f2;
+		font-size: 3.5rem;
+		font-weight: 400;
+		margin-block: 0 9rem;
+	}
+
+	.hero video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+</style>

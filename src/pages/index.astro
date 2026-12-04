@@ -1,0 +1,155 @@
+---
+import homeData from '#lib/content/home.json';
+import Base from '../layouts/Base.astro';
+import Header from '#lib/components/templates/Header.astro';
+import Footer from '#lib/components/templates/Footer.astro';
+import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
+import Hero from '#lib/components/templates/home/Hero.astro';
+import EventsCarousel from '#lib/components/templates/home/EventsCarousel.astro';
+import HomeMap from '#lib/components/templates/home/Map.astro';
+import Accommodations from '#lib/components/templates/home/Accommodations.svelte';
+import SocialMedia from '#lib/components/templates/home/SocialMedia.svelte';
+import Testimonials from '#lib/components/templates/home/Testimonials.svelte';
+import Markdown from '#lib/components/molecules/Markdown.svelte';
+import Image from '#lib/components/atoms/Image.svelte';
+import { Media } from '#lib/services/Media';
+import { Events } from '#lib/server/Events';
+
+// rendered on demand and cached (ISR, see astro.config.mjs) so upcoming events stay current
+export const prerender = false;
+
+const upcomingEvents = await Events.getAllUpcoming();
+const layout = (id: string) =>
+	id === 'about'
+		? 'flex-col-reverse lg:flex-row-reverse'
+		: id === 'healing-center'
+			? 'flex-col lg:flex-row-reverse'
+			: 'flex-col lg:flex-row';
+---
+
+<Base
+	title={homeData.seo.title}
+	description={homeData.seo.description}
+	image={Media.getFile(homeData.seo.cover_image).img.src}
+	type="WebSite"
+>
+	<!-- own wrapper so the sticky header is not limited to the height of <main> (100dvh) -->
+	<div>
+		<Hero />
+
+		<Header />
+
+		{homeData.sections.map((section: any, index) => (
+			<section
+				id={section.id}
+				class:list={[
+					'relative flex overflow-x-hidden not-last-of-type:shadow-lg',
+					layout(section.id),
+					section.type === 'picture' ? 'lg:max-h-96 lg:overflow-hidden' : 'min-h-[90vh]',
+					{ 'pb-30': index === homeData.sections.length - 1 }
+				]}
+			>
+				{section.type === 'text' && (
+					<>
+						{section.photo && (
+							<Image
+								src={Media.getFile(section.photo)}
+								alt=""
+								loading="lazy"
+								class="lg:object-cover lg:object-center"
+							/>
+						)}
+						<div class="flex flex-col px-4 py-16 lg:w-[50%] lg:max-w-[60%] lg:min-w-lg lg:justify-center lg:gap-16 lg:px-16">
+							<div>
+								<h2 class="text-center mb-8">{section.headline}</h2>
+								{section.content && <Markdown content={section.content} />}
+							</div>
+							{section.button && (
+								<a href={section.button.link} class="button button-primary mx-auto my-6">
+									{section.button.label}
+								</a>
+							)}
+						</div>
+					</>
+				)}
+				{section.type === 'picture' && section.photo && (
+					<Image
+						src={Media.getFile(section.photo)}
+						alt=""
+						loading="lazy"
+						class="lg:max-h-full lg:object-cover lg:object-center"
+					/>
+				)}
+				{section.type === 'events' && (
+					<div class="flex flex-col px-4 py-16 lg:mx-auto">
+						<h2 class="text-center mb-4">{section.headline}</h2>
+						<EventsCarousel events={upcomingEvents} />
+						{section.button && (
+							<a href={section.button.link} class="button button-primary mx-auto my-6">
+								{section.button.label}
+							</a>
+						)}
+					</div>
+				)}
+				{section.type === 'community-day' && (
+					<div class="relative flex flex-col max-sm:gap-3 lg:h-250 lg:w-full lg:items-center lg:justify-center">
+						<div class="inset-0 overflow-hidden max-md:contents lg:absolute lg:grid lg:grid-cols-2 max-md:[&_img]:last-of-type:order-3 lg:[&_img]:h-full lg:[&_img]:w-full lg:[&_img]:object-cover">
+							<Image src={Media.getFile(section.photos[0])} alt="" loading="lazy" />
+							<Image src={Media.getFile(section.photos[1])} alt="" loading="lazy" />
+						</div>
+						<div class="heart-shape text-center max-md:px-4 max-md:py-16 lg:z-10 lg:flex lg:aspect-square lg:h-[70%] lg:bg-white dark:lg:bg-stone-100 lg:px-16 lg:pt-16">
+							<div>
+								<h2 class="my-8">{section.headline}</h2>
+								{section.content && <Markdown content={section.content} />}
+								{section.button && (
+									<a href={section.button.link} class="button lg:mt-4">
+										{section.button.label}
+									</a>
+								)}
+							</div>
+						</div>
+					</div>
+				)}
+				{section.type === 'accommodations' && (
+					<div class="flex flex-col lg:container lg:mx-auto py-16">
+						<div class="flex-col items-center pt-8 text-center lg:flex">
+							<h2 class="mb-4">{section.headline}</h2>
+							{section.content && <Markdown content={section.content} />}
+							<Accommodations />
+						</div>
+					</div>
+				)}
+				{section.type === 'map' && (
+					<div class="flex min-h-[90vh] flex-col p-4">
+						<HomeMap />
+					</div>
+				)}
+				{section.type === 'social-media' && (
+					<div class="m-auto flex flex-col px-4 py-16 text-center">
+						<h3>{section.headline}</h3>
+						{section.content && <Markdown content={section.content} />}
+						{section.platforms && <SocialMedia platforms={section.platforms} />}
+					</div>
+				)}
+				{section.type === 'testimonials' && (
+					<div class="mx-auto flex flex-col px-4 py-16">
+						<h2 class="mb-16! text-center">{section.headline}</h2>
+						<Testimonials testimonials={section.items} />
+					</div>
+				)}
+			</section>
+		))}
+
+		<Footer />
+	</div>
+	<FloatingContactButton />
+</Base>
+
+<style>
+	@media (width >= 64rem) {
+		.heart-shape {
+			/* FIXME: not working Firefox */
+			clip-path: shape(from 50% 91%, line to 90% 50%, arc to 50% 9% of 1%, arc to 10% 50% of 1%);
+		}
+	}
+</style>

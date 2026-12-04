@@ -1,0 +1,13 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { stepsWidgetField } from '#lib/cms/widgets/StepsWidget';
+import StepList from '#lib/components/molecules/StepList.svelte';
+
+interface Props {
+	widget: InferFieldsObject<typeof stepsWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+---
+
+<StepList items={widget.steps} />

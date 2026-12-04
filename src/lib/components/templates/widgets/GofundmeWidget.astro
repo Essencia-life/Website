@@ -1,0 +1,54 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { gofundmeWidgetField } from '#lib/cms/widgets/GofundmeWidget';
+
+interface Props {
+	widget: InferFieldsObject<typeof gofundmeWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+const hostname = Astro.site?.hostname ?? '';
+const iframeSrc = (link: string) =>
+	`${link}/widget/large?utm_content=${hostname}&utm_medium=referral&utm_source=widget#:~:tcm-regime=GDPR&tcm-prompt=Hidden`;
+---
+
+{/* a bundled script is emitted once per page however many widgets there are, an is:inline tag would repeat */}
+<script>
+	document.body.append(
+		Object.assign(document.createElement('script'), {
+			src: 'https://www.gofundme.com/static/js/embed.js'
+		})
+	);
+</script>
+
+{widget.projects.length === 1 ? (
+	<div class="flex justify-center">
+		<div class="w-full max-w-120">
+			<iframe
+				title="GoFundMe"
+				height="500"
+				class="gfm-embed-iframe"
+				width="100%"
+				frameborder="0"
+				scrolling="no"
+				src={iframeSrc(widget.projects[0])}
+			></iframe>
+		</div>
+	</div>
+) : (
+	<div class="grid gap-8 md:grid-cols-2">
+		{widget.projects.map((project) => (
+			<div class="mx-auto w-full max-w-120">
+				<iframe
+					title="GoFundMe"
+					height="500"
+					class="gfm-embed-iframe"
+					width="100%"
+					frameborder="0"
+					scrolling="no"
+					src={iframeSrc(project)}
+				></iframe>
+			</div>
+		))}
+	</div>
+)}

@@ -1,0 +1,24 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { donorboxWidgetField } from '#lib/cms/widgets/DonorboxWidget';
+
+interface Props {
+	widget: InferFieldsObject<typeof donorboxWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+---
+
+<script is:inline type="module" src="https://donorbox.org/widgets.js" async></script>
+
+<div class="flex justify-center">
+	<div class="shadow-xl">
+		<div class="overflow-hidden rounded-xl">
+			<dbox-widget
+				campaign={widget.campaign}
+				type="donation_form"
+				enable-auto-scroll="true"
+			></dbox-widget>
+		</div>
+	</div>
+</div>

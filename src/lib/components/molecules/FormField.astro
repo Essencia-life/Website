@@ -1,0 +1,15 @@
+---
+interface Props {
+	label: string;
+	error?: string;
+	class?: string;
+}
+
+const { label, error, class: className } = Astro.props;
+---
+
+<label class={className}>
+	<span>{label}</span>
+	<slot />
+	{error && <p class="mt-1 text-sm text-rose-600">{error}</p>}
+</label>

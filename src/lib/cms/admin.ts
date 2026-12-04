@@ -1,0 +1,96 @@
+import { headerCmsConfig } from '#lib/cms/Header';
+import { footerCmsConfig } from '#lib/cms/Footer';
+import { peopleCmsConfig } from '#lib/cms/People';
+import { eventCollection } from '#lib/cms/Event';
+import { pageCollection } from '#lib/cms/Page';
+import { astroPreview } from './astroPreview';
+
+export async function initCms() {
+	const { init, registerPreviewTemplate } = await import('@sveltia/cms');
+
+	await init({
+		config: {
+			load_config_file: false,
+			media_folder: '/src/lib/assets/media',
+			public_folder: '/media',
+			publish_mode: 'editorial_workflow',
+			media_libraries: {
+				all: {
+					slugify_filename: true
+				}
+			},
+			backend: {
+				name: 'github',
+				repo: 'Essencia-life/Website',
+				branch: 'main',
+				base_url: location.origin,
+				auth_endpoint: '/admin/auth',
+				commit_messages: {
+					create: 'feat({{collection}}): created “{{slug}}”',
+					update: 'feat({{collection}}): updated “{{slug}}”',
+					delete: 'feat({{collection}}): deleted “{{slug}}”',
+					uploadMedia: 'feat({{collection}}): uploaded “{{path}}”',
+					deleteMedia: 'feat({{collection}}): deleted “{{path}}”'
+				}
+			},
+			singletons: [
+				headerCmsConfig,
+				footerCmsConfig,
+				peopleCmsConfig,
+				{
+					name: 'healing-categories',
+					label: 'Healing Categories',
+					icon: 'category',
+					file: 'src/lib/content/healing-categories.json',
+					editor: { preview: false },
+					fields: [
+						{
+							name: 'categories',
+							label: 'Categories',
+							label_singular: 'Category',
+							widget: 'list',
+							collapsed: 'auto',
+							summary: '{{label}}',
+							fields: [
+								{
+									name: 'id',
+									widget: 'compute',
+									value: '{{uuid_short}}'
+								},
+								{
+									name: 'label',
+									label: 'Label'
+								}
+							]
+						}
+					]
+				},
+				{
+					name: 'social_media',
+					label: 'Social Media Platforms',
+					icon: 'share',
+					file: 'src/lib/content/social-media.json',
+					editor: { preview: false },
+					fields: [
+						{
+							name: 'platforms',
+							label: 'Platforms',
+							widget: 'list',
+							fields: [
+								{ name: 'name', label: 'Name', widget: 'hidden' },
+								{ name: 'label', label: 'Label' },
+								{ name: 'description', label: 'Description' },
+								{ name: 'link', label: 'Link' }
+							]
+						}
+					]
+				}
+			],
+			collections: [pageCollection, { divider: true }, eventCollection]
+		}
+	});
+
+	// both collections render through their Astro template on the server
+	registerPreviewTemplate(pageCollection?.name ?? 'pages', astroPreview('pages'));
+	registerPreviewTemplate(eventCollection?.name ?? 'events', astroPreview('events'));
+}

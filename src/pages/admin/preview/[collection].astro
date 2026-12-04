@@ -1,0 +1,67 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Page from '#lib/components/templates/Page.astro';
+import EventTemplate from '#lib/components/templates/Event.astro';
+import { pageCollection } from '#lib/cms/Page';
+import { eventCollection } from '#lib/cms/Event';
+import { collectionToZod } from '#lib/cms/to-zod';
+import { transformEvent } from '#lib/utils/eventTransform';
+
+export const prerender = false;
+
+// Renders the real Astro templates for Sveltia's preview pane. It only renders what it is sent and reads nothing.
+const collections = {
+	pages: collectionToZod(pageCollection),
+	events: collectionToZod(eventCollection)
+};
+const { collection } = Astro.params;
+const schema = collections[collection as keyof typeof collections];
+
+if (!schema) return new Response('Not Found', { status: 404 });
+if (Astro.request.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
+// Only the CMS's own fetch() may use this: blocks cross-site form posts and navigations that would
+// render attacker-supplied content under our domain (phishing). Missing headers fail closed.
+const headers = Astro.request.headers;
+if (
+	headers.get('sec-fetch-site') !== 'same-origin' ||
+	headers.get('sec-fetch-dest') !== 'empty' ||
+	!headers.get('content-type')?.startsWith('application/json')
+) {
+	return new Response('Forbidden', { status: 403 });
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+if (Number(headers.get('content-length') ?? 0) > 1_000_000)
+	return new Response('Payload Too Large', { status: 413 });
+
+let body: unknown;
+try {
+	body = await Astro.request.json();
+} catch {
+	return new Response('Bad Request', { status: 400 });
+}
+// while typing, required fields are often still empty: show what is missing instead of failing
+const parsed = schema.safeParse(body);
+const problems = parsed.success
+	? []
+	: parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`);
+const data = parsed.success ? (parsed.data as any) : undefined;
+const event = data && collection === 'events' ? transformEvent(['preview', data]) : undefined;
+---
+
+<Base title={data?.meta?.title ?? data?.title ?? 'Preview'} noindex>
+	{problems.length ? (
+		<div class="page-content py-8">
+			<h3>Preview not available yet</h3>
+			<ul>
+				{problems.map((problem) => (
+					<li>{problem}</li>
+				))}
+			</ul>
+		</div>
+	) : collection === 'pages' ? (
+		<Page page={{ ...data, sections: data.sections ?? [] }} />
+	) : (
+		<EventTemplate event={event!} />
+	)}
+</Base>

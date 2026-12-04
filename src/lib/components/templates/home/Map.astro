@@ -1,0 +1,13 @@
+---
+import GoogleMap from '#lib/components/molecules/GoogleMap.astro';
+import { LatLng } from '#lib/utils/latlng';
+
+const placeId = 'ChIJiSJsYkY_Gw0R7xII6XgQPU0';
+---
+
+<GoogleMap
+	hero
+	placeId={placeId}
+	center={new LatLng(37.241162694069175, -8.788955256741307).toString()}
+	position={new LatLng(37.244036099999995, -8.7859634).toString()}
+/>

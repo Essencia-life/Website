@@ -1,0 +1,20 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { youtubeVideoWidgetField } from '#lib/cms/widgets/YouTubeVideoWidget';
+
+interface Props {
+	widget: InferFieldsObject<typeof youtubeVideoWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+---
+
+<iframe
+	src={`https://www.youtube-nocookie.com/embed/${widget.id}`}
+	title={widget.title}
+	loading="lazy"
+	allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+	referrerpolicy="strict-origin-when-cross-origin"
+	allowfullscreen
+	class="mx-auto mt-16 mb-12 aspect-video w-full rounded-xl border-0 bg-gray-300 shadow-xl/40 max-md:min-h-[50vw]"
+></iframe>

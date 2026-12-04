@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import Page from '#lib/components/templates/Page.astro';
+import { Media } from '#lib/services/Media';
+import type { InferCollectionType } from '#lib/types/cms-types';
+import type { pageCollection } from '#lib/cms/Page';
+
+type PageData = InferCollectionType<typeof pageCollection>;
+
+export const getStaticPaths = (async () => {
+	const pages = await getCollection('pages');
+	// contact renders on demand (src/pages/contact.astro), heal has its own filter paths (src/pages/heal)
+	return pages
+		.filter(({ id }) => id !== 'contact' && id !== 'heal')
+		.map(({ id, data }) => ({ params: { path: id }, props: { page: data as PageData } }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const { meta } = page;
+---
+
+<Site
+	title={meta.title}
+	description={meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	noindex={meta.noindex}
+>
+	<Page page={page} />
+</Site>
