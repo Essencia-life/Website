@@ -141,4 +141,7 @@ const classes = (name?: string) =>
 
 <script>
 	import 'altcha';
+
+	// the form is replaced by the success message after a send, which may sit below the fold
+	document.querySelector('#success')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 </script>
