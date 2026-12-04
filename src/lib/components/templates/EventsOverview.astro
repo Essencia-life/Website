@@ -277,6 +277,13 @@ const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : '
 </section>
 
 <script>
+	// Vercel keeps the query string of a legacy ?filter= redirect, drop it from the address bar
+	const url = new URL(location.href);
+	if (url.searchParams.has('filter')) {
+		url.searchParams.delete('filter');
+		history.replaceState(history.state, '', url);
+	}
+
 	// bring the expanded hosting details into view once the transition has finished
 	const hosting = document.querySelector<HTMLElement>('#hosting');
 	hosting?.addEventListener('transitionend', () => {

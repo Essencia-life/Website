@@ -105,6 +105,16 @@ const cards = (list: typeof offers) =>
 </section>
 
 <script is:inline>
+	// Vercel keeps the query string of a legacy ?category=/?practitioner= redirect, drop it from the address bar
+	(() => {
+		const url = new URL(location.href);
+		const legacy = ['category', 'practitioner'].filter((key) => url.searchParams.has(key));
+		if (legacy.length) {
+			legacy.forEach((key) => url.searchParams.delete(key));
+			history.replaceState(history.state, '', url);
+		}
+	})();
+
 	// static pages reload from the top, keep the position when switching the category filter
 	(() => {
 		const key = 'keepScroll';
