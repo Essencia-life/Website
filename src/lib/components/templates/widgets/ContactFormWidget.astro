@@ -40,7 +40,10 @@ const classes = (name?: string) =>
 ---
 
 {success ? (
-	<div id="success" class="mb-8 rounded-lg bg-olive-100 p-4 text-olive-800">
+	<div
+		id="success"
+		class="mb-8 rounded-lg bg-olive-100 p-4 text-olive-800 dark:bg-olive-900 dark:text-olive-100"
+	>
 		<Markdown content={widget.successMessage} />
 	</div>
 ) : (
