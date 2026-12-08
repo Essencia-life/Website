@@ -44,6 +44,10 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 			<path d="M8 5v14l11-7z" fill="currentColor"></path>
 		</svg>
 	</button>
+	<span
+		id="hero-size"
+		class="absolute right-4 bottom-20 hidden rounded bg-olive-800 px-2 py-1 text-xs text-white"
+	></span>
 </div>
 
 <script>
@@ -54,10 +58,26 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 	if (saveData) {
 		const button = document.querySelector<HTMLButtonElement>('#hero-play')!;
 		button.classList.remove('hidden');
+		const size = document.querySelector<HTMLElement>('#hero-size')!;
 		button.addEventListener('click', () => {
 			video.play();
 			button.remove();
+			size.remove();
 		});
+
+		// the source the browser will pick (same rules as <video>), so the visitor sees what the tap costs
+		const source = [...video.querySelectorAll('source')].find(
+			(it) => (!it.media || matchMedia(it.media).matches) && video.canPlayType(it.type)
+		);
+		if (source)
+			fetch(source.src, { method: 'HEAD' })
+				.then((response) => Number(response.headers.get('content-length')))
+				.then((bytes) => {
+					if (!bytes) return;
+					size.textContent = `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+					size.classList.remove('hidden');
+				})
+				.catch(() => {});
 	}
 
 	// the open attribute changes however the menu is opened or closed (button, Esc, backdrop, fallbacks)
