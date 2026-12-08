@@ -8,7 +8,7 @@ import EventInfoDeferred from '#lib/components/templates/EventInfoDeferred.astro
 
 interface Props {
 	event: Event;
-	// public pages are static, so the date dependent part is a server island; the CMS preview renders it directly
+	// public pages are static: the date dependent part is rendered at build time (also without JS) and replaced by a server island; the CMS preview renders it directly
 	defer?: boolean;
 }
 
@@ -28,10 +28,7 @@ const { event, defer = false } = Astro.props;
 	<div class="max-md:w-[calc(100vw-(100vw-100%))] max-md:max-w-300 max-md:px-4 max-md:pb-10 lg:contents">
 		{defer ? (
 			<EventInfoDeferred server:defer slug={event.slug}>
-				<div slot="fallback" style="grid-area: content" class="flex flex-col">
-					<h2 class="mt-4! mb-8! leading-none lg:mt-0">{event.title}</h2>
-					<p class="mb-8!">{event.short_description}</p>
-				</div>
+				<EventInfo slot="fallback" event={event} />
 			</EventInfoDeferred>
 		) : (
 			<EventInfo event={event} />
