@@ -1,90 +1,7 @@
-<script module lang="ts">
-	import type { ObjectField } from '@sveltia/cms';
-
-	export const contentWidgetField = {
-		name: 'content',
-		label: 'Content',
-		widget: 'object',
-		summary: '{{headline}}',
-		fields: [
-			{
-				name: 'type',
-				widget: 'hidden',
-				get default() {
-					return contentWidgetField.name;
-				}
-			},
-			{
-				name: 'supline',
-				label: 'Supline',
-				hint: 'Is part of the headline but displayed above',
-				required: false
-			},
-			{
-				name: 'headline',
-				label: 'Headline',
-				required: false
-			},
-			{
-				name: 'content',
-				label: 'Content',
-				widget: 'richtext',
-				required: false
-			},
-			{
-				name: 'settings',
-				label: 'Settings',
-				widget: 'object',
-				required: false,
-				fields: [
-					{
-						name: 'textCenter',
-						label: 'Center text',
-						widget: 'boolean',
-						required: false
-					},
-					{
-						name: 'listIcons',
-						label: 'List Item Icons',
-						required: false
-					}
-				]
-			},
-			{
-				name: 'buttons',
-				label: 'Buttons',
-				widget: 'list',
-				required: false,
-				collapsed: true,
-				fields: [
-					{
-						name: 'label',
-						label: 'Label'
-					},
-					{
-						name: 'link',
-						label: 'Link'
-					},
-					{
-						name: 'variant',
-						label: 'Variant',
-						widget: 'select',
-						required: false,
-						options: [
-							{ label: 'Default', value: null },
-							{ label: 'Primary', value: 'primary' },
-							{ label: 'Whatsapp', value: 'whatsapp' }
-						]
-					}
-				]
-			},
-		] as const
-	} satisfies ObjectField;
-</script>
-
 <script lang="ts">
-	import type { InferFieldsObject } from '$lib/types/cms-types';
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import { contentWidgetField } from '#lib/cms/widgets/ContentWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 	import { type LucideIcon } from '@lucide/svelte';
 	import DoorClosed from '@lucide/svelte/icons/door-closed';
 	import FlameKindling from '@lucide/svelte/icons/flame-kindling';
@@ -117,7 +34,7 @@
 		tent: Tent,
 		bed: Bed,
 		van: Van,
-		seasons: SunSnow,
+		seasons: SunSnow
 	};
 </script>
 
@@ -135,21 +52,21 @@
 {#if widget.content}
 	{#if widget.settings?.listIcons}
 		{@const iconNames = widget.settings?.listIcons.split(',')}
-			<Markdown content={widget.content}>
-				{#snippet listNode(node, sharedProps)}
-					<ul	class="py-4">
-						{#each node.children as listItem, index (index)}
-							{@const Icon = iconMap[iconNames[index]] ?? DoorClosed}
-							<li class="pl-1 flex gap-2 py-1 [&_p]:my-0">
-								<Icon size={16} class="shrink-0 mt-1" />
-								<Markdown content={listItem} {...sharedProps} />
-							</li>
-						{/each}
-					</ul>
-				{/snippet}
-			</Markdown>
-		{:else}
-			<Markdown content={widget.content} />
+		<Markdown content={widget.content}>
+			{#snippet listNode(node, sharedProps)}
+				<ul class="py-4">
+					{#each node.children as listItem, index (index)}
+						{@const Icon = iconMap[iconNames[index]] ?? DoorClosed}
+						<li class="flex gap-2 py-1 pl-1 [&_p]:my-0">
+							<Icon size={16} class="mt-1 shrink-0" />
+							<Markdown content={listItem} {...sharedProps} />
+						</li>
+					{/each}
+				</ul>
+			{/snippet}
+		</Markdown>
+	{:else}
+		<Markdown content={widget.content} />
 	{/if}
 {/if}
 

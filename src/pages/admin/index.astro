@@ -1,0 +1,19 @@
+---
+// Sveltia CMS runs fully in the browser; this page only boots it.
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Essência CMS</title>
+	</head>
+	<body>
+		<script>
+			import { initCms } from '#lib/cms/admin';
+			initCms();
+		</script>
+	</body>
+</html>

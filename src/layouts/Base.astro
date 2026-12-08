@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import logo from '#lib/assets/logo_tree.png';
+import logoSvg from '#lib/assets/logo_tree.svg';
+import font from '#lib/assets/fonts/Alegreya.woff2';
+import { titleSuffix } from '#lib/config';
+
+interface Props {
+	title: string;
+	description?: string;
+	/** absolute or root-relative URL of the share image */
+	image?: string;
+	noindex?: boolean;
+	/** `WebSite` (homepage) skips the title suffix; `Event` adds the extra schema fields */
+	type?: 'WebPage' | 'WebSite' | 'Event';
+	extra?: Record<string, unknown>;
+	canonicalPath?: string;
+}
+
+const { title, description, image, noindex, type = 'WebPage', extra, canonicalPath } = Astro.props;
+const isProduction = process.env.VERCEL_ENV === 'production';
+const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const url = origin + (canonicalPath ?? Astro.url.pathname);
+const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': type,
+	name: title,
+	description,
+	image: absolute(image),
+	url,
+	...extra
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<link rel="canonical" href={url} />
+		{description && <meta name="description" content={description} />}
+		<meta property="og:title" content={title} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={url} />
+		{image && <meta property="og:image" content={absolute(image)} />}
+		<meta property="og:site_name" content="Essência Nature Retreat" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		{description && <meta name="twitter:description" content={description} />}
+		{image && <meta name="twitter:image" content={absolute(image)} />}
+		{/* escape < so content can't close the script tag (XSS) */}
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+		/>
+		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+		<link rel="icon" href={logo.src ?? logo} />
+		<link rel="icon" href={logoSvg.src ?? logoSvg} type="image/svg+xml" sizes="any" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#e9e4d3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#060911" media="(prefers-color-scheme: dark)" />
+		{(!isProduction || noindex) && <meta name="robots" content="noindex,follow" />}
+	</head>
+	<body>
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<script>
+	import { injectSpeedInsights } from '@vercel/speed-insights';
+
+	injectSpeedInsights();
+</script>
+
+<script is:inline>
+	// Inline prefetch on hover/touch: no extra request chain.
+	// Hover (desktop) and touchstart (touch) like SvelteKit's preload.
+	(() => {
+		if (/** @type {any} */ (navigator).connection?.saveData) return;
+		const done = new Set();
+		const prefetch = (/** @type {Event} */ event) => {
+			const a = /** @type {HTMLAnchorElement | null} */ (
+				/** @type {Element} */ (event.target).closest?.('a[href]')
+			);
+			if (
+				!a ||
+				a.origin !== location.origin ||
+				a.pathname === location.pathname ||
+				a.target ||
+				done.has(a.href)
+			)
+				return;
+			done.add(a.href);
+			const link = document.createElement('link');
+			link.rel = 'prefetch';
+			link.href = a.href;
+			document.head.append(link);
+		};
+		addEventListener('mouseover', prefetch, { passive: true });
+		addEventListener('touchstart', prefetch, { passive: true });
+	})();
+</script>
+
+<style is:global>
+	/* native cross-document view transitions, no JS needed */
+	@view-transition {
+		navigation: auto;
+	}
+</style>

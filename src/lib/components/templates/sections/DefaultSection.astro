@@ -1,0 +1,128 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
+import ContentWidget from '#lib/components/templates/widgets/ContentWidget.svelte';
+import { contentWidgetField } from '#lib/cms/widgets/ContentWidget';
+import CardGridWidget from '#lib/components/templates/widgets/CardGridWidget.svelte';
+import { cardGridWidgetField } from '#lib/cms/widgets/CardGridWidget';
+import GalleryGridWidget from '#lib/components/templates/widgets/GalleryGridWidget.astro';
+import { galleryGridWidgetField } from '#lib/cms/widgets/GalleryGridWidget';
+import YouTubeVideoWidget from '../widgets/YouTubeVideoWidget.astro';
+import { youtubeVideoWidgetField } from '#lib/cms/widgets/YouTubeVideoWidget';
+import StepsWidget from '../widgets/StepsWidget.astro';
+import { stepsWidgetField } from '#lib/cms/widgets/StepsWidget';
+import TallyFormWidget from '../widgets/TallyFormWidget.astro';
+import { tallyFormWidgetField } from '#lib/cms/widgets/TallyFormWidget';
+import ColumnsWidget from '#lib/components/templates/widgets/ColumnsWidget.svelte';
+import { columnsWidgetField } from '#lib/cms/widgets/ColumnsWidget';
+import InstagramProfileWidget from '../widgets/InstagramProfileWidget.astro';
+import { instagramProfileWidgetField } from '#lib/cms/widgets/InstagramProfileWidget';
+import PriceTableWidget from '#lib/components/templates/widgets/PriceTableWidget.astro';
+import { priceTableWidgetField } from '#lib/cms/widgets/PriceTableWidget';
+import GofundmeWidget from '../widgets/GofundmeWidget.astro';
+import { gofundmeWidgetField } from '#lib/cms/widgets/GofundmeWidget';
+import DonorboxWidget from '../widgets/DonorboxWidget.astro';
+import { donorboxWidgetField } from '#lib/cms/widgets/DonorboxWidget';
+import MembershipSubscriptions from '#lib/components/templates/widgets/MembershipSubscriptions.astro';
+import { membershipSubscriptionsWidgetField } from '#lib/cms/widgets/MembershipSubscriptions';
+import ContactFormWidget from '#lib/components/templates/widgets/ContactFormWidget.astro';
+import { contactFormWidgetField } from '#lib/cms/widgets/ContactFormWidget';
+import MapWidget from '#lib/components/templates/widgets/MapWidget.astro';
+import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
+import { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
+import SlideshowWidget from '../widgets/SlideshowWidget.astro';
+
+interface Props {
+	section: InferFieldsObject<typeof defaultSectionField.fields>;
+	first: boolean;
+	last: boolean;
+}
+
+const { section, first, last } = Astro.props;
+const settings = section.settings;
+// shortcut: widget union has no common `settings` in the CMS types, so it is read loosely
+const widgets: any[] = section.widget ?? [];
+
+const classes: string[] = [];
+if (settings?.variant === 'secondary') classes.push('bg-stone-100');
+else if (settings?.variant === 'dark') classes.push('dark');
+if (settings?.spacing === 'top') classes.push('pt-16');
+else if (settings?.spacing === 'bottom') classes.push(last ? 'pb-50' : 'pb-16');
+else classes.push('py-16', ...(last ? ['pb-50'] : []));
+---
+
+<section id={section.id} class={classes.join(' ')}>
+	<div
+		class:list={[
+			'page-content grid grid-cols-1 items-center gap-12',
+			{ 'md:grid-cols-2': settings?.layout?.startsWith('column') }
+		]}
+	>
+		{widgets.map((widget) => {
+			let content;
+			switch (widget.type) {
+				case contentWidgetField.name:
+					content = <ContentWidget widget={widget} first={first} />;
+					break;
+				case cardGridWidgetField.name:
+					content = <CardGridWidget widget={widget} />;
+					break;
+				case galleryGridWidgetField.name:
+					content = <GalleryGridWidget widget={widget} />;
+					break;
+				case columnsWidgetField.name:
+					content = <ColumnsWidget widget={widget} />;
+					break;
+				case stepsWidgetField.name:
+					content = <StepsWidget widget={widget} />;
+					break;
+				case youtubeVideoWidgetField.name:
+					content = <YouTubeVideoWidget widget={widget} />;
+					break;
+				case instagramProfileWidgetField.name:
+					content = <InstagramProfileWidget widget={widget} />;
+					break;
+				case tallyFormWidgetField.name:
+					content = <TallyFormWidget widget={widget} />;
+					break;
+				case slideshowWidgetField.name:
+					content = <SlideshowWidget widget={widget} />;
+					break;
+				case priceTableWidgetField.name:
+					content = <PriceTableWidget widget={widget} />;
+					break;
+				case gofundmeWidgetField.name:
+					content = <GofundmeWidget widget={widget} />;
+					break;
+				case donorboxWidgetField.name:
+					content = <DonorboxWidget widget={widget} />;
+					break;
+				case membershipSubscriptionsWidgetField.name:
+					content = <MembershipSubscriptions widget={widget} />;
+					break;
+				case contactFormWidgetField.name:
+					content = <ContactFormWidget widget={widget} />;
+					break;
+				case mapWidgetField.name:
+					content = <MapWidget widget={widget} />;
+					break;
+			}
+			return <div class:list={{ 'text-center': widget.settings?.textCenter }}>{content}</div>;
+		})}
+	</div>
+</section>
+
+<style>
+	.dark {
+		color-scheme: dark;
+		background: var(--color-forest);
+		color: var(--color-stonewhite);
+	}
+
+	.dark :global(h2),
+	.dark :global(h3),
+	.dark :global(h4),
+	.dark :global(h5) {
+		color: var(--color-amber-300);
+	}
+</style>

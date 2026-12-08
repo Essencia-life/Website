@@ -1,0 +1,19 @@
+---
+import Base from './Base.astro';
+import Header from '#lib/components/templates/Header.astro';
+import Footer from '#lib/components/templates/Footer.astro';
+import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
+
+type Props = Parameters<typeof Base>[0];
+---
+
+<Base {...Astro.props}>
+	<div class="grid min-h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]">
+		<Header />
+		<div>
+			<slot />
+		</div>
+		<Footer />
+		<FloatingContactButton />
+	</div>
+</Base>

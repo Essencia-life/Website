@@ -1,0 +1,215 @@
+---
+import headerData from '#lib/content/header.json';
+import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+import { icon } from '#lib/utils/svelte-icon';
+
+const ChevronDown = icon(ChevronDownIcon);
+
+interface Props {
+	variant: 'header' | 'sidebar';
+}
+
+const { variant } = Astro.props;
+const navigation = headerData.navigation as {
+	label: string;
+	link: string;
+	children?: { label: string; link: string }[];
+}[];
+---
+
+<nav class={variant}>
+	<ul>
+		{navigation.map((item) =>
+			item.children?.length ? (
+				variant === 'header' ? (
+					<li>
+						<a href={item.link} class="root">
+							{item.label}
+						</a>
+						<div class="children">
+							<ul>
+								{item.children.map((child) => (
+									<li>
+										<a href={child.link}>{child.label}</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					</li>
+				) : (
+					<li>
+						<details>
+							<summary class="root">
+								<a href={item.link}>{item.label}</a>
+								<span class="toggle" aria-hidden="true">
+									<ChevronDown />
+								</span>
+							</summary>
+							<div class="children">
+								<ul>
+									{item.children.map((child) => (
+										<li>
+											<a href={child.link}>{child.label}</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						</details>
+					</li>
+				)
+			) : (
+				<li>
+					<a href={item.link} class="root">
+						{item.label}
+					</a>
+				</li>
+			)
+		)}
+	</ul>
+</nav>
+
+<script>
+	// keep the opened submenu in view inside the scrollable sidebar
+	document.querySelectorAll<HTMLDetailsElement>('.sidebar details').forEach((details) =>
+		details.addEventListener('toggle', () => {
+			if (details.open)
+				details
+					.querySelector('.children')
+					?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		})
+	);
+</script>
+
+<style>
+	nav ul {
+		list-style: none;
+		display: flex;
+		gap: 2rem;
+		padding: 0;
+	}
+
+	nav li {
+		margin: 0;
+	}
+
+	nav a {
+		color: light-dark(var(--color-olive-700), var(--color-olive-300));
+		font-weight: 500;
+		font-size: 1.125rem;
+		text-decoration: none;
+	}
+
+	.header {
+		margin-left: auto;
+	}
+
+	.header li {
+		position: relative;
+	}
+
+	.header .root {
+		display: flex;
+		align-items: center;
+		height: 4.5rem;
+	}
+
+	.header .children {
+		position: absolute;
+		top: 100%;
+		margin-left: -1.5rem;
+		background: var(--color-chrome);
+		box-shadow: 0 3px 8px color-mix(in oklab, var(--color-shadow) 50%, transparent);
+		border-radius: 0.25rem;
+	}
+
+	.header li:not(:hover, :focus-within) .children {
+		display: none;
+	}
+
+	.children ul {
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1rem 1.5rem 1.5rem;
+	}
+
+	.children li {
+		min-width: 200px;
+	}
+
+	/* the menu opens below the item and flips upwards where there is no room (e.g. header below the hero) */
+	@supports (position-area: bottom) {
+		.header li {
+			anchor-scope: --item;
+			anchor-name: --item;
+		}
+
+		.header .children {
+			/* fixed: the containing block is the viewport, an absolute one would be the (sticky) header with no room below */
+			position: fixed;
+			position-anchor: --item;
+			position-area: block-end span-inline-end;
+			position-try-fallbacks: flip-block;
+			top: auto;
+			margin: 0 0 0 -1.5rem;
+		}
+	}
+
+	@media screen and (width < 800px) {
+		.header {
+			display: none;
+		}
+	}
+
+	.sidebar > ul {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.sidebar summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 3rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.sidebar summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.sidebar .root:not(summary),
+	.sidebar .toggle {
+		display: flex;
+		align-items: center;
+		height: 3rem;
+	}
+
+	.sidebar .toggle {
+		border-left: 1px solid var(--color-stone-300);
+		padding-left: 0.5rem;
+		color: light-dark(var(--color-olive-700), var(--color-olive-300));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.sidebar .toggle :global(svg) {
+			transition: rotate 150ms ease-in-out;
+		}
+	}
+
+	/* rotate the icon only, the toggle's divider must stay on the left */
+	.sidebar details[open] .toggle :global(svg) {
+		rotate: 180deg;
+	}
+
+	.sidebar .children {
+		margin-inline: -1rem;
+		background: color-mix(in oklab, var(--color-stone-900) 4%, transparent);
+	}
+
+	.sidebar .children ul {
+		margin-left: 1rem;
+		padding: 1rem 1.5rem;
+		background: var(--color-chrome);
+	}
+</style>

@@ -1,18 +1,25 @@
 <script lang="ts">
-	import Markdown from '$lib/components/molecules/Markdown.svelte';
+	import Markdown from '#lib/components/molecules/Markdown.svelte';
 	import { fromMarkdown } from 'mdast-util-from-markdown';
 
 	// https://github.com/syntax-tree/mdast#nodes
-	import type { Blockquote, Emphasis, Heading, Image as ImageType, Link, List, ListItem, Paragraph, Parent, Strong } from 'mdast';
-	import { placeholderSyntax } from '$lib/utils/placeholder-syntax';
-	import { placeholderFromMarkdown } from '$lib/utils/placeholder-from-markdown';
+	import type {
+		Blockquote,
+		Emphasis,
+		Heading,
+		Image as ImageType,
+		Link,
+		List,
+		ListItem,
+		Paragraph,
+		Parent,
+		Strong
+	} from 'mdast';
 	import type { Snippet } from 'svelte';
-	import { Media } from '$lib/services/Media';
-	import Image from '$lib/components/atoms/Image.svelte';
-
+	import { Media } from '#lib/services/Media';
+	import Image from '#lib/components/atoms/Image.svelte';
 
 	interface SharedProps {
-		placeholder?: Snippet<[string]>;
 		headlineNode?: Snippet<[Heading, SharedProps]>;
 		listNode?: Snippet<[List, SharedProps]>;
 		listItemNode?: Snippet<[ListItem, SharedProps]>;
@@ -26,7 +33,6 @@
 
 	interface Props {
 		content: string | Parent;
-		placeholder?: Snippet<[string]>;
 		headlineNode?: Snippet<[Heading, SharedProps]>;
 		listNode?: Snippet<[List, SharedProps]>;
 		listItemNode?: Snippet<[ListItem, SharedProps]>;
@@ -38,24 +44,22 @@
 		emphasisNode?: Snippet<[Emphasis, SharedProps]>;
 	}
 
-	const { 
-		content, 
-		placeholder, 
-		headlineNode = defaultHeadlineNode, 
-		listNode = defaultListNode, 
+	const {
+		content,
+		headlineNode = defaultHeadlineNode,
+		listNode = defaultListNode,
 		listItemNode = defaultListItemNode,
 		paragraphNode = defaultParagraphNode,
 		imageNode = defaultImageNode,
 		linkNode = defaultLinkNode,
 		blockquoteNode = defaultBlockquoteNode,
 		strongNode = defaultStrongNode,
-		emphasisNode = defaultEmphasisNode,
+		emphasisNode = defaultEmphasisNode
 	}: Props = $props();
 
-	const sharedProps: SharedProps = $derived({ 
-		placeholder, 
-		headlineNode, 
-		listNode, 
+	const sharedProps: SharedProps = $derived({
+		headlineNode,
+		listNode,
 		listItemNode,
 		paragraphNode,
 		imageNode,
@@ -65,18 +69,7 @@
 		emphasisNode
 	});
 
-	const contentModel = $derived(
-		typeof content !== 'string'
-			? content
-			: fromMarkdown(content, {
-					extensions: [placeholderSyntax()],
-					mdastExtensions: [placeholderFromMarkdown()]
-				})
-	);
-
-	function hasOnlyPlaceholderChild(node: Parent) {
-		return node.children.length === 1 && node.children[0].type === 'placeholder';
-	}
+	const contentModel = $derived(typeof content !== 'string' ? content : fromMarkdown(content));
 </script>
 
 {#snippet childMarkdown(node: Parent)}
@@ -132,11 +125,7 @@
 	{:else if node.type === 'heading'}
 		{@render headlineNode(node, sharedProps)}
 	{:else if node.type === 'paragraph'}
-		{#if hasOnlyPlaceholderChild(node)}
-			{@render childMarkdown(node)}
-		{:else}
-			{@render paragraphNode(node, sharedProps)}
-		{/if}
+		{@render paragraphNode(node, sharedProps)}
 	{:else if node.type === 'thematicBreak'}
 		<hr />
 	{:else if node.type === 'strong'}
@@ -157,12 +146,6 @@
 		<pre>{node.value}</pre>
 	{:else if node.type === 'image'}
 		{@render imageNode(node, sharedProps)}
-	{:else if node.type === 'placeholder'}
-		{#if placeholder}
-			{@render placeholder(node.value)}
-		{:else}
-			<code>{`{{${node.value}}}`}</code>
-		{/if}
 	{:else}
 		<pre>{JSON.stringify(node, null, 2)}</pre>
 	{/if}
