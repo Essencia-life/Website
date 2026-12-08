@@ -15,3 +15,6 @@ declare module '*?as=run:0' {
 interface Window {
 	Tally?: { loadEmbeds(): void };
 }
+
+// injected at build time, see astro.config.mjs
+declare const __MEDIA_SIZES__: Record<string, number>;

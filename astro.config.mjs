@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, statSync } from 'node:fs';
 import { imagetools } from './vite/plugins/imagetools.js';
 
 export default defineConfig({
@@ -39,6 +40,14 @@ export default defineConfig({
 		}
 	}),
 	vite: {
+		// byte sizes of the public media files, shown next to the hero play button (the server island has no file access)
+		define: {
+			__MEDIA_SIZES__: JSON.stringify(
+				Object.fromEntries(
+					readdirSync('public/media').map((name) => [name, statSync(`public/media/${name}`).size])
+				)
+			)
+		},
 		plugins: [tailwindcss(), imagetools()],
 		ssr: { noExternal: ['rrule'] },
 		environments: { prerender: { resolve: { noExternal: ['rrule'] } } }

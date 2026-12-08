@@ -1,97 +1,30 @@
 ---
 import homeData from '#lib/content/home.json';
 import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
+import HeroVideo from '#lib/components/templates/home/HeroVideo.astro';
 ---
 
 <div class="hero" id="hero">
-	<!-- the spread: Astro's video typings lack fetchpriority -->
-	<video
-		id="hero-video"
-		muted
-		loop
-		playsinline
-		autoplay
-		poster={heroVideoPoster}
-		{...{ fetchpriority: 'high' }}
-	>
-		<source src="media/hero_m.webm" type="video/webm" media="(width < 460px)" />
-		<source src="media/hero.webm" type="video/webm" />
-		<source src="media/hero_m.mp4" type="video/mp4" media="(width < 460px)" />
-		<source src="media/hero.mp4" type="video/mp4" />
-	</video>
-	<!-- runs while the page is parsed, so Save-Data visitors never start the download -->
-	<script is:inline>
-		if (/** @type {any} */ (navigator).connection?.saveData) {
-			const video = /** @type {HTMLVideoElement} */ (
-				/** @type {HTMLScriptElement} */ (document.currentScript).previousElementSibling
-			);
-			video.removeAttribute('autoplay');
-			video.preload = 'none';
-			// preload none alone was not enough: the sources are put back on the first tap
-			/** @type {any} */ (window).heroSources = [...video.querySelectorAll('source')];
-			video.replaceChildren();
-			video.load();
-		}
-	</script>
+	<!-- the poster is the server-rendered state (also without JS); the island adds the video, see HeroVideo -->
+	<HeroVideo server:defer>
+		<video slot="fallback" muted loop playsinline poster={heroVideoPoster}></video>
+	</HeroVideo>
 	<div class="overlay">
 		<div class="page-content mt-auto">
 			<h2 class="slogan">{homeData.hero.slogan}</h2>
 		</div>
 	</div>
-	<button
-		id="hero-play"
-		type="button"
-		aria-label="Play background video"
-		class="icon-button absolute right-4 bottom-4 hidden cursor-pointer bg-olive-800 text-white"
-	>
-		<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-			<path d="M8 5v14l11-7z" fill="currentColor"></path>
-		</svg>
-	</button>
-	<span
-		id="hero-size"
-		class="absolute right-4 bottom-20 hidden rounded bg-olive-800 px-2 py-1 text-xs text-white"
-	></span>
 </div>
 
 <script>
-	const video = document.querySelector<HTMLVideoElement>('#hero-video')!;
-	// the page is cached, so the Save-Data preference can only be honoured in the browser: the video waits for a tap
-	const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-		?.saveData;
-	if (saveData) {
-		const button = document.querySelector<HTMLButtonElement>('#hero-play')!;
-		button.classList.remove('hidden');
-		const size = document.querySelector<HTMLElement>('#hero-size')!;
-		const sources = (window as Window & { heroSources?: HTMLSourceElement[] }).heroSources ?? [];
-		button.addEventListener('click', () => {
-			video.append(...sources);
-			video.load();
-			video.play();
-			button.remove();
-			size.remove();
-		});
-
-		// the source the browser will pick (same rules as <video>), so the visitor sees what the tap costs
-		const source = sources.find(
-			(it) => (!it.media || matchMedia(it.media).matches) && video.canPlayType(it.type)
-		);
-		if (source)
-			fetch(source.src, { method: 'HEAD' })
-				.then((response) => Number(response.headers.get('content-length')))
-				.then((bytes) => {
-					if (!bytes) return;
-					size.textContent = `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-					size.classList.remove('hidden');
-				})
-				.catch(() => {});
-	}
-
 	// the open attribute changes however the menu is opened or closed (button, Esc, backdrop, fallbacks)
 	const sidebar = document.querySelector<HTMLDialogElement>('#sidebar');
 	let resume = false;
 	if (sidebar)
 		new MutationObserver(() => {
+			// the video arrives with the server island, look it up when needed
+			const video = document.querySelector<HTMLVideoElement>('#hero-video');
+			if (!video) return;
 			if (sidebar.open) {
 				resume = !video.paused;
 				video.pause();
@@ -135,7 +68,7 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 		margin-block: 0 9rem;
 	}
 
-	.hero video {
+	.hero :global(video) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
