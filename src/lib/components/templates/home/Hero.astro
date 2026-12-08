@@ -27,6 +27,10 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 			);
 			video.removeAttribute('autoplay');
 			video.preload = 'none';
+			// preload none alone was not enough: the sources are put back on the first tap
+			/** @type {any} */ (window).heroSources = [...video.querySelectorAll('source')];
+			video.replaceChildren();
+			video.load();
 		}
 	</script>
 	<div class="overlay">
@@ -59,14 +63,17 @@ import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 		const button = document.querySelector<HTMLButtonElement>('#hero-play')!;
 		button.classList.remove('hidden');
 		const size = document.querySelector<HTMLElement>('#hero-size')!;
+		const sources = (window as Window & { heroSources?: HTMLSourceElement[] }).heroSources ?? [];
 		button.addEventListener('click', () => {
+			video.append(...sources);
+			video.load();
 			video.play();
 			button.remove();
 			size.remove();
 		});
 
 		// the source the browser will pick (same rules as <video>), so the visitor sees what the tap costs
-		const source = [...video.querySelectorAll('source')].find(
+		const source = sources.find(
 			(it) => (!it.media || matchMedia(it.media).matches) && video.canPlayType(it.type)
 		);
 		if (source)
