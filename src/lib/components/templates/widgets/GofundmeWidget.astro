@@ -1,9 +1,9 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { gofundmeWidgetField } from '#lib/cms/widgets/GofundmeWidget';
 
 interface Props {
-	widget: InferFieldsObject<typeof gofundmeWidgetField.fields>;
+	widget: FieldsOutput<typeof gofundmeWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

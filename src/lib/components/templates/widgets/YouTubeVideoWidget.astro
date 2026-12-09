@@ -1,9 +1,9 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { youtubeVideoWidgetField } from '#lib/cms/widgets/YouTubeVideoWidget';
 
 interface Props {
-	widget: InferFieldsObject<typeof youtubeVideoWidgetField.fields>;
+	widget: FieldsOutput<typeof youtubeVideoWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

@@ -1,10 +1,10 @@
 ---
 import GoogleMap from '#lib/components/molecules/GoogleMap.astro';
 import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 
 interface Props {
-	widget: InferFieldsObject<typeof mapWidgetField.fields>;
+	widget: FieldsOutput<typeof mapWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

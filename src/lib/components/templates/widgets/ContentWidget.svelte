@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { contentWidgetField } from '#lib/cms/widgets/ContentWidget';
-	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import type { FieldsOutput } from '#lib/cms/to-zod';
 	import Markdown from '#lib/components/molecules/Markdown.svelte';
 	import { type LucideIcon } from '@lucide/svelte';
 	import DoorClosed from '@lucide/svelte/icons/door-closed';
@@ -17,7 +17,7 @@
 	import SiWhatsapp from '@icons-pack/svelte-simple-icons/icons/SiWhatsapp';
 
 	interface Props {
-		widget: InferFieldsObject<typeof contentWidgetField.fields>;
+		widget: FieldsOutput<typeof contentWidgetField.fields>;
 		first: boolean;
 	}
 

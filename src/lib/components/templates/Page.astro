@@ -1,5 +1,5 @@
 ---
-import type { InferCollectionType } from '#lib/types/cms-types';
+import type { CollectionOutput } from '#lib/cms/to-zod';
 import type { pageCollection } from '#lib/cms/Page';
 import HeroSection from './sections/HeroSection.astro';
 import { heroSectionField } from '#lib/cms/sections/HeroSection';
@@ -19,7 +19,7 @@ import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
 import DefaultSection from './sections/DefaultSection.astro';
 
 interface Props {
-	page: InferCollectionType<typeof pageCollection>;
+	page: CollectionOutput<typeof pageCollection>;
 	/** filters of the healing offers section (from the /heal/... path) */
 	heal?: { categoryId?: string; personId?: string };
 }

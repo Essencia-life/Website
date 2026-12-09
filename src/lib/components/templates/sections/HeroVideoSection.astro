@@ -1,11 +1,11 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { heroVideoSectionField } from '#lib/cms/sections/HeroVideoSection';
 import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 import HeroVideo from '#lib/components/templates/islands/HeroVideo.astro';
 
 interface Props {
-	section: InferFieldsObject<typeof heroVideoSectionField.fields>;
+	section: FieldsOutput<typeof heroVideoSectionField.fields>;
 }
 
 const { section } = Astro.props;

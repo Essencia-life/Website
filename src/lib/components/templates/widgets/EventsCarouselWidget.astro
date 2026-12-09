@@ -1,6 +1,6 @@
 ---
 import ms from 'ms';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { eventsCarouselWidgetField } from '#lib/cms/widgets/EventsCarouselWidget';
 import { Events } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
@@ -8,7 +8,7 @@ import EventRibbon from '#lib/components/atoms/EventRibbon.svelte';
 import Image from '#lib/components/atoms/Image.svelte';
 
 interface Props {
-	widget: InferFieldsObject<typeof eventsCarouselWidgetField.fields>;
+	widget: FieldsOutput<typeof eventsCarouselWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

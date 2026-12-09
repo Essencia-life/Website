@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cardGridWidgetField } from '#lib/cms/widgets/CardGridWidget';
-	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import type { FieldsOutput } from '#lib/cms/to-zod';
 	import Markdown from '#lib/components/molecules/Markdown.svelte';
 	import Card from '#lib/components/organisms/Card.svelte';
 	import Sun from '@lucide/svelte/icons/sun';
@@ -10,7 +10,7 @@
 	import type { LucideIcon } from '@lucide/svelte';
 
 	interface Props {
-		widget: InferFieldsObject<typeof cardGridWidgetField.fields>;
+		widget: FieldsOutput<typeof cardGridWidgetField.fields>;
 	}
 
 	const { widget }: Props = $props();

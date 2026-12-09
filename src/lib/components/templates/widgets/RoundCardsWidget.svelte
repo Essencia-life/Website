@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { roundCardsWidgetField } from '#lib/cms/widgets/RoundCardsWidget';
-	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import type { FieldsOutput } from '#lib/cms/to-zod';
 	import { Media } from '#lib/services/Media';
 	import Image from '#lib/components/atoms/Image.svelte';
 
 	interface Props {
-		widget: InferFieldsObject<typeof roundCardsWidgetField.fields>;
+		widget: FieldsOutput<typeof roundCardsWidgetField.fields>;
 	}
 
 	const { widget }: Props = $props();

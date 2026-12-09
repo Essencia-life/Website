@@ -1,9 +1,9 @@
-import type { InferCollectionType } from '#lib/types/cms-types';
+import type { CollectionOutput } from '#lib/cms/to-zod';
 import { getCollection, getEntry } from 'astro:content';
 import { eventCollection } from '#lib/cms/Event';
 import { transformEvent } from '#lib/utils/eventTransform';
 
-type EventRaw = InferCollectionType<typeof eventCollection>;
+type EventRaw = CollectionOutput<typeof eventCollection>;
 
 export interface Event extends Omit<EventRaw, 'type' | 'start' | 'end' | 'recurrence'> {
 	slug: string;

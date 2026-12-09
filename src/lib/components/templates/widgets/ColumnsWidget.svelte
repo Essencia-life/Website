@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { columnsWidgetField } from '#lib/cms/widgets/ColumnsWidget';
-	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import type { FieldsOutput } from '#lib/cms/to-zod';
 	import Markdown from '#lib/components/molecules/Markdown.svelte';
 
 	interface Props {
-		widget: InferFieldsObject<typeof columnsWidgetField.fields>;
+		widget: FieldsOutput<typeof columnsWidgetField.fields>;
 	}
 
 	const { widget }: Props = $props();

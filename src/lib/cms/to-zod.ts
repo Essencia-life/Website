@@ -1,14 +1,105 @@
 import { z } from 'astro/zod';
-import type { InferCollectionType } from '#lib/types/cms-types';
 
 /**
  * Derives the Zod schema of a collection from its Sveltia CMS config, so the config stays the
- * single source of truth for what a content file may contain.
+ * single source of truth for what a content file may contain. The static types below mirror the
+ * runtime builders, so `z.output<...>` of a schema is the exact shape of the parsed content.
  *
- * Fields are read as loosely typed objects on purpose: the config is an `as const` literal whose
- * exact types are already inferred by `InferCollectionType`; this file only needs the runtime shape.
+ * The builders themselves work on loosely typed fields and are cast to those types once, at the
+ * public entry points.
  */
 type CmsField = Record<string, any>;
+
+type StringWidget =
+	| 'string'
+	| 'text'
+	| 'markdown'
+	| 'richtext'
+	| 'code'
+	| 'color'
+	| 'uuid'
+	| 'file'
+	| 'image'
+	| 'map'
+	| 'hidden'
+	| 'compute'
+	| 'datetime';
+
+type Shape<Fields extends readonly CmsField[]> = {
+	-readonly [F in Fields[number] as F['name']]: FieldZod<F>;
+};
+
+type OptionValue<O> = O extends { value: infer V } ? V : O;
+
+type SelectZod<F> = F extends { options: infer O extends readonly unknown[] }
+	? F extends { multiple: true }
+		? z.ZodArray<z.ZodType<Exclude<OptionValue<O[number]>, null>>>
+		: null extends OptionValue<O[number]>
+			? // the "empty" option (value null) is stored by Sveltia as an empty string
+				z.ZodOptional<z.ZodNullable<z.ZodType<Exclude<OptionValue<O[number]>, null> | ''>>>
+			: z.ZodType<OptionValue<O[number]>>
+	: z.ZodString;
+
+type ListZod<F> = F extends { types: infer T extends readonly CmsField[] }
+	? z.ZodArray<
+			z.ZodType<ListVariant<T[number], F extends { typeKey: infer K extends string } ? K : 'type'>>
+		>
+	: F extends { fields: infer Fs extends readonly CmsField[] }
+		? z.ZodArray<FieldsZod<Fs>>
+		: F extends { field: infer Item }
+			? z.ZodArray<FieldZod<Item>>
+			: z.ZodArray<z.ZodString>;
+
+// `name` is widened to string in the section configs, so the discriminator is read from the hidden type field's default
+type VariantName<Fs extends readonly CmsField[], K extends string> = Fs[number] extends infer F
+	? F extends { name: K; widget: 'hidden'; default: infer D extends string }
+		? D
+		: never
+	: never;
+
+type ListVariant<T, K extends string> = T extends { fields: infer Fs extends readonly CmsField[] }
+	? Omit<z.output<FieldsZod<Fs>>, K> & Record<K, VariantName<Fs, K>>
+	: never;
+
+type WidgetZod<F> = F extends { widget: infer W }
+	? W extends StringWidget
+		? z.ZodString
+		: W extends 'number'
+			? z.ZodNumber
+			: W extends 'boolean'
+				? z.ZodBoolean
+				: W extends 'select'
+					? SelectZod<F>
+					: W extends 'relation'
+						? F extends { multiple: true }
+							? z.ZodArray<z.ZodString>
+							: z.ZodString
+						: W extends 'object'
+							? FieldsZod<F extends { fields: infer Fs extends readonly CmsField[] } ? Fs : []>
+							: W extends 'list'
+								? ListZod<F>
+								: never
+	: z.ZodString;
+
+// Sveltia writes empty optional fields as missing or null, depending on the widget; both read as undefined.
+type OptionalZod<S extends z.ZodType> = z.ZodOptional<
+	z.ZodPipe<z.ZodNullable<S>, z.ZodTransform<z.output<S> | undefined, z.output<S> | null>>
+>;
+
+export type FieldZod<F> =
+	WidgetZod<F> extends infer S extends z.ZodType
+		? F extends { required: false } | { widget: 'compute' }
+			? OptionalZod<S>
+			: S
+		: never;
+
+export type FieldsZod<Fields extends readonly CmsField[]> = z.ZodObject<
+	Shape<Fields> extends infer S extends z.core.$ZodShape ? S : never
+>;
+
+export type FieldsOutput<Fields extends readonly CmsField[]> = z.output<FieldsZod<Fields>>;
+
+export type CollectionOutput<C extends { fields: readonly CmsField[] }> = FieldsOutput<C['fields']>;
 
 const strings = new Set([
 	'string',
@@ -53,7 +144,11 @@ function widgetToZod(field: CmsField): z.ZodTypeAny {
 				: z.string();
 			// the "empty" option (value null) is stored by Sveltia as an empty string
 			if (options.some((option) => optionValue(option) === null))
-				return z.union([one, z.literal('')]).nullish();
+				return z
+					.union([one, z.literal('')])
+					.nullable()
+					.transform((v) => v ?? undefined)
+					.optional();
 			return field.multiple ? z.array(one) : one;
 		}
 		case 'relation':
@@ -91,19 +186,28 @@ function listToZod(field: CmsField): z.ZodTypeAny {
 	return z.array(item);
 }
 
-export function fieldToZod(field: CmsField): z.ZodTypeAny {
+export function fieldToZod<const F extends CmsField>(field: F): FieldZod<F> {
 	const schema = widgetToZod(field);
-	// Sveltia writes empty optional fields as missing or null, depending on the widget.
-	return field.required === false || field.widget === 'compute' ? schema.nullish() : schema;
+	return (
+		field.required === false || field.widget === 'compute'
+			? schema
+					.nullable()
+					.transform((value) => value ?? undefined)
+					.optional()
+			: schema
+	) as FieldZod<F>;
 }
 
-export function fieldsToZod(fields: readonly CmsField[]) {
-	return z.object(Object.fromEntries(fields.map((field) => [field.name, fieldToZod(field)])));
+export function fieldsToZod<const Fields extends readonly CmsField[]>(
+	fields: Fields
+): FieldsZod<Fields> {
+	return z.object(
+		Object.fromEntries(fields.map((field) => [field.name, fieldToZod(field)]))
+	) as unknown as FieldsZod<Fields>;
 }
 
-// The runtime schema is built loosely; the static type comes from the config via InferCollectionType.
 export function collectionToZod<const C extends { fields: readonly CmsField[] }>(
 	collection: C
-): z.ZodType<InferCollectionType<C>> {
-	return fieldsToZod(collection.fields) as unknown as z.ZodType<InferCollectionType<C>>;
+): FieldsZod<C['fields']> {
+	return fieldsToZod<C['fields']>(collection.fields);
 }
