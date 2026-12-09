@@ -1,8 +1,8 @@
 import type { ObjectField } from '@sveltia/cms';
 
-export const homeHeroSectionField = {
-	name: 'home-hero',
-	label: 'Home Hero',
+export const heroVideoSectionField = {
+	name: 'hero-video',
+	label: 'Hero Video Section',
 	widget: 'object',
 	hint: 'Video hero of the home page. Place it first.',
 	summary: '{{slogan}}',
@@ -10,7 +10,7 @@ export const homeHeroSectionField = {
 		{
 			name: 'type',
 			widget: 'hidden',
-			default: 'home-hero'
+			default: 'hero-video'
 		},
 		{
 			name: 'slogan',

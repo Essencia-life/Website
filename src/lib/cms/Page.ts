@@ -4,7 +4,7 @@ import { defaultSectionField } from './sections/DefaultSection';
 import { peopleSectionField } from './sections/PeopleSection';
 import { factsSectionField } from './sections/FactsSection';
 import { joinUsColumnsSectionField } from './sections/JoinUsColumnsSection';
-import { homeHeroSectionField } from './sections/HomeHeroSection';
+import { heroVideoSectionField } from './sections/HeroVideoSection';
 import { communityDaySectionField } from './sections/CommunityDaySection';
 import { healingOffersSectionField } from './sections/HealingOffersSection';
 
@@ -71,7 +71,7 @@ export const pageCollection = {
 				factsSectionField,
 				joinUsColumnsSectionField,
 				healingOffersSectionField,
-				homeHeroSectionField,
+				heroVideoSectionField,
 				communityDaySectionField
 			] as const
 		}

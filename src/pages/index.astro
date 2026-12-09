@@ -17,7 +17,7 @@ const page = (await getEntry('pages', 'home'))!.data as InferCollectionType<type
 const { meta } = page;
 // the video hero sits above the sticky header
 const all = page.sections ?? [];
-const hero = all[0]?.type === 'home-hero' ? all[0] : undefined;
+const hero = all[0]?.type === 'hero-video' ? all[0] : undefined;
 const sections = hero ? all.slice(1) : all;
 ---
 
