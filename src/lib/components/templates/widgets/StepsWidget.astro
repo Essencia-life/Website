@@ -1,0 +1,13 @@
+---
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { stepsWidgetField } from '#lib/cms/widgets/StepsWidget';
+import StepList from '#lib/components/molecules/StepList.svelte';
+
+interface Props {
+	widget: FieldsOutput<typeof stepsWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+---
+
+<StepList items={widget.steps} />

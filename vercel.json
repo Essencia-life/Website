@@ -1,0 +1,140 @@
+{
+	"headers": [
+		{
+			"source": "/",
+			"headers": [{ "key": "Accept-CH", "value": "ECT" }]
+		}
+	],
+	"redirects": [
+		{
+			"source": "/about-3",
+			"destination": "/eco-village",
+			"permanent": true
+		},
+		{
+			"source": "/kidstemple",
+			"destination": "/eco-village/kids-temple",
+			"permanent": true
+		},
+		{
+			"source": "/joinus",
+			"destination": "/join-us",
+			"permanent": true
+		},
+		{
+			"source": "/eco-village/join",
+			"destination": "/join-us",
+			"permanent": true
+		},
+		{
+			"source": "/journeys",
+			"destination": "/heal",
+			"permanent": true
+		},
+		{
+			"source": "/healing-center",
+			"destination": "/heal",
+			"permanent": true
+		},
+		{
+			"source": "/workshops",
+			"destination": "/events",
+			"permanent": true
+		},
+		{
+			"source": "/the-art-of-touch",
+			"destination": "/events/2025-10-27-the-art-of-touch",
+			"permanent": true
+		},
+		{
+			"source": "/copy-of-retreats",
+			"destination": "/retreats",
+			"permanent": true
+		},
+		{
+			"source": "/theembodiedvoice2026",
+			"destination": "/retreats/2026-03-05-the-embodied-voice",
+			"permanent": true
+		},
+		{
+			"source": "/autumn-yoga-retreat-with-ehud",
+			"destination": "/retreats/2025-10-31-autum-yoga-retreat",
+			"permanent": true
+		},
+		{
+			"source": "/the-embodied-woman-retreat",
+			"destination": "/retreats/2025-10-07-the-embodied-woman-retreat",
+			"permanent": true
+		},
+		{
+			"source": "/general-7",
+			"destination": "/retreats/2025-09-06-harvest-of-the-heart",
+			"permanent": true
+		},
+		{
+			"source": "/heal",
+			"has": [
+				{
+					"type": "query",
+					"key": "category",
+					"value": "(?<category>.+)"
+				},
+				{
+					"type": "query",
+					"key": "practitioner",
+					"value": "(?<practitioner>.+)"
+				}
+			],
+			"destination": "/heal/:category/by/:practitioner",
+			"permanent": true
+		},
+		{
+			"source": "/heal",
+			"has": [
+				{
+					"type": "query",
+					"key": "category",
+					"value": "(?<category>.+)"
+				}
+			],
+			"destination": "/heal/:category",
+			"permanent": true
+		},
+		{
+			"source": "/heal",
+			"has": [
+				{
+					"type": "query",
+					"key": "practitioner",
+					"value": "(?<practitioner>.+)"
+				}
+			],
+			"destination": "/heal/by/:practitioner",
+			"permanent": true
+		},
+		{
+			"source": "/events-and-retreats",
+			"has": [
+				{
+					"type": "query",
+					"key": "filter",
+					"value": "events"
+				}
+			],
+			"destination": "/events",
+			"permanent": true
+		},
+		{
+			"source": "/events-and-retreats",
+			"has": [
+				{
+					"type": "query",
+					"key": "filter",
+					"value": "retreats"
+				}
+			],
+			"destination": "/retreats",
+			"permanent": true
+		}
+	]
+}

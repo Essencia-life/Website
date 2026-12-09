@@ -1,0 +1,134 @@
+---
+import { healingOffersSectionField } from '#lib/cms/sections/HealingOffersSection';
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import { categories } from '#lib/content/healing-categories.json';
+import { people } from '#lib/content/people.json';
+import OfferCard from './healing/OfferCard.astro';
+
+interface Props {
+	section: FieldsOutput<typeof healingOffersSectionField.fields>;
+	/** filters come from the path (/heal/{categoryId}/by/{personId}) so the pages stay static */
+	categoryId?: string;
+	personId?: string;
+}
+
+const { categoryId, personId } = Astro.props;
+// the CMS config types relation fields loosely
+const section = Astro.props.section as unknown as { offers: any[] };
+
+const peopleMap = new Map(people.map((person) => [person.id, person]));
+const categoryMap = new Map(categories.map(({ id, label }) => [id, label]));
+const usedCategoryIds = [
+	...new Set(section.offers.map((offer: any) => offer.categoryId as string))
+];
+const offers = section.offers.filter((offer) => !categoryId || offer.categoryId === categoryId);
+const by = personId ? `/by/${personId}` : '';
+const href = (category?: string) => `/heal${category ? `/${category}` : ''}${by}`;
+
+const person = personId ? peopleMap.get(personId) : undefined;
+const personOffers = person
+	? offers.filter((offer) => offer.personIds.includes(person.id))
+	: offers;
+const otherOffers = person ? offers.filter((offer) => !offer.personIds.includes(person.id)) : [];
+
+const chip = 'text-sm whitespace-nowrap rounded-full border border-stone-200 px-3 py-2 no-link';
+const active = 'bg-olive-600 text-stonewhite border-transparent';
+
+const cards = (list: typeof offers) =>
+	list.flatMap((offer) => {
+		const label = categoryMap.get(offer.categoryId);
+		const persons = offer.personIds.map((id: string) => peopleMap.get(id));
+		return label && persons.every(Boolean)
+			? [
+					{
+						offer,
+						categoryLabel: label,
+						persons: persons as NonNullable<(typeof persons)[number]>[]
+					}
+				]
+			: [];
+	});
+---
+
+<section class="py-12">
+	<nav data-keep-scroll class="page-content flex flex-wrap gap-2 py-2 mb-12">
+		<a
+			href={href()}
+			class:list={[chip, { [active]: !categoryId }]}
+			aria-current={!categoryId ? 'page' : undefined}
+		>
+			All Offerings
+		</a>
+
+		{usedCategoryIds.map((id: string) =>
+			categoryMap.has(id) ? (
+				<a
+					href={href(id)}
+					class:list={[chip, { [active]: categoryId === id }]}
+					aria-current={categoryId === id ? 'page' : undefined}
+				>
+					{categoryMap.get(id)}
+				</a>
+			) : null
+		)}
+	</nav>
+
+	<div class="page-content">
+		{person && <h3 class="mb-4">Offerings by {person.name}</h3>}
+		{personOffers.length ? (
+			<div class="grid md:grid-cols-3 gap-6">
+				{cards(personOffers).map((card) => (
+					<OfferCard {...card} />
+				))}
+			</div>
+		) : (
+			person && (
+				<i class="text-stone-600">
+					{categoryId
+						? `No offerings by ${person.name} found in category "${categoryMap.get(categoryId)}". Try to reset the filter.`
+						: `No offerings by ${person.name} found.`}
+				</i>
+			)
+		)}
+		{otherOffers.length > 0 && (
+			<>
+				<hr />
+				<h3 class="mb-4">Offerings by others</h3>
+				<div class="grid md:grid-cols-3 gap-6">
+					{cards(otherOffers).map((card) => (
+						<OfferCard {...card} />
+					))}
+				</div>
+			</>
+		)}
+	</div>
+</section>
+
+<script is:inline>
+	// Vercel keeps the query string of a legacy ?category=/?practitioner= redirect, drop it from the address bar
+	(() => {
+		const url = new URL(location.href);
+		const legacy = ['category', 'practitioner'].filter((key) => url.searchParams.has(key));
+		if (legacy.length) {
+			legacy.forEach((key) => url.searchParams.delete(key));
+			history.replaceState(history.state, '', url);
+		}
+	})();
+
+	// static pages reload from the top, keep the position when switching the category filter
+	(() => {
+		const key = 'keepScroll';
+		document.querySelector('nav[data-keep-scroll]')?.addEventListener('click', (e) => {
+			if (/** @type {Element} */ (e.target).closest('a'))
+				sessionStorage.setItem(key, String(scrollY));
+		});
+		const restore = () => {
+			const y = sessionStorage.getItem(key);
+			sessionStorage.removeItem(key);
+			if (y) scrollTo({ top: +y, behavior: 'instant' });
+		};
+		// pagereveal runs before the first paint (and the view transition), DOMContentLoaded otherwise
+		if ('onpagereveal' in window) addEventListener('pagereveal', restore);
+		else addEventListener('DOMContentLoaded', restore);
+	})();
+</script>

@@ -1,0 +1,43 @@
+---
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { communityDaySectionField } from '#lib/cms/sections/CommunityDaySection';
+import Markdown from '#lib/components/molecules/Markdown.svelte';
+import Image from '#lib/components/atoms/Image.svelte';
+import { Media } from '#lib/services/Media';
+
+interface Props {
+	section: FieldsOutput<typeof communityDaySectionField.fields>;
+}
+
+const { section } = Astro.props;
+---
+
+<section id={section.id || undefined} class="relative flex">
+	<div class="relative flex flex-col max-sm:gap-3 lg:h-250 lg:w-full lg:items-center lg:justify-center">
+		<div class="inset-0 overflow-hidden max-md:contents lg:absolute lg:grid lg:grid-cols-2 max-md:[&_img]:last-of-type:order-3 lg:[&_img]:h-full lg:[&_img]:w-full lg:[&_img]:object-cover">
+			{section.photos.map((photo) => (
+				<Image src={Media.getFile(photo)} alt="" loading="lazy" />
+			))}
+		</div>
+		<div class="heart-shape text-center max-md:px-4 max-md:py-16 lg:z-10 lg:flex lg:aspect-square lg:h-[70%] lg:bg-white dark:lg:bg-stone-100 lg:px-16 lg:pt-16">
+			<div>
+				<h2 class="my-8">{section.headline}</h2>
+				{section.content && <Markdown content={section.content} />}
+				{section.button && (
+					<a href={section.button.link} class="button lg:mt-4">
+						{section.button.label}
+					</a>
+				)}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	@media (width >= 64rem) {
+		.heart-shape {
+			/* FIXME: not working Firefox */
+			clip-path: shape(from 50% 91%, line to 90% 50%, arc to 50% 9% of 1%, arc to 10% 50% of 1%);
+		}
+	}
+</style>

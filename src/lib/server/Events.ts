@@ -1,79 +1,59 @@
-import type { InferCollectionType } from '$lib/types/cms-types';
-import { eventCollection } from '$lib/components/templates/Event.svelte';
-import { transformEvent } from '$lib/utils/eventTransform';
+import type { CollectionOutput } from '#lib/cms/to-zod';
+import { getCollection, getEntry } from 'astro:content';
+import { eventCollection } from '#lib/cms/Event';
+import { transformEvent } from '#lib/utils/eventTransform';
 
-type EventRaw = InferCollectionType<typeof eventCollection>;
+type EventRaw = CollectionOutput<typeof eventCollection>;
 
 export interface Event extends Omit<EventRaw, 'type' | 'start' | 'end' | 'recurrence'> {
 	slug: string;
 	type: 'event' | 'retreat';
 	start: Date;
 	end: Date;
-	frequency: string;
+	frequency?: string;
 }
-
-const eventRegExp = new RegExp('/src/lib/content/events/(?<slug>[a-zA-Z0-9-]+)\\.json');
-
-const eventsRaw = new Map(
-	Object.entries(
-		import.meta.glob<{ default: EventRaw }>('$lib/content/events/*.json', { eager: true })
-	).map(([path, module]) => {
-		return [path.match(eventRegExp)!.groups!.slug, module.default];
-	})
-);
-
-const events: Event[] = Array.from(eventsRaw.entries(), transformEvent);
 
 const byDateIncrementing = (a: Event, b: Event) => a.start.getTime() - b.start.getTime();
 const byDateDescending = (a: Event, b: Event) => b.start.getTime() - a.start.getTime();
 
+// the collection validates the files against the CMS schema; "next occurrence" depends on now, so it is computed per call
+const all = async () =>
+	(await getCollection('events')).map((entry) => transformEvent([entry.id, entry.data]));
+
+const isUpcoming = (event: Event) =>
+	(event.type === 'event' ? event.end : event.start).getTime() > Date.now();
+
 export class Events {
-	public static getUpcomingEvents() {
-		return Events.getAllUpcoming().filter((it) => it.type === 'event');
+	public static async getUpcomingEvents() {
+		return (await Events.getAllUpcoming()).filter((it) => it.type === 'event');
 	}
 
-	public static getUpcomingRetreats() {
-		return Events.getAllUpcoming().filter((it) => it.type === 'retreat');
+	public static async getUpcomingRetreats() {
+		return (await Events.getAllUpcoming()).filter((it) => it.type === 'retreat');
 	}
 
-	public static getAllUpcoming() {
-		return events.sort(byDateIncrementing).filter((event) =>
-			(event.type === 'event' ? event.end : event.start).getTime() > Date.now());
+	public static async getAllUpcoming() {
+		return (await all()).filter(isUpcoming).sort(byDateIncrementing);
 	}
 
-	public static getPastEvents() {
-		return Events.getAllPast().filter((it) => it.type === 'event');
+	public static async getPastEvents() {
+		return (await Events.getAllPast()).filter((it) => it.type === 'event');
 	}
 
-	public static getPastRetreats() {
-		return Events.getAllPast().filter((it) => it.type === 'retreat');
+	public static async getPastRetreats() {
+		return (await Events.getAllPast()).filter((it) => it.type === 'retreat');
 	}
 
-	public static getAllPast() {
-		return events.sort(byDateDescending).filter((event) =>
-			(event.type === 'event' ? event.end : event.start).getTime() <= Date.now());
+	public static async getAllPast() {
+		return (await all()).filter((event) => !isUpcoming(event)).sort(byDateDescending);
 	}
 
-	public static getEvent(slug: string) {
-		const event = eventsRaw.get(slug);
+	public static async getEvent(slug: string) {
+		const entry = await getEntry('events', slug);
 
-		if (event) {
-			return transformEvent([slug, event]);
-		} else {
-			throw new EventNotFound(slug);
-		}
-	}
+		if (!entry) throw new EventNotFound(slug);
 
-	public static getAllEventSlugs() {
-		return Array.from(eventsRaw.entries())
-			.filter(([, event]) => event.type === 'event')
-			.map(([slug]) => ({ slug }));
-	}
-
-	public static getAllRetreatSlugs() {
-		return Array.from(eventsRaw.entries())
-			.filter(([, event]) => event.type === 'retreat')
-			.map(([slug]) => ({ slug }));
+		return transformEvent([entry.id, entry.data]);
 	}
 }
 

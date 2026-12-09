@@ -1,0 +1,13 @@
+---
+import EventsPage from '#lib/components/templates/EventsPage.astro';
+
+// rendered on demand and cached (ISR, see astro.config.mjs) so upcoming and past events stay current
+export const prerender = false;
+---
+
+<EventsPage
+	filter="retreats"
+	title="Retreats"
+	description="Upcoming retreats at Essência Nature Retreat"
+	canonicalPath="/retreats"
+/>

@@ -1,0 +1,37 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '#lib/components/templates/Header.astro';
+import Footer from '#lib/components/templates/Footer.astro';
+import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
+import Page from '#lib/components/templates/Page.astro';
+import { Media } from '#lib/services/Media';
+
+// rendered on demand and cached (ISR, see astro.config.mjs) so upcoming events stay current
+export const prerender = false;
+
+// the home page is the page "home" of the pages collection, see [...path].astro
+const page = (await getEntry('pages', 'home'))!.data;
+const { meta } = page;
+// the video hero sits above the sticky header
+const all = page.sections ?? [];
+const hero = all[0]?.type === 'hero-video' ? all[0] : undefined;
+const sections = hero ? all.slice(1) : all;
+---
+
+<Base
+	title={meta.title}
+	description={meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	type="WebSite"
+	noindex={meta.noindex}
+>
+	<!-- own wrapper so the sticky header is not limited to the height of <main> (100dvh) -->
+	<div class="[&>section:not(:last-of-type)]:shadow-lg">
+		{hero && <Page page={{ ...page, sections: [hero] }} />}
+		<Header />
+		<Page page={{ ...page, sections }} />
+		<Footer />
+	</div>
+	<FloatingContactButton />
+</Base>

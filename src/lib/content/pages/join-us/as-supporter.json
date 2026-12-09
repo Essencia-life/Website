@@ -3,7 +3,7 @@
     "title": "Become a friend",
     "description": "Essência runs as a cooperative — which means the land, the buildings, and the projects we take on are funded by the people who believe in them. Your support, in whatever form it takes, goes directly into keeping this place running, growing, and open to those who need it.",
     "cover": "",
-    "noindex": false
+    "noindex": true
   },
   "sections": [
     {
@@ -47,32 +47,38 @@
             {
               "image": "",
               "content": "#### 🌿  \n\n#### Become a Friend\n\nA monthly membership, with gifts from the land in return.",
-              "link": "#membership"
+              "link": "#membership",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### 💛\n\n#### Make a Donation\n\nA one-time gift, of any size, whenever it feels right.",
-              "link": "#donate"
+              "link": "#donate",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### 🌱\n\n#### Fund a Project\n\nBack a specific project on the land, from start to finish.",
-              "link": "#project-funding"
+              "link": "#project-funding",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### 🤝\n\n#### Invest in the Coop\n\nA repayable community loan that grows our shared home.",
-              "link": "#invest"
+              "link": "#invest",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### 🌳\n\n#### Sponsor a Tree or Plot\n\nA one-time gift that quite literally puts down roots.",
-              "link": "#more"
+              "link": "#more",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### 🏛️\n\n#### Partnership & Legacy\n\nFor businesses, foundations, and long-term giving.",
-              "link": "#more"
+              "link": "#more",
+              "icon": null
             }
           ],
           "settings": {
@@ -102,50 +108,52 @@
           "subscriptions": [
             {
               "title": "Seedling",
-							"price": 10,
-							"benefits": [
-								"Our seasonal newsletter, from the land",
-								"An open invitation to visit",
-								"Know your gift covers real, daily costs"
-							],
-							"button": {
-								"label": "Become a Seedling",
-								"link": ""
-							}
+              "price": 10,
+              "benefits": [
+                "Our seasonal newsletter, from the land",
+                "An open invitation to visit",
+                "Know your gift covers real, daily costs"
+              ],
+              "button": {
+                "label": "Become a Seedling",
+                "link": "https://essencia.family/"
+              }
             },
             {
-							"title": "Sapling",
-							"price": 35,
-							"benefits": [
-								"Everything in Seedling",
-								"A tree planted in your name on the land",
-								"10% off events and retreats"
-							],
-							"button": {
-								"label": "Become a Sapling",
-								"link": ""
-							}
-						},
+              "title": "Sapling",
+              "price": 35,
+              "benefits": [
+                "Everything in Seedling",
+                "A tree planted in your name on the land",
+                "10% off events and retreats"
+              ],
+              "button": {
+                "label": "Become a Sapling",
+                "link": "https://essencia.family/"
+              }
+            },
             {
-							"title": "Grove",
-							"price": 100,
-							"benefits": [
-								"Everything in Sapling",
-								"One complimentary glamping weekend per year",
-								"A standing invite to community celebrations"
-							],
-							"button": {
-								"label": "Become a Grove",
-								"link": ""
-							}
-						}
+              "title": "Grove",
+              "price": 100,
+              "benefits": [
+                "Everything in Sapling",
+                "One complimentary glamping weekend per year",
+                "A standing invite to community celebrations"
+              ],
+              "button": {
+                "label": "Become a Grove",
+                "link": "https://essencia.family/"
+              }
+            }
           ]
         }
       ],
       "settings": {
         "variant": null,
         "layout": null,
-        "spacing": null
+        "splitRatio": null,
+        "spacing": null,
+        "fullHeight": false
       }
     },
     {
@@ -173,7 +181,9 @@
       "settings": {
         "variant": "secondary",
         "layout": null,
-        "spacing": null
+        "splitRatio": null,
+        "spacing": null,
+        "fullHeight": false
       }
     },
     {
@@ -231,17 +241,20 @@
             {
               "image": "",
               "content": "#### Sponsor a Tree or Plot\n\nA one-time gift plants a tree in your name on the land, with a photo update once a year as it grows.",
-              "link": ""
+              "link": "",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### Corporate Partnership\n\nSponsorships, in-kind donations of materials or equipment, or team retreats that double as support for the land.",
-              "link": ""
+              "link": "",
+              "icon": null
             },
             {
               "image": "",
               "content": "#### Legacy Giving\n\nInclude Essência in your estate planning, and help secure this land for generations after us. Write to us to talk it through.",
-              "link": ""
+              "link": "",
+              "icon": null
             }
           ]
         }
@@ -249,7 +262,9 @@
       "settings": {
         "variant": null,
         "layout": null,
-        "spacing": "top"
+        "splitRatio": null,
+        "spacing": "top",
+        "fullHeight": false
       }
     },
     {
@@ -277,7 +292,9 @@
       "settings": {
         "variant": null,
         "layout": null,
-        "spacing": "bottom"
+        "splitRatio": null,
+        "spacing": "bottom",
+        "fullHeight": false
       }
     },
     {
@@ -303,7 +320,9 @@
       "settings": {
         "variant": "secondary",
         "layout": null,
-        "spacing": null
+        "splitRatio": null,
+        "spacing": null,
+        "fullHeight": false
       }
     }
   ]

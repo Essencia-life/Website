@@ -1,0 +1,60 @@
+---
+import MapLoader from '../templates/MapLoader.astro';
+
+interface Props {
+	/** "lat, lng", the marker position unless `center` is given */
+	position: string;
+	center?: string;
+	placeId?: string;
+	/** fullscreen variant: no scroll wheel zoom (it would trap the page scroll) and a large place panel on desktop */
+	hero?: boolean;
+	/** terrain instead of the default road map */
+	terrain?: boolean;
+}
+
+const { position, center = position, placeId, hero = false, terrain = false } = Astro.props;
+---
+
+<!-- the Maps script is only loaded once the map scrolls into view -->
+<gmp-map
+	map-id="4f26b6a2d5047a295c2a62b8"
+	center={center}
+	zoom="10"
+	data-terrain={terrain ? '' : undefined}
+	data-no-scroll={hero ? '' : undefined}
+	class="absolute inset-0 bg-stone-100"
+>
+	<div class="loading absolute inset-0 flex items-stretch">
+		<div class="m-auto">Loading Google Maps</div>
+	</div>
+
+	{placeId && hero && (
+		<div class="widget-container" slot="control-inline-start-block-start">
+			<gmp-place-details class="m-4 hidden w-100 overflow-auto scheme-light min-[800px]:block max-h-[calc(100vh-2rem-4.5rem)]">
+				<gmp-place-details-place-request place={placeId} />
+				<gmp-place-all-content />
+			</gmp-place-details>
+		</div>
+	)}
+
+	{placeId && (
+		<div class="widget-container" slot="control-block-end-inline-center">
+			<gmp-place-details-compact
+				orientation="HORIZONTAL"
+				class:list={[
+					'scheme-light',
+					hero
+						? 'mb-8 w-[calc(100vw-2rem)] min-[800px]:hidden'
+						: 'mb-8 w-md max-w-[calc(100vw-4rem)]'
+				]}
+			>
+				<gmp-place-details-place-request place={placeId} />
+				<gmp-place-all-content />
+			</gmp-place-details-compact>
+		</div>
+	)}
+
+	<gmp-advanced-marker position={position}></gmp-advanced-marker>
+</gmp-map>
+
+<MapLoader />

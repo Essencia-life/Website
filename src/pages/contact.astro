@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import Page from '#lib/components/templates/Page.astro';
+import { Media } from '#lib/services/Media';
+import type { CollectionOutput } from '#lib/cms/to-zod';
+import type { pageCollection } from '#lib/cms/Page';
+
+type PageData = CollectionOutput<typeof pageCollection>;
+
+// form submissions (Astro Action) are rendered on demand
+export const prerender = false;
+
+const entry = await getEntry('pages', 'contact');
+if (!entry) return new Response(null, { status: 404 });
+const page = entry.data as PageData;
+const { meta } = page;
+---
+
+<Site
+	title={meta.title}
+	description={meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	noindex={meta.noindex}
+>
+	<Page page={page} />
+</Site>

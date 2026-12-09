@@ -1,0 +1,30 @@
+---
+import { getEntry } from 'astro:content';
+import Site from '../../../layouts/Site.astro';
+import Page from '#lib/components/templates/Page.astro';
+import { Media } from '#lib/services/Media';
+
+interface Props {
+	/** /events and /retreats show the same page as /events-and-retreats, filtered */
+	filter?: 'events' | 'retreats';
+	/** overrides the meta of the page for the filtered variants */
+	title?: string;
+	description?: string;
+	canonicalPath?: string;
+}
+
+const { filter, title, description, canonicalPath } = Astro.props;
+// the page "events-and-retreats" of the pages collection, see [...path].astro
+const page = (await getEntry('pages', 'events-and-retreats'))!.data;
+const { meta } = page;
+---
+
+<Site
+	title={title ?? meta.title}
+	description={description ?? meta.description}
+	image={meta.cover && Media.getFile(meta.cover).img.src}
+	noindex={meta.noindex}
+	canonicalPath={canonicalPath}
+>
+	<Page page={page} events={{ filter }} />
+</Site>

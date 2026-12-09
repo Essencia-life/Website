@@ -1,22 +1,20 @@
 <script lang="ts">
 	import type { HTMLImgAttributes } from 'svelte/elements';
 	import type { Picture } from 'vite-imagetools';
-	import { dev } from '$app/environment';
-	import { getContext } from 'svelte';
+	import { isCmsPreview } from '#lib/services/cmsPreview';
 
 	interface Props extends Omit<HTMLImgAttributes, 'src'> {
 		src: Picture;
 		widths?: string | number[];
 		quality?: number;
-		preload?: boolean;
 	}
 
 	function lqipToBackground(lqip) {
-		return lqip[0] === '#' ? lqip : `url(data:image/webp;base64,${lqip}) no-repeat center/cover`
+		return lqip[0] === '#' ? lqip : `url(data:image/webp;base64,${lqip}) no-repeat center/cover`;
 	}
 
 	function srcsetVercel(src: string, widths: string | number[] = [], quality = 100) {
-		const isCmsPreview = getContext<boolean>('CmsPreview');
+		const inPreview = isCmsPreview();
 
 		if (typeof widths === 'string') {
 			widths = widths
@@ -25,15 +23,18 @@
 				.map((x) => +x) as number[];
 		}
 
+		// blob:, data: and remote URLs (CMS preview uploads) can't go through the Vercel image optimizer
+		if (!src.startsWith('/')) return undefined;
+
 		return widths
 			.slice()
 			.sort((a, b) => a - b)
 			.map((width) => {
 				let vercelUrl = `/_vercel/image?url=${encodeURIComponent(src.startsWith('/') ? src : new URL(src).pathname)}&w=${width}&q=${quality}`;
-				if (dev || isCmsPreview) vercelUrl = `${src}#${vercelUrl}`;
+				if (import.meta.env.DEV || inPreview) vercelUrl = `${src}#${vercelUrl}`;
 				return `${vercelUrl} ${width}w`;
 			})
-			.join(', ')
+			.join(', ');
 	}
 
 	const {
@@ -41,7 +42,6 @@
 		widths = [480, 768, 1024, 1920, 2560, 3840],
 		width,
 		height,
-		preload,
 		quality = 85,
 		sizes = '(width >= 40rem) 50vw, 100vw',
 		...restProps
@@ -53,16 +53,10 @@
 	const background = $derived(img?.lqip && lqipToBackground(img.lqip));
 </script>
 
-<svelte:head>
-	{#if preload}
-		<link as="image" rel="preload" fetchpriority="high" imagesizes={sizes} imagesrcset={srcset} />
-	{/if}
-</svelte:head>
-
 <img
 	width={width || img?.w}
 	height={height || img?.h}
-	style:background={background}
+	style:background
 	{...restProps}
 	{srcset}
 	{sizes}

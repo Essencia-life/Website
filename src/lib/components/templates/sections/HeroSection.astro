@@ -1,0 +1,42 @@
+---
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { heroSectionField } from '#lib/cms/sections/HeroSection';
+import Markdown from '#lib/components/molecules/Markdown.svelte';
+import Image from '#lib/components/atoms/Image.svelte';
+import { Media } from '#lib/services/Media';
+
+interface Props {
+	section: FieldsOutput<typeof heroSectionField.fields>;
+}
+
+const { section } = Astro.props;
+---
+
+<section class="relative flex min-h-96 flex-col items-center justify-center gap-4 bg-forest px-4 py-16 text-center text-stonewhite scheme-dark">
+	{section.backgroundImage && (
+		<>
+			<Image
+				src={Media.getFile(section.backgroundImage)}
+				class="absolute inset-0 h-full w-full object-cover"
+				fetchpriority="high"
+				sizes="100vw"
+			/>
+			<div class="absolute inset-0 bg-linear-to-b from-olive-950/50 from-50% to-olive-950/95" />
+		</>
+	)}
+
+	<div class="relative max-w-2xl">
+		<h2 class="mb-4 text-stonewhite">
+			<sup class="top-0 mb-2 block">{section.supline}</sup>
+			{section.headline}
+		</h2>
+
+		<Markdown content={section.content} />
+
+		{section.button && (
+			<a class="button button-outline mt-10" href={section.button.link}>
+				{section.button.label}
+			</a>
+		)}
+	</div>
+</section>

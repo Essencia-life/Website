@@ -1,0 +1,15 @@
+---
+import EventInfo from '#lib/components/templates/EventInfo.astro';
+import { Events } from '#lib/server/Events';
+
+interface Props {
+	slug: string;
+}
+
+const event = await Events.getEvent(Astro.props.slug);
+
+// the island URL carries the slug, so the CDN can cache it per event; an hour keeps "past" and the next date current
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+---
+
+<EventInfo event={event} />

@@ -1,0 +1,20 @@
+---
+import Site from '../../../layouts/Site.astro';
+
+interface Props {
+	status: number;
+	title: string;
+}
+
+const { status, title } = Astro.props;
+---
+
+<Site title={String(status)} noindex>
+	<div class="page-content mx-auto my-[10vh] pb-30 text-center">
+		<h2>{status}</h2>
+		<h3>{title}</h3>
+		<p class="mt-10">
+			<slot />
+		</p>
+	</div>
+</Site>

@@ -1,0 +1,21 @@
+---
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
+import Slideshow from '#lib/components/molecules/Slideshow.svelte';
+import { Media } from '#lib/services/Media';
+
+interface Props {
+	widget: FieldsOutput<typeof slideshowWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+// Resolve images here so the island receives plain data and never bundles the media index.
+const photos = widget.pictures.map(({ photo, caption }) => ({
+	photo: Media.getFile(photo),
+	caption
+}));
+// the feature the CSS-only variant needs; the island hydrates only without it
+const feature = 'scroll-marker-group: after';
+---
+
+<Slideshow client:unsupported={feature} photos={photos} />

@@ -1,0 +1,19 @@
+---
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { imageWidgetField } from '#lib/cms/widgets/ImageWidget';
+import Image from '#lib/components/atoms/Image.svelte';
+import { Media } from '#lib/services/Media';
+
+interface Props {
+	widget: FieldsOutput<typeof imageWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+---
+
+<Image
+	src={Media.getFile(widget.photo)}
+	alt={widget.alt ?? ''}
+	loading="lazy"
+	class="lg:h-full lg:w-full lg:object-cover lg:object-center"
+/>

@@ -1,0 +1,35 @@
+---
+import GoogleMap from '#lib/components/molecules/GoogleMap.astro';
+import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
+import type { FieldsOutput } from '#lib/cms/to-zod';
+
+interface Props {
+	widget: FieldsOutput<typeof mapWidgetField.fields>;
+}
+
+const { widget } = Astro.props;
+// GeoJSON is [lng, lat], Google Maps wants "lat, lng"
+const [lng, lat] = JSON.parse(widget.marker).coordinates;
+const position = `${lat}, ${lng}`;
+let center: string | undefined;
+if (widget.center) {
+	const [centerLng, centerLat] = JSON.parse(widget.center).coordinates;
+	center = `${centerLat}, ${centerLng}`;
+}
+const fullscreen = widget.fullscreen === true;
+---
+
+<div
+	class:list={[
+		'relative overflow-hidden',
+		fullscreen ? 'min-h-[90vh]' : 'mb-50 min-h-128 rounded-md'
+	]}
+>
+	<GoogleMap
+		position={position}
+		center={center}
+		placeId={widget.placeId}
+		hero={fullscreen}
+		terrain={widget.mapType === 'terrain'}
+	/>
+</div>
