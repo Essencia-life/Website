@@ -65,7 +65,7 @@ if (settings?.fullHeight && split) classes.push('min-h-[90vh]');
 else if (settings?.fullHeight) classes.push('min-h-[90vh]', 'flex', 'flex-col', 'justify-center');
 if (bleed) classes.push('overflow-x-hidden');
 if (layout === 'banner') classes.push('lg:max-h-96');
-else if (!bleed && settings?.spacing !== 'none') {
+else if (!split && settings?.spacing !== 'none') {
 	if (settings?.spacing === 'top') classes.push('pt-16');
 	else if (settings?.spacing === 'bottom') classes.push(last ? 'pb-50' : 'pb-16');
 	else classes.push('py-16', ...(last ? ['pb-50'] : []));
@@ -156,7 +156,8 @@ else if (!bleed && settings?.spacing !== 'none') {
 						'text-center': widget.settings?.textCenter,
 						'lg:w-1/2': split,
 						'flex flex-col justify-center px-4 py-16 lg:px-16': split && !isImage,
-						'w-full': layout === 'full' || layout === 'banner'
+						'w-full': layout === 'banner',
+						'w-full px-4': layout === 'full'
 					}}
 				>
 					{content}
