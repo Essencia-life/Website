@@ -41,7 +41,7 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 	if (event.recurrence) {
 		const recurrenceOptions: Record<string, unknown> = Object.fromEntries(
 			Object.entries(event.recurrence).filter(
-				([, value]) => value !== null && value !== '' && (!Array.isArray(value) || value.length > 0)
+				([, value]) => value != null && value !== '' && (!Array.isArray(value) || value.length > 0)
 			)
 		);
 
@@ -56,7 +56,9 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 			...(recurrenceOptions as Partial<Options>)
 		});
 
-		const next = rrule.after(toFloating(new Date(Date.now() - duration)), true);
+		const now = toFloating(new Date(Date.now() - duration));
+		// a series that has ended shows its last date, not the first one
+		const next = rrule.after(now, true) ?? rrule.before(now, true);
 
 		if (next) {
 			end = fromFloating(next);
