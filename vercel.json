@@ -1,4 +1,10 @@
 {
+	"headers": [
+		{
+			"source": "/",
+			"headers": [{ "key": "Accept-CH", "value": "ECT" }]
+		}
+	],
 	"redirects": [
 		{
 			"source": "/about-3",

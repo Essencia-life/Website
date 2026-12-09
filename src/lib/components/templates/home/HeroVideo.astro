@@ -1,10 +1,13 @@
 ---
 import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 
-// Save-Data is a request header, so the decision cannot live in the cached page. This island answers it on the server;
-// Vary keeps both answers apart in the CDN and in the browser cache.
-const saveData = Astro.request.headers.get('save-data') === 'on';
-Astro.response.headers.set('Vary', 'Save-Data');
+// Save-Data and ECT are request headers, so the decision cannot live in the cached page. This island answers it on the
+// server; Vary keeps the answers apart in the CDN and in the browser cache. ECT is a Client Hint (Chromium only) that the
+// page requests with Accept-CH, see vercel.json; 2g and slow-2g count like Save-Data.
+const saveData =
+	Astro.request.headers.get('save-data') === 'on' ||
+	['2g', 'slow-2g'].includes(Astro.request.headers.get('ect') ?? '');
+Astro.response.headers.set('Vary', 'Save-Data, ECT');
 Astro.response.headers.set(
 	'Cache-Control',
 	'public, s-maxage=86400, stale-while-revalidate=604800'
