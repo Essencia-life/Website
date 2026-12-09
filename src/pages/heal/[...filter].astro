@@ -4,18 +4,16 @@ import { getEntry } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
 import { Media } from '#lib/services/Media';
-import type { InferCollectionType } from '#lib/types/cms-types';
-import type { pageCollection } from '#lib/cms/Page';
 
 // /heal, /heal/{categoryId}, /heal/by/{personId}, /heal/{categoryId}/by/{personId}
 export const getStaticPaths = (async () => {
 	const entry = (await getEntry('pages', 'heal'))!;
-	const page = entry.data as InferCollectionType<typeof pageCollection>;
-	const offers = (page.sections ?? []).flatMap((section: any) =>
+	const page = entry.data;
+	const offers = (page.sections ?? []).flatMap((section) =>
 		section.type === 'healing-offers' ? section.offers : []
 	);
-	const categories = [...new Set(offers.map((offer: any) => offer.categoryId as string))];
-	const persons = [...new Set(offers.flatMap((offer: any) => offer.personIds as string[]))];
+	const categories = [...new Set(offers.map((offer) => offer.categoryId))];
+	const persons = [...new Set(offers.flatMap((offer) => offer.personIds))];
 
 	return [undefined, ...categories].flatMap((categoryId) =>
 		[undefined, ...persons].map((personId) => ({

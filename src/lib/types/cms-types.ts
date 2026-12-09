@@ -15,7 +15,7 @@ type WidgetTypeMap = {
 	datetime: string;
 	time: string;
 	select: string;
-	relation: string | Record<string, any>;
+	relation: string;
 	list: any[];
 	object: Record<string, any>;
 	hidden: string;

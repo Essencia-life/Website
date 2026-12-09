@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import type { InferCollectionType } from '#lib/types/cms-types';
 
 /**
  * Derives the Zod schema of a collection from its Sveltia CMS config, so the config stays the
@@ -100,6 +101,9 @@ export function fieldsToZod(fields: readonly CmsField[]) {
 	return z.object(Object.fromEntries(fields.map((field) => [field.name, fieldToZod(field)])));
 }
 
-export function collectionToZod(collection: { fields: readonly CmsField[] }) {
-	return fieldsToZod(collection.fields);
+// The runtime schema is built loosely; the static type comes from the config via InferCollectionType.
+export function collectionToZod<const C extends { fields: readonly CmsField[] }>(
+	collection: C
+): z.ZodType<InferCollectionType<C>> {
+	return fieldsToZod(collection.fields) as unknown as z.ZodType<InferCollectionType<C>>;
 }
