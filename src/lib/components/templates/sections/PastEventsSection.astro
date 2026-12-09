@@ -31,6 +31,8 @@ const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : '
 				<Image
 					src={Media.getFile(event.cover_image)}
 					loading="lazy"
+					widths={[480]}
+					sizes="96px"
 					alt=""
 					class="rounded-xl aspect-4/5 shadow-lg/30 object-cover object-top"
 					style={`view-transition-name: event-cover-${event.slug}`}
