@@ -4,8 +4,16 @@ import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { imagetools } from './vite/plugins/imagetools.js';
+
+// pages flagged "No index" in the CMS stay out of the sitemap, a noindex page in it is a contradicting signal
+const pagesDir = 'src/lib/content/pages/';
+const noindexPaths = readdirSync(pagesDir, { recursive: true })
+	.map(String)
+	.filter((file) => file.endsWith('.json'))
+	.filter((file) => JSON.parse(readFileSync(pagesDir + file, 'utf8')).meta?.noindex)
+	.map((file) => `/${file.slice(0, -'.json'.length)}/`);
 
 export default defineConfig({
 	// canonical URLs and the GoFundMe UTM host come from here
@@ -15,8 +23,9 @@ export default defineConfig({
 	integrations: [
 		svelte(),
 		sitemap({
-			// /heal/* filter variants have /heal as canonical; contact, privacy and legal notice are noindex
-			filter: (page) => !/\/(heal\/.|contact\/|privacy\/|legal-notice\/|admin)/.test(page)
+			// /heal/* filter variants have /heal as canonical
+			filter: (page) =>
+				!/\/(heal\/.|admin)/.test(page) && !noindexPaths.includes(new URL(page).pathname)
 		}),
 		{
 			name: 'client-unsupported',
