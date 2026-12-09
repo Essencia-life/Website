@@ -163,7 +163,8 @@ else if (!split && settings?.spacing !== 'none') {
 						[textWidth]: split && !isImage,
 						'flex flex-col justify-center px-4 py-16 lg:px-16': split && !isImage,
 						'w-full lg:h-full': layout === 'banner',
-						'w-full px-4': layout === 'full'
+						'w-full': layout === 'full',
+						'px-4': layout === 'full' && widget.type !== mapWidgetField.name
 					}}
 				>
 					{content}
