@@ -15,8 +15,8 @@ export default defineConfig({
 	integrations: [
 		svelte(),
 		sitemap({
-			// /heal/* filter variants have /heal as canonical; contact is noindex
-			filter: (page) => !/\/(heal\/.|contact\/|admin)/.test(page)
+			// /heal/* filter variants have /heal as canonical; contact, privacy and legal notice are noindex
+			filter: (page) => !/\/(heal\/.|contact\/|privacy\/|legal-notice\/|admin)/.test(page)
 		}),
 		{
 			name: 'client-unsupported',
