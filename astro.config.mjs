@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
+import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, statSync } from 'node:fs';
@@ -13,6 +14,10 @@ export default defineConfig({
 		: undefined,
 	integrations: [
 		svelte(),
+		sitemap({
+			// /heal/* filter variants have /heal as canonical; contact is noindex
+			filter: (page) => !/\/(heal\/.|contact\/|admin)/.test(page)
+		}),
 		{
 			name: 'client-unsupported',
 			hooks: {
