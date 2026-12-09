@@ -1,5 +1,5 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { hostingSectionField } from '#lib/cms/sections/HostingSection';
 import { Media } from '#lib/services/Media';
 import Image from '#lib/components/atoms/Image.svelte';
@@ -7,7 +7,7 @@ import Markdown from '#lib/components/molecules/Markdown.svelte';
 import Card from '#lib/components/organisms/Card.svelte';
 
 interface Props {
-	section: InferFieldsObject<typeof hostingSectionField.fields>;
+	section: FieldsOutput<typeof hostingSectionField.fields>;
 }
 
 const { section } = Astro.props;

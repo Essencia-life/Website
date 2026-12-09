@@ -1,6 +1,6 @@
 ---
 import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { eventsListSectionField } from '#lib/cms/sections/EventsListSection';
 import type { Event } from '#lib/server/Events';
 import { Events } from '#lib/server/Events';
@@ -12,7 +12,7 @@ import { icon } from '#lib/utils/svelte-icon';
 const ArrowRight = icon(ArrowRightIcon);
 
 interface Props {
-	section: InferFieldsObject<typeof eventsListSectionField.fields>;
+	section: FieldsOutput<typeof eventsListSectionField.fields>;
 	/** from the path: /events and /retreats show only their own type */
 	filter?: 'events' | 'retreats';
 }

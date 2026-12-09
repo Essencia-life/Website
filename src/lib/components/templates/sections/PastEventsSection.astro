@@ -1,5 +1,5 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { pastEventsSectionField } from '#lib/cms/sections/PastEventsSection';
 import type { Event } from '#lib/server/Events';
 import { Events } from '#lib/server/Events';
@@ -7,7 +7,7 @@ import { Media } from '#lib/services/Media';
 import Image from '#lib/components/atoms/Image.svelte';
 
 interface Props {
-	section: InferFieldsObject<typeof pastEventsSectionField.fields>;
+	section: FieldsOutput<typeof pastEventsSectionField.fields>;
 	last: boolean;
 	/** from the path: /events and /retreats show only their own type */
 	filter?: 'events' | 'retreats';

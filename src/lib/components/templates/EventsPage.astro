@@ -3,8 +3,6 @@ import { getEntry } from 'astro:content';
 import Site from '../../../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
 import { Media } from '#lib/services/Media';
-import type { InferCollectionType } from '#lib/types/cms-types';
-import type { pageCollection } from '#lib/cms/Page';
 
 interface Props {
 	/** /events and /retreats show the same page as /events-and-retreats, filtered */
@@ -17,9 +15,7 @@ interface Props {
 
 const { filter, title, description, canonicalPath } = Astro.props;
 // the page "events-and-retreats" of the pages collection, see [...path].astro
-const page = (await getEntry('pages', 'events-and-retreats'))!.data as InferCollectionType<
-	typeof pageCollection
->;
+const page = (await getEntry('pages', 'events-and-retreats'))!.data;
 const { meta } = page;
 ---
 
