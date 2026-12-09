@@ -1,83 +1,90 @@
 {
-	"meta": {
-		"title": "Events & Retreats",
-		"description": "Upcoming events and retreats at Essência Nature Retreat",
-		"cover": "",
-		"noindex": false
-	},
-	"sections": [
-		{
-			"type": "events-list",
-			"supline": "Gatherings on the Land",
-			"headline": "Events & Retreats"
-		},
-		{
-			"type": "hosting",
-			"image": "/media/essência nature retreat 39.JPG",
-			"supline": "An Open Invitation",
-			"headline": "Host Your Event or Retreat",
-			"content": "We open our space — the Shala, the farmhouse and the land — to events and retreats that resonate with what we do. Easy, low-risk terms; ask us for details.",
-			"button": {
-				"label": "Contact us to host",
-				"link": "/contact"
-			},
-			"detailsLabel": "Learn more",
-			"columns": [
-				{
-					"headline": "Hosting an event",
-					"cards": [
-						{
-							"value": "50€",
-							"text": "deposit, paid in advance to reserve your date"
-						},
-						{
-							"value": "30%",
-							"text": "of your event income goes to Essência"
-						},
-						{
-							"value": "50% off",
-							"text": "a room for the organisers, the night before and after"
-						}
-					],
-					"note": "##### How the money works\n\nYour deposit counts towards the 30%, so you never pay it twice.\n\nExample: your events earns **500€**. Essência's 30% is **150€**. You already paid **50€** as deposit, so you pay **100€** after the event.\n\nIf you cancel, the deposit is not refunded. You can move your date once."
-				},
-				{
-					"headline": "Hosting a retreat",
-					"cards": [
-						{
-							"value": "108m2",
-							"title": "The Shala",
-							"text": "Wooden floor, forest view",
-							"link": {
-								"label": "See the Shala →",
-								"url": "/eco-village#the-eco-village"
-							}
-						},
-						{
-							"value": "14 beds",
-							"title": "Farmhouse",
-							"text": "6 rooms, private bathrooms",
-							"link": {
-								"label": "See the rooms →",
-								"url": "/stay#farmhouse"
-							}
-						},
-						{
-							"value": "Spa",
-							"title": "in the forest",
-							"text": "Sauna, hot tub, fireplace, natural pond",
-							"link": {
-								"label": "See the Forest SPA →",
-								"url": "/eco-village#the-eco-village"
-							}
-						}
-					]
-				}
-			]
-		},
-		{
-			"type": "past-events",
-			"headline": "Past"
-		}
-	]
+  "meta": {
+    "title": "Events & Retreats",
+    "description": "Upcoming events and retreats at Essência Nature Retreat",
+    "cover": "",
+    "noindex": false
+  },
+  "sections": [
+    {
+      "type": "events-list",
+      "supline": "Gatherings on the Land",
+      "headline": "Events & Retreats"
+    },
+    {
+      "type": "hosting",
+      "supline": "An Open Invitation",
+      "headline": "Host Your Event or Retreat",
+      "content": "We open our space — the Shala, the farmhouse and the land — to events and retreats that resonate with what we do. Easy, low-risk terms; ask us for details.",
+      "button": {
+        "label": "Contact us to host",
+        "link": "/contact"
+      },
+      "columns": [
+        {
+          "headline": "Hosting an event",
+          "cards": [
+            {
+              "value": "50€",
+              "title": "",
+              "text": "deposit, paid in advance to reserve your date",
+              "link": null
+            },
+            {
+              "value": "30%",
+              "title": "",
+              "text": "of your event income goes to Essência",
+              "link": null
+            },
+            {
+              "value": "50% off",
+              "title": "",
+              "text": "a room for the organisers, the night before and after",
+              "link": null
+            }
+          ],
+          "note": "##### How the money works\n\nYour deposit counts towards the 30%, so you never pay it twice.\n\nExample: your events earns **500€**. Essência's 30% is **150€**. You already paid **50€** as deposit, so you pay **100€** after the event.\n\nIf you cancel, the deposit is not refunded. You can move your date once."
+        },
+        {
+          "headline": "Hosting a retreat",
+          "cards": [
+            {
+              "value": "108m²",
+              "title": "The Shala",
+              "text": "Wooden floor, forest view",
+              "link": {
+                "label": "See the Shala →",
+                "url": "/eco-village#the-eco-village"
+              }
+            },
+            {
+              "value": "14 beds",
+              "title": "Farmhouse",
+              "text": "6 rooms, private bathrooms",
+              "link": {
+                "label": "See the rooms →",
+                "url": "/stay#farmhouse"
+              }
+            },
+            {
+              "value": "Spa",
+              "title": "in the forest",
+              "text": "Sauna, hot tub, fireplace, natural pond",
+              "link": {
+                "label": "See the Forest SPA →",
+                "url": "/eco-village#the-eco-village"
+              }
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "image": "/media/essência nature retreat 39.JPG",
+      "detailsLabel": "Learn more"
+    },
+    {
+      "type": "past-events",
+      "headline": "Past"
+    }
+  ]
 }
