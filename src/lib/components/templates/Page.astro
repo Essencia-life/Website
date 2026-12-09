@@ -15,6 +15,12 @@ import HeroVideoSection from './sections/HeroVideoSection.astro';
 import { heroVideoSectionField } from '#lib/cms/sections/HeroVideoSection';
 import CommunityDaySection from './sections/CommunityDaySection.astro';
 import { communityDaySectionField } from '#lib/cms/sections/CommunityDaySection';
+import EventsListSection from './sections/EventsListSection.astro';
+import { eventsListSectionField } from '#lib/cms/sections/EventsListSection';
+import PastEventsSection from './sections/PastEventsSection.astro';
+import { pastEventsSectionField } from '#lib/cms/sections/PastEventsSection';
+import HostingSection from './sections/HostingSection.astro';
+import { hostingSectionField } from '#lib/cms/sections/HostingSection';
 import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
 import DefaultSection from './sections/DefaultSection.astro';
 
@@ -22,9 +28,11 @@ interface Props {
 	page: CollectionOutput<typeof pageCollection>;
 	/** filters of the healing offers section (from the /heal/... path) */
 	heal?: { categoryId?: string; personId?: string };
+	/** filter of the event sections (from the /events and /retreats paths) */
+	events?: { filter?: 'events' | 'retreats' };
 }
 
-const { page, heal } = Astro.props;
+const { page, heal, events } = Astro.props;
 const sections = page.sections ?? [];
 ---
 
@@ -52,5 +60,11 @@ const sections = page.sections ?? [];
 			return <CommunityDaySection {...props} />;
 		case healingOffersSectionField.name:
 			return <HealingOffersSection {...props} {...heal} />;
+		case eventsListSectionField.name:
+			return <EventsListSection {...props} {...events} />;
+		case pastEventsSectionField.name:
+			return <PastEventsSection {...props} {...events} />;
+		case hostingSectionField.name:
+			return <HostingSection {...props} />;
 	}
 })}

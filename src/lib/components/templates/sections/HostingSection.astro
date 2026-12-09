@@ -1,0 +1,101 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { hostingSectionField } from '#lib/cms/sections/HostingSection';
+import { Media } from '#lib/services/Media';
+import Image from '#lib/components/atoms/Image.svelte';
+import Markdown from '#lib/components/molecules/Markdown.svelte';
+import Card from '#lib/components/organisms/Card.svelte';
+
+interface Props {
+	section: InferFieldsObject<typeof hostingSectionField.fields>;
+}
+
+const { section } = Astro.props;
+const columns = section.columns ?? [];
+const hasDetails = !!section.detailsLabel && columns.length > 0;
+---
+
+<section class="page-content py-8">
+	<div class="relative">
+		<div class="relative z-1 flex py-8">
+			<Image
+				src={Media.getFile(section.image)}
+				loading="lazy"
+				alt=""
+				class="rounded-xl absolute inset-0 object-cover w-full h-full shadow-xl/30"
+			/>
+			<div class="absolute inset-0 md:bg-linear-120 bg-linear-to-b from-black/75 from-30% max-sm:from-60% to-black/0 rounded-xl"></div>
+			<div class="z-10 max-w-120 text-white md:p-8 p-4 space-y-8">
+				{section.supline && <sup class="top-0 mb-2 block text-amber-300">{section.supline}</sup>}
+				<h3 class="text-white text-4xl font-bold">{section.headline}</h3>
+				<Markdown content={section.content} />
+				<div class="flex gap-4 flex-wrap">
+					{section.button && (
+						<a href={section.button.link} class="button button-ambergold">
+							{section.button.label}
+						</a>
+					)}
+					{hasDetails && (
+						<a href="#hosting" class="button button-outline">
+							{section.detailsLabel}
+						</a>
+					)}
+				</div>
+			</div>
+		</div>
+
+		{hasDetails && (
+			<div
+				id="hosting"
+				class="relative z-0 bg-stone-100 rounded-b-xl p-4 md:p-8 pt-12! -mt-4 transition-transform transition-height not-target:-translate-y-full not-target:max-h-0 overflow-hidden"
+			>
+				<div class="grid md:grid-cols-2 max-sm:grid-rows-[auto_auto] gap-12 md:gap-6">
+					{columns.map((column) => (
+						<div class="flex flex-col gap-4">
+							<h4>{column.headline}</h4>
+							{column.cards.map((card) => (
+								<Card>
+									<div class="flex flex-col gap-2">
+										<div class="font-serif font-medium text-xl text-taupe-700 dark:text-taupe-200">
+											{card.value}
+										</div>
+										{card.title ? (
+											<div>
+												<div class="font-serif font-medium text-taupe-700 dark:text-taupe-200">
+													{card.title}
+												</div>
+												<p class="text-stone-500">{card.text}</p>
+											</div>
+										) : (
+											<p class="text-stone-500">{card.text}</p>
+										)}
+										{card.link && <a href={card.link.url}>{card.link.label}</a>}
+									</div>
+								</Card>
+							))}
+							{column.note && (
+								<blockquote class="text-sm">
+									<Markdown content={column.note} />
+								</blockquote>
+							)}
+						</div>
+					))}
+				</div>
+			</div>
+		)}
+	</div>
+</section>
+
+<script>
+	// bring the expanded hosting details into view once the transition has finished
+	const hosting = document.querySelector<HTMLElement>('#hosting');
+	hosting?.addEventListener('transitionend', () => {
+		if (hosting.matches(':target')) hosting.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+</script>
+
+<style is:global>
+	body:has(#hosting:target) a[href='#hosting'] {
+		display: none;
+	}
+</style>
