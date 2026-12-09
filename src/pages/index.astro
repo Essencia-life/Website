@@ -6,14 +6,12 @@ import Footer from '#lib/components/templates/Footer.astro';
 import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
 import Page from '#lib/components/templates/Page.astro';
 import { Media } from '#lib/services/Media';
-import type { InferCollectionType } from '#lib/types/cms-types';
-import type { pageCollection } from '#lib/cms/Page';
 
 // rendered on demand and cached (ISR, see astro.config.mjs) so upcoming events stay current
 export const prerender = false;
 
 // the home page is the page "home" of the pages collection, see [...path].astro
-const page = (await getEntry('pages', 'home'))!.data as InferCollectionType<typeof pageCollection>;
+const page = (await getEntry('pages', 'home'))!.data;
 const { meta } = page;
 // the video hero sits above the sticky header
 const all = page.sections ?? [];

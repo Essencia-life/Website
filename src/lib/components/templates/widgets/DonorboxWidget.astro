@@ -1,9 +1,9 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { donorboxWidgetField } from '#lib/cms/widgets/DonorboxWidget';
 
 interface Props {
-	widget: InferFieldsObject<typeof donorboxWidgetField.fields>;
+	widget: FieldsOutput<typeof donorboxWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

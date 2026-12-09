@@ -1,9 +1,9 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { tallyFormWidgetField } from '#lib/cms/widgets/TallyFormWidget';
 
 interface Props {
-	widget: InferFieldsObject<typeof tallyFormWidgetField.fields>;
+	widget: FieldsOutput<typeof tallyFormWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

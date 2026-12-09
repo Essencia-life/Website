@@ -1,10 +1,10 @@
 ---
 import { priceTableWidgetField } from '#lib/cms/widgets/PriceTableWidget';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import Card from '#lib/components/organisms/Card.svelte';
 
 interface Props {
-	widget: InferFieldsObject<typeof priceTableWidgetField.fields>;
+	widget: FieldsOutput<typeof priceTableWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

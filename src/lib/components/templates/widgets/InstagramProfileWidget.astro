@@ -1,9 +1,9 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { instagramProfileWidgetField } from '#lib/cms/widgets/InstagramProfileWidget';
 
 interface Props {
-	widget: InferFieldsObject<typeof instagramProfileWidgetField.fields>;
+	widget: FieldsOutput<typeof instagramProfileWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

@@ -1,12 +1,12 @@
 ---
 import { healingOffersSectionField } from '#lib/cms/sections/HealingOffersSection';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import { categories } from '#lib/content/healing-categories.json';
 import { people } from '#lib/content/people.json';
 import OfferCard from './healing/OfferCard.astro';
 
 interface Props {
-	section: InferFieldsObject<typeof healingOffersSectionField.fields>;
+	section: FieldsOutput<typeof healingOffersSectionField.fields>;
 	/** filters come from the path (/heal/{categoryId}/by/{personId}) so the pages stay static */
 	categoryId?: string;
 	personId?: string;

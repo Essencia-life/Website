@@ -1,9 +1,9 @@
 ---
 import { membershipSubscriptionsWidgetField } from '#lib/cms/widgets/MembershipSubscriptions';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 
 interface Props {
-	widget: InferFieldsObject<typeof membershipSubscriptionsWidgetField.fields>;
+	widget: FieldsOutput<typeof membershipSubscriptionsWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

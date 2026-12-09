@@ -1,5 +1,5 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
 import ContentWidget from '#lib/components/templates/widgets/ContentWidget.svelte';
 import { contentWidgetField } from '#lib/cms/widgets/ContentWidget';
@@ -43,7 +43,7 @@ import { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
 import SlideshowWidget from '../widgets/SlideshowWidget.astro';
 
 interface Props {
-	section: InferFieldsObject<typeof defaultSectionField.fields>;
+	section: FieldsOutput<typeof defaultSectionField.fields>;
 	first: boolean;
 	last: boolean;
 }

@@ -1,11 +1,11 @@
 ---
 import { galleryGridWidgetField } from '#lib/cms/widgets/GalleryGridWidget';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import { Media } from '#lib/services/Media';
 import Image from '#lib/components/atoms/Image.svelte';
 
 interface Props {
-	widget: InferFieldsObject<typeof galleryGridWidgetField.fields>;
+	widget: FieldsOutput<typeof galleryGridWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

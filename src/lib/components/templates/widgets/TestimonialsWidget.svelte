@@ -4,10 +4,10 @@
 	import SiGooglemaps from '@icons-pack/svelte-simple-icons/icons/SiGooglemaps';
 
 	import { testimonialsWidgetField } from '#lib/cms/widgets/TestimonialsWidget';
-	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import type { FieldsOutput } from '#lib/cms/to-zod';
 
 	interface Props {
-		widget: InferFieldsObject<typeof testimonialsWidgetField.fields>;
+		widget: FieldsOutput<typeof testimonialsWidgetField.fields>;
 	}
 
 	const { widget }: Props = $props();

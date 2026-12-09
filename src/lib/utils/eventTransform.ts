@@ -1,9 +1,9 @@
 import type { Event } from '#lib/server/Events';
 import { RRule, type Options } from 'rrule';
-import type { InferCollectionType } from '#lib/types/cms-types';
+import type { CollectionOutput } from '#lib/cms/to-zod';
 import { eventCollection } from '#lib/cms/Event';
 
-type EventRaw = InferCollectionType<typeof eventCollection>;
+type EventRaw = CollectionOutput<typeof eventCollection>;
 
 const eventTimeZone = 'Europe/Lisbon';
 

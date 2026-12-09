@@ -6,10 +6,10 @@
 	import socialMediaData from '#lib/content/social-media.json';
 
 	import { socialMediaWidgetField } from '#lib/cms/widgets/SocialMediaWidget';
-	import type { InferFieldsObject } from '#lib/types/cms-types';
+	import type { FieldsOutput } from '#lib/cms/to-zod';
 
 	interface Props {
-		widget: InferFieldsObject<typeof socialMediaWidgetField.fields>;
+		widget: FieldsOutput<typeof socialMediaWidgetField.fields>;
 	}
 
 	const { widget }: Props = $props();

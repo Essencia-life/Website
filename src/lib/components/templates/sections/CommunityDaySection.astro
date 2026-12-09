@@ -1,12 +1,12 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { communityDaySectionField } from '#lib/cms/sections/CommunityDaySection';
 import Markdown from '#lib/components/molecules/Markdown.svelte';
 import Image from '#lib/components/atoms/Image.svelte';
 import { Media } from '#lib/services/Media';
 
 interface Props {
-	section: InferFieldsObject<typeof communityDaySectionField.fields>;
+	section: FieldsOutput<typeof communityDaySectionField.fields>;
 }
 
 const { section } = Astro.props;

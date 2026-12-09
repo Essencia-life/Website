@@ -1,10 +1,10 @@
 ---
 import { joinUsColumnsSectionField } from '#lib/cms/sections/JoinUsColumnsSection';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import Card from '#lib/components/organisms/Card.svelte';
 
 interface Props {
-	section: InferFieldsObject<typeof joinUsColumnsSectionField.fields>;
+	section: FieldsOutput<typeof joinUsColumnsSectionField.fields>;
 	last: boolean;
 }
 

@@ -1,9 +1,9 @@
-import type { InferCollectionType } from '#lib/types/cms-types';
+import type { CollectionOutput } from '#lib/cms/to-zod';
 import { getCollection, getEntry } from 'astro:content';
 import { eventCollection } from '#lib/cms/Event';
 import { transformEvent } from '#lib/utils/eventTransform';
 
-type EventRaw = InferCollectionType<typeof eventCollection>;
+type EventRaw = CollectionOutput<typeof eventCollection>;
 
 export interface Event extends Omit<EventRaw, 'type' | 'start' | 'end' | 'recurrence'> {
 	slug: string;
@@ -18,9 +18,7 @@ const byDateDescending = (a: Event, b: Event) => b.start.getTime() - a.start.get
 
 // the collection validates the files against the CMS schema; "next occurrence" depends on now, so it is computed per call
 const all = async () =>
-	(await getCollection('events')).map((entry) =>
-		transformEvent([entry.id, entry.data as EventRaw])
-	);
+	(await getCollection('events')).map((entry) => transformEvent([entry.id, entry.data]));
 
 const isUpcoming = (event: Event) =>
 	(event.type === 'event' ? event.end : event.start).getTime() > Date.now();
@@ -55,7 +53,7 @@ export class Events {
 
 		if (!entry) throw new EventNotFound(slug);
 
-		return transformEvent([entry.id, entry.data as EventRaw]);
+		return transformEvent([entry.id, entry.data]);
 	}
 }
 

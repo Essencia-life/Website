@@ -4,10 +4,10 @@ import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
 import { Media } from '#lib/services/Media';
-import type { InferCollectionType } from '#lib/types/cms-types';
+import type { CollectionOutput } from '#lib/cms/to-zod';
 import type { pageCollection } from '#lib/cms/Page';
 
-type PageData = InferCollectionType<typeof pageCollection>;
+type PageData = CollectionOutput<typeof pageCollection>;
 
 export const getStaticPaths = (async () => {
 	const pages = await getCollection('pages');

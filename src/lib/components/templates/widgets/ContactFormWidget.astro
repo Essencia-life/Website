@@ -1,7 +1,7 @@
 ---
 import { actions, isInputError } from 'astro:actions';
 import { contactFormWidgetField } from '#lib/cms/widgets/ContactFormWidget';
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import FormField from '#lib/components/molecules/FormField.astro';
 import { Media } from '#lib/services/Media';
 import Image from '#lib/components/atoms/Image.svelte';
@@ -9,7 +9,7 @@ import Markdown from '#lib/components/molecules/Markdown.svelte';
 import { topicMap } from '#lib/utils/contact-topics';
 
 interface Props {
-	widget: InferFieldsObject<typeof contactFormWidgetField.fields>;
+	widget: FieldsOutput<typeof contactFormWidgetField.fields>;
 }
 
 const { widget } = Astro.props;

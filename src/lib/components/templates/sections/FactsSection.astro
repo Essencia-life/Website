@@ -1,10 +1,10 @@
 ---
-import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { FieldsOutput } from '#lib/cms/to-zod';
 import type { factsSectionField } from '#lib/cms/sections/FactsSection';
 import Markdown from '#lib/components/molecules/Markdown.svelte';
 
 interface Props {
-	section: InferFieldsObject<typeof factsSectionField.fields>;
+	section: FieldsOutput<typeof factsSectionField.fields>;
 }
 
 const { section } = Astro.props;
