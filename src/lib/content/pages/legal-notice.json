@@ -1,8 +1,9 @@
 {
 	"meta": {
 		"title": "Legal Notice",
-		"description": "Legal Notice",
-		"cover": ""
+		"description": "Legal notice of Essência Nature Retreat.",
+		"cover": "",
+		"noindex": true
 	},
 	"sections": [
 		{

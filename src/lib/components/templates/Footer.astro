@@ -5,7 +5,7 @@ import SiInstagram from '@icons-pack/svelte-simple-icons/icons/SiInstagram';
 import SiTelegram from '@icons-pack/svelte-simple-icons/icons/SiTelegram';
 import SiYoutube from '@icons-pack/svelte-simple-icons/icons/SiYoutube';
 import SiFacebook from '@icons-pack/svelte-simple-icons/icons/SiFacebook';
-import { titleSuffix } from '#lib/config';
+import { baseTitle } from '#lib/config';
 import Image from '#lib/components/atoms/Image.svelte';
 import footerImage from '#lib/assets/media/footer.png?as=run:0';
 
@@ -63,7 +63,7 @@ const icons: Record<string, any> = {
 		</div>
 
 		<div class="page-content text-parchment text-center text-xs mt-8 border-t border-t-parchment/30 py-4">
-			&copy; {new Date().getFullYear()} {titleSuffix}
+			&copy; {new Date().getFullYear()} · {baseTitle}
 		</div>
 	</div>
 </footer>
