@@ -265,7 +265,8 @@
 					"marker": "{\"type\":\"Point\",\"coordinates\":[-8.7859634,37.244036099999995]}",
 					"center": "{\"type\":\"Point\",\"coordinates\":[-8.788955256741307,37.241162694069175]}",
 					"fullscreen": true,
-					"placeId": "ChIJiSJsYkY_Gw0R7xII6XgQPU0"
+					"placeId": "ChIJiSJsYkY_Gw0R7xII6XgQPU0",
+					"mapType": "terrain"
 				}
 			],
 			"settings": {

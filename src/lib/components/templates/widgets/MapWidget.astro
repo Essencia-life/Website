@@ -25,5 +25,11 @@ const fullscreen = widget.fullscreen === true;
 		fullscreen ? 'min-h-[90vh]' : 'mb-50 min-h-128 rounded-md'
 	]}
 >
-	<GoogleMap position={position} center={center} placeId={widget.placeId} hero={fullscreen} />
+	<GoogleMap
+		position={position}
+		center={center}
+		placeId={widget.placeId}
+		hero={fullscreen}
+		terrain={widget.mapType === 'terrain'}
+	/>
 </div>

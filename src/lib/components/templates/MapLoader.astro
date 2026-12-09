@@ -32,7 +32,8 @@
 				disableDefaultUI: true
 			});
 			if ('terrain' in map.dataset)
-				map.innerMap.setOptions({ mapTypeId: google.maps.MapTypeId.TERRAIN, scrollwheel: false });
+				map.innerMap.setOptions({ mapTypeId: google.maps.MapTypeId.TERRAIN });
+			if ('noScroll' in map.dataset) map.innerMap.setOptions({ scrollwheel: false });
 			map.querySelector('.loading')?.remove();
 		};
 
