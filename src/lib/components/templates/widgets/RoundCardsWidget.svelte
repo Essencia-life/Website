@@ -14,8 +14,7 @@
 <div class="accommodations">
 	{#each widget.cards as card (card)}
 		<div>
-			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-			<a href={card.link || undefined} class="no-link">
+			{#snippet photo()}
 				<Image
 					src={Media.getFile(card.photo)}
 					alt=""
@@ -23,7 +22,16 @@
 					class="aspect-square h-auto w-full rounded-full object-cover"
 					sizes="(max-width: 335px) 80vw, 268px"
 				/>
-			</a>
+			{/snippet}
+			{#if card.link}
+				<!-- the photo has no text, so the link is named after the card; w-full keeps all photos the same size -->
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={card.link} class="no-link w-full" aria-label={card.headline}>
+					{@render photo()}
+				</a>
+			{:else}
+				<div class="w-full">{@render photo()}</div>
+			{/if}
 			<h3>{card.headline}</h3>
 			<p>
 				{card.description}
