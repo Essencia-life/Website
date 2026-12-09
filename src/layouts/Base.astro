@@ -3,7 +3,9 @@ import '../styles/global.css';
 import logo from '#lib/assets/logo_tree.png';
 import logoSvg from '#lib/assets/logo_tree.svg';
 import font from '#lib/assets/fonts/Alegreya.woff2';
-import { titleSuffix } from '#lib/config';
+import { Media } from '#lib/services/Media';
+import { siteName, titleSuffix } from '#lib/config';
+import social from '#lib/content/social-media.json';
 
 interface Props {
 	title: string;
@@ -15,23 +17,55 @@ interface Props {
 	type?: 'WebPage' | 'WebSite' | 'Event';
 	extra?: Record<string, unknown>;
 	canonicalPath?: string;
+	breadcrumbs?: { name: string; path: string }[];
 }
 
-const { title, description, image, noindex, type = 'WebPage', extra, canonicalPath } = Astro.props;
+const {
+	title,
+	description,
+	image,
+	noindex,
+	type = 'WebPage',
+	extra,
+	canonicalPath,
+	breadcrumbs
+} = Astro.props;
 const isProduction = process.env.VERCEL_ENV === 'production';
 const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
 const origin = Astro.site?.origin ?? Astro.url.origin;
 const url = origin + (canonicalPath ?? Astro.url.pathname);
 const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
+// pages without their own cover share the home cover
+const shareImage = image ?? Media.getFile('/media/232574233.jpeg').img.src;
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': type,
 	name: title,
 	description,
-	image: absolute(image),
+	image: absolute(shareImage),
 	url,
 	...extra
 };
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: siteName,
+	url: origin,
+	logo: absolute(logo.src ?? logo),
+	sameAs: social.platforms.map(({ link }) => link)
+};
+const breadcrumbList = breadcrumbs && {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name,
+		item: origin + path
+	}))
+};
+// escape < so content can't close the script tag (XSS)
+const jsonLd = (data: object) => JSON.stringify(data).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -46,17 +80,18 @@ const schema = {
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={url} />
-		{image && <meta property="og:image" content={absolute(image)} />}
-		<meta property="og:site_name" content="Essência Nature Retreat" />
+		<meta property="og:image" content={absolute(shareImage)} />
+		<meta property="og:image:alt" content={title} />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:locale" content="en_GB" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		{description && <meta name="twitter:description" content={description} />}
-		{image && <meta name="twitter:image" content={absolute(image)} />}
-		{/* escape < so content can't close the script tag (XSS) */}
-		<script
-			type="application/ld+json"
-			set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
-		/>
+		<meta name="twitter:image" content={absolute(shareImage)} />
+		<meta name="twitter:image:alt" content={title} />
+		<script type="application/ld+json" set:html={jsonLd(schema)} />
+		{type === 'WebSite' && <script type="application/ld+json" set:html={jsonLd(organization)} />}
+		{breadcrumbList && <script type="application/ld+json" set:html={jsonLd(breadcrumbList)} />}
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" href={logo.src ?? logo} />
 		<link rel="icon" href={logoSvg.src ?? logoSvg} type="image/svg+xml" sizes="any" />

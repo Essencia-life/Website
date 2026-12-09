@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import EventTemplate from '#lib/components/templates/Event.astro';
 import { Events } from '#lib/server/Events';
-import { Media } from '#lib/services/Media';
+import { eventMeta } from '#lib/utils/eventMeta';
 
 export async function getStaticPaths() {
 	const all = [...(await Events.getAllUpcoming()), ...(await Events.getAllPast())];
@@ -15,26 +15,6 @@ export async function getStaticPaths() {
 const { event } = Astro.props;
 ---
 
-<Site
-	title={`${event.start.toLocaleDateString()} · ${event.title}`}
-	description={event.short_description}
-	image={Media.getFile(event.cover_image).img.src}
-	type="Event"
-	extra={{
-		startDate: event.start.toISOString(),
-		endDate: event.end.toISOString(),
-		eventAttendanceMode: 'OfflineEventAttendanceMode',
-		location: {
-			'@type': 'Place',
-			name: 'Essência Nature Retreat',
-			address: '66V7+GM, 8670-130, Portugal'
-		},
-		organizer: {
-			'@type': 'Organization',
-			name: 'Essência Nature Retreat',
-			url: 'https://essencia.life'
-		}
-	}}
->
+<Site {...eventMeta(event)}>
 	<EventTemplate event={event} defer />
 </Site>

@@ -330,6 +330,7 @@ export const eventCollection = {
 			name: 'short_description',
 			label: 'Short Description',
 			widget: 'text',
+			hint: 'Used as search result and social media description. Google cuts off after about 155 characters, so aim for 120–155.',
 			maxlength: 300
 		},
 		{
