@@ -16,9 +16,8 @@
 		const init = async (map) => {
 			if ('ready' in map.dataset) return;
 			map.dataset.ready = '';
-			await Promise.all(
-				['maps', 'marker', 'places'].map((name) => google.maps.importLibrary(name))
-			);
+			// one after the other, in the order of the pre-migration loader (the Places UI is sensitive to it)
+			for (const name of ['maps', 'marker', 'places']) await google.maps.importLibrary(name);
 			await customElements.whenDefined('gmp-map');
 			map.innerMap.setOptions({
 				backgroundColor: 'var(--color-stone-100)',
