@@ -1,0 +1,142 @@
+---
+import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { eventsListSectionField } from '#lib/cms/sections/EventsListSection';
+import type { Event } from '#lib/server/Events';
+import { Events } from '#lib/server/Events';
+import { Media } from '#lib/services/Media';
+import EventRibbon from '#lib/components/atoms/EventRibbon.svelte';
+import Image from '#lib/components/atoms/Image.svelte';
+import { icon } from '#lib/utils/svelte-icon';
+
+const ArrowRight = icon(ArrowRightIcon);
+
+interface Props {
+	section: FieldsOutput<typeof eventsListSectionField.fields>;
+	/** from the path: /events and /retreats show only their own type */
+	filter?: 'events' | 'retreats';
+}
+
+const { section, filter } = Astro.props;
+const upcoming = await (filter === 'events'
+	? Events.getUpcomingEvents()
+	: filter === 'retreats'
+		? Events.getUpcomingRetreats()
+		: Events.getAllUpcoming());
+
+const today = new Date();
+const eventsByYear = Map.groupBy(upcoming, (event) => event.start.getFullYear());
+
+const options = [
+	{ href: '/events-and-retreats', label: 'All', filter: undefined },
+	{ href: '/events', label: 'Events', filter: 'events' },
+	{ href: '/retreats', label: 'Retreats', filter: 'retreats' }
+];
+
+const time = (date: Date) =>
+	date.toLocaleTimeString('en', { timeZone: 'Europe/Lisbon', hour: 'numeric', minute: '2-digit' });
+const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : 'bg-cyan-600');
+---
+
+<section class="page-content py-16">
+	<div class="flex justify-between items-end flex-wrap">
+		<h2>
+			{section.supline && <sup class="top-0 mb-2 block">{section.supline}</sup>}
+			{section.headline}
+		</h2>
+
+		<nav class="rounded-full bg-gray-200 dark:bg-stone-200 p-1 flex gap-1 text-sm mt-8">
+			{options.map((option) => (
+				<a
+					href={option.href}
+					class:list={[
+						'px-3 py-1 rounded-full no-link',
+						option.filter === filter
+							? 'bg-olive-700 text-white'
+							: 'text-gray-800 dark:text-stone-800'
+					]}
+				>
+					{option.label}
+				</a>
+			))}
+		</nav>
+	</div>
+
+	<hr />
+
+	<div class="space-y-12">
+		{[...eventsByYear].map(([year, events]) => (
+			<>
+				{year !== today.getFullYear() && <h3 class="year">{year}</h3>}
+
+				{events.map((event) => {
+					const isMoreThanOneDay =
+						event.end.getTime() - event.start.getTime() > 24 * 60 * 60 * 1000;
+					const linkUrl = `/${event.type}s/${event.slug}`;
+					return (
+						<article class="grid gap-8 md:grid-cols-[220px_2fr] md:gap-12 items-center">
+							<a href={linkUrl} class="relative no-link">
+								<EventRibbon event={event}>
+									<Image
+										src={Media.getFile(event.cover_image)}
+										loading="lazy"
+										alt=""
+										class="rounded-2xl aspect-4/5 shadow-xl/30 object-cover object-top"
+										style={`view-transition-name: event-cover-${event.slug}`}
+									/>
+								</EventRibbon>
+								<div
+									class={`absolute bottom-0 -translate-x-2 translate-y-2 rounded-lg text-center text-white w-11 pb-1.5 font-serif shadow-lg/30 ${typeColor(event)}`}
+								>
+									<div class="text-2xl font-bold">
+										{event.start.toLocaleDateString('en', { day: '2-digit' })}
+									</div>
+									<div class="text-sm uppercase font-medium opacity-80">
+										{event.start.toLocaleDateString('en', { month: 'short' })}
+									</div>
+								</div>
+							</a>
+							<div class="space-y-4">
+								<div class="max-sm:flex flex-row-reverse justify-between space-x-2">
+									<span
+										class={`text-white py-1 px-2 text-xs rounded uppercase font-medium ${typeColor(event)}`}
+									>
+										{event.type}
+									</span>
+									<time>
+										{isMoreThanOneDay ? (
+											<>
+												{event.start.toLocaleDateString('de', { dateStyle: 'short' })} &mdash;{' '}
+												{event.end.toLocaleDateString('de', { dateStyle: 'short' })}
+											</>
+										) : (
+											<>
+												{time(event.start)} &mdash; {time(event.end)}
+											</>
+										)}
+									</time>
+								</div>
+								<h3>{event.title}</h3>
+								<p>{event.short_description}</p>
+								<a href={linkUrl} class="flex gap-2">
+									View {event.type} details
+									<ArrowRight />
+								</a>
+							</div>
+						</article>
+					);
+				})}
+			</>
+		))}
+		{upcoming.length === 0 && <i>No upcoming Events or Retreats</i>}
+	</div>
+</section>
+
+<script>
+	// Vercel keeps the query string of a legacy ?filter= redirect, drop it from the address bar
+	const url = new URL(location.href);
+	if (url.searchParams.has('filter')) {
+		url.searchParams.delete('filter');
+		history.replaceState(history.state, '', url);
+	}
+</script>

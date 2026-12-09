@@ -1,0 +1,55 @@
+---
+import type { FieldsOutput } from '#lib/cms/to-zod';
+import type { pastEventsSectionField } from '#lib/cms/sections/PastEventsSection';
+import type { Event } from '#lib/server/Events';
+import { Events } from '#lib/server/Events';
+import { Media } from '#lib/services/Media';
+import Image from '#lib/components/atoms/Image.svelte';
+
+interface Props {
+	section: FieldsOutput<typeof pastEventsSectionField.fields>;
+	last: boolean;
+	/** from the path: /events and /retreats show only their own type */
+	filter?: 'events' | 'retreats';
+}
+
+const { section, last, filter } = Astro.props;
+const past = await (filter === 'events'
+	? Events.getPastEvents()
+	: filter === 'retreats'
+		? Events.getPastRetreats()
+		: Events.getAllPast());
+
+const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : 'bg-cyan-600');
+---
+
+<section class:list={['page-content pt-16', { 'mb-50': last }]}>
+	<h3>{section.headline}</h3>
+	<div class="grid md:grid-cols-2 gap-8 py-8">
+		{past.map((event) => (
+			<a href={`/${event.type}s/${event.slug}`} class="grid grid-cols-[96px_1fr] gap-4 no-link">
+				<Image
+					src={Media.getFile(event.cover_image)}
+					loading="lazy"
+					alt=""
+					class="rounded-xl aspect-4/5 shadow-lg/30 object-cover object-top"
+					style={`view-transition-name: event-cover-${event.slug}`}
+				/>
+
+				<div class="space-y-2">
+					<div>
+						<span
+							class={`text-white py-1 px-2 text-xs rounded uppercase font-medium ${typeColor(event)}`}
+						>
+							{event.type}
+						</span>
+					</div>
+					<h4>{event.title}</h4>
+					<time class="opacity-75 text-sm">
+						{event.start.toLocaleDateString('en', { dateStyle: 'long' })}
+					</time>
+				</div>
+			</a>
+		))}
+	</div>
+</section>

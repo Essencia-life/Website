@@ -7,6 +7,9 @@ import { joinUsColumnsSectionField } from './sections/JoinUsColumnsSection';
 import { heroVideoSectionField } from './sections/HeroVideoSection';
 import { communityDaySectionField } from './sections/CommunityDaySection';
 import { healingOffersSectionField } from './sections/HealingOffersSection';
+import { eventsListSectionField } from './sections/EventsListSection';
+import { pastEventsSectionField } from './sections/PastEventsSection';
+import { hostingSectionField } from './sections/HostingSection';
 
 export const pageCollection = {
 	name: 'pages',
@@ -72,7 +75,10 @@ export const pageCollection = {
 				joinUsColumnsSectionField,
 				healingOffersSectionField,
 				heroVideoSectionField,
-				communityDaySectionField
+				communityDaySectionField,
+				eventsListSectionField,
+				pastEventsSectionField,
+				hostingSectionField
 			] as const
 		}
 	] as const
