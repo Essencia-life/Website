@@ -13,6 +13,11 @@ import { slideshowWidgetField } from '../widgets/SlideshowWidget';
 import { priceTableWidgetField } from '../widgets/PriceTableWidget';
 import { membershipSubscriptionsWidgetField } from '../widgets/MembershipSubscriptions';
 import { contactFormWidgetField } from '../widgets/ContactFormWidget';
+import { imageWidgetField } from '../widgets/ImageWidget';
+import { eventsCarouselWidgetField } from '../widgets/EventsCarouselWidget';
+import { socialMediaWidgetField } from '../widgets/SocialMediaWidget';
+import { testimonialsWidgetField } from '../widgets/TestimonialsWidget';
+import { roundCardsWidgetField } from '../widgets/RoundCardsWidget';
 import { mapWidgetField } from '../widgets/MapWidget';
 export const defaultSectionField = {
 	name: 'default-section',
@@ -54,7 +59,12 @@ export const defaultSectionField = {
 				donorboxWidgetField,
 				membershipSubscriptionsWidgetField,
 				contactFormWidgetField,
-				mapWidgetField
+				mapWidgetField,
+				imageWidgetField,
+				eventsCarouselWidgetField,
+				socialMediaWidgetField,
+				testimonialsWidgetField,
+				roundCardsWidgetField
 			]
 		},
 		{
@@ -82,7 +92,23 @@ export const defaultSectionField = {
 					required: false,
 					options: [
 						{ label: 'Row', value: null },
-						{ label: 'Column', value: 'column' }
+						{ label: 'Column', value: 'column' },
+						{ label: 'Split: first widget beside the second (full width)', value: 'split' },
+						{ label: 'Split, reversed on desktop', value: 'split-reverse' },
+						{ label: 'Banner: a picture of limited height', value: 'banner' },
+						{ label: 'Full width: no content container', value: 'full' }
+					]
+				},
+				{
+					name: 'splitRatio',
+					label: 'Split ratio',
+					hint: 'Only for the split layouts: how the width is shared between image and text',
+					widget: 'select',
+					required: false,
+					options: [
+						{ label: 'Equal (50/50)', value: null },
+						{ label: 'Wider image (60/40)', value: 'image-wide' },
+						{ label: 'Wider text (40/60)', value: 'text-wide' }
 					]
 				},
 				{
@@ -93,8 +119,17 @@ export const defaultSectionField = {
 					options: [
 						{ label: 'Default', value: null },
 						{ label: 'Top only', value: 'top' },
-						{ label: 'Bottom only', value: 'bottom' }
+						{ label: 'Bottom only', value: 'bottom' },
+						{ label: 'None', value: 'none' }
 					]
+				},
+				{
+					name: 'fullHeight',
+					label: 'Full height',
+					hint: 'At least 90% of the screen height, content centered',
+					widget: 'boolean',
+					required: false,
+					default: false
 				}
 			]
 		}

@@ -1,7 +1,14 @@
 ---
-import homeData from '#lib/content/home.json';
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { heroVideoSectionField } from '#lib/cms/sections/HeroVideoSection';
 import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
-import HeroVideo from '#lib/components/templates/home/HeroVideo.astro';
+import HeroVideo from '#lib/components/templates/islands/HeroVideo.astro';
+
+interface Props {
+	section: InferFieldsObject<typeof heroVideoSectionField.fields>;
+}
+
+const { section } = Astro.props;
 ---
 
 <div class="hero" id="hero">
@@ -11,7 +18,7 @@ import HeroVideo from '#lib/components/templates/home/HeroVideo.astro';
 	</HeroVideo>
 	<div class="overlay">
 		<div class="page-content mt-auto">
-			<h2 class="slogan">{homeData.hero.slogan}</h2>
+			<h2 class="slogan">{section.slogan}</h2>
 		</div>
 	</div>
 </div>

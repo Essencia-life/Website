@@ -29,6 +29,16 @@ import ContactFormWidget from '#lib/components/templates/widgets/ContactFormWidg
 import { contactFormWidgetField } from '#lib/cms/widgets/ContactFormWidget';
 import MapWidget from '#lib/components/templates/widgets/MapWidget.astro';
 import { mapWidgetField } from '#lib/cms/widgets/MapWidget';
+import ImageWidget from '../widgets/ImageWidget.astro';
+import { imageWidgetField } from '#lib/cms/widgets/ImageWidget';
+import EventsCarouselWidget from '../widgets/EventsCarouselWidget.astro';
+import { eventsCarouselWidgetField } from '#lib/cms/widgets/EventsCarouselWidget';
+import SocialMediaWidget from '../widgets/SocialMediaWidget.svelte';
+import { socialMediaWidgetField } from '#lib/cms/widgets/SocialMediaWidget';
+import TestimonialsWidget from '../widgets/TestimonialsWidget.svelte';
+import { testimonialsWidgetField } from '#lib/cms/widgets/TestimonialsWidget';
+import RoundCardsWidget from '../widgets/RoundCardsWidget.svelte';
+import { roundCardsWidgetField } from '#lib/cms/widgets/RoundCardsWidget';
 import { slideshowWidgetField } from '#lib/cms/widgets/SlideshowWidget';
 import SlideshowWidget from '../widgets/SlideshowWidget.astro';
 
@@ -43,19 +53,41 @@ const settings = section.settings;
 // shortcut: widget union has no common `settings` in the CMS types, so it is read loosely
 const widgets: any[] = section.widget ?? [];
 
+const layout = settings?.layout ?? '';
+const split = layout === 'split' || layout === 'split-reverse';
+// these layouts have no content container: the widgets fill the section
+const ratio = settings?.splitRatio;
+const imageWidth =
+	ratio === 'image-wide' ? 'lg:w-[60%]' : ratio === 'text-wide' ? 'lg:w-[40%]' : 'lg:w-1/2';
+const textWidth =
+	ratio === 'image-wide' ? 'lg:w-[40%]' : ratio === 'text-wide' ? 'lg:w-[60%]' : 'lg:w-1/2';
+const bleed = split || layout === 'banner' || layout === 'full';
+
 const classes: string[] = [];
 if (settings?.variant === 'secondary') classes.push('bg-stone-100');
 else if (settings?.variant === 'dark') classes.push('dark');
-if (settings?.spacing === 'top') classes.push('pt-16');
-else if (settings?.spacing === 'bottom') classes.push(last ? 'pb-50' : 'pb-16');
-else classes.push('py-16', ...(last ? ['pb-50'] : []));
+if (settings?.fullHeight && split) classes.push('min-h-[90vh]');
+else if (settings?.fullHeight) classes.push('min-h-[90vh]', 'flex', 'flex-col', 'justify-center');
+if (bleed) classes.push('overflow-x-hidden');
+if (layout === 'banner') classes.push('lg:max-h-96');
+else if (!split && settings?.spacing !== 'none') {
+	if (settings?.spacing === 'top') classes.push('pt-16');
+	else if (settings?.spacing === 'bottom') classes.push(last ? 'pb-50' : 'pb-16');
+	else classes.push('py-16', ...(last ? ['pb-50'] : []));
+}
 ---
 
-<section id={section.id} class={classes.join(' ')}>
+<section id={section.id || undefined} class={classes.join(' ')}>
 	<div
 		class:list={[
-			'page-content grid grid-cols-1 items-center gap-12',
-			{ 'md:grid-cols-2': settings?.layout?.startsWith('column') }
+			{
+				'page-content grid grid-cols-1 items-center gap-12': !bleed,
+				'md:grid-cols-2': layout.startsWith('column'),
+				'flex flex-col lg:flex-row': split,
+				'min-h-[90vh]': split && settings?.fullHeight,
+				'lg:flex-row-reverse': layout === 'split-reverse',
+				'lg:h-96 lg:overflow-hidden': layout === 'banner'
+			}
 		]}
 	>
 		{widgets.map((widget) => {
@@ -106,8 +138,37 @@ else classes.push('py-16', ...(last ? ['pb-50'] : []));
 				case mapWidgetField.name:
 					content = <MapWidget widget={widget} />;
 					break;
+				case imageWidgetField.name:
+					content = <ImageWidget widget={widget} />;
+					break;
+				case eventsCarouselWidgetField.name:
+					content = <EventsCarouselWidget widget={widget} />;
+					break;
+				case socialMediaWidgetField.name:
+					content = <SocialMediaWidget widget={widget} />;
+					break;
+				case testimonialsWidgetField.name:
+					content = <TestimonialsWidget widget={widget} />;
+					break;
+				case roundCardsWidgetField.name:
+					content = <RoundCardsWidget widget={widget} />;
+					break;
 			}
-			return <div class:list={{ 'text-center': widget.settings?.textCenter }}>{content}</div>;
+			const isImage = widget.type === imageWidgetField.name;
+			return (
+				<div
+					class:list={{
+						'text-center': widget.settings?.textCenter,
+						[imageWidth]: split && isImage,
+						[textWidth]: split && !isImage,
+						'flex flex-col justify-center px-4 py-16 lg:px-16': split && !isImage,
+						'w-full lg:h-full': layout === 'banner',
+						'w-full px-4': layout === 'full'
+					}}
+				>
+					{content}
+				</div>
+			);
 		})}
 	</div>
 </section>

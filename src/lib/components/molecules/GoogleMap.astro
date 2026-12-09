@@ -6,11 +6,13 @@ interface Props {
 	position: string;
 	center?: string;
 	placeId?: string;
-	/** home page variant: terrain map, no scroll wheel zoom, and a large place panel on desktop */
+	/** fullscreen variant: no scroll wheel zoom (it would trap the page scroll) and a large place panel on desktop */
 	hero?: boolean;
+	/** terrain instead of the default road map */
+	terrain?: boolean;
 }
 
-const { position, center = position, placeId, hero = false } = Astro.props;
+const { position, center = position, placeId, hero = false, terrain = false } = Astro.props;
 ---
 
 <!-- the Maps script is only loaded once the map scrolls into view -->
@@ -18,7 +20,8 @@ const { position, center = position, placeId, hero = false } = Astro.props;
 	map-id="4f26b6a2d5047a295c2a62b8"
 	center={center}
 	zoom="10"
-	data-terrain={hero ? '' : undefined}
+	data-terrain={terrain ? '' : undefined}
+	data-no-scroll={hero ? '' : undefined}
 	class="absolute inset-0 bg-stone-100"
 >
 	<div class="loading absolute inset-0 flex items-stretch">

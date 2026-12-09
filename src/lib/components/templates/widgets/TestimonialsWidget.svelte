@@ -3,18 +3,15 @@
 	import SiAirbnb from '@icons-pack/svelte-simple-icons/icons/SiAirbnb';
 	import SiGooglemaps from '@icons-pack/svelte-simple-icons/icons/SiGooglemaps';
 
-	interface Testimonial {
-		quote: string;
-		cite: string;
-		link: string;
-		platform: string;
-	}
+	import { testimonialsWidgetField } from '#lib/cms/widgets/TestimonialsWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 
 	interface Props {
-		testimonials: Testimonial[];
+		widget: InferFieldsObject<typeof testimonialsWidgetField.fields>;
 	}
 
-	const { testimonials }: Props = $props();
+	const { widget }: Props = $props();
+	const testimonials = $derived(widget.items);
 
 	const iconPlatformMap = new Map([
 		['Airbnb', SiAirbnb],

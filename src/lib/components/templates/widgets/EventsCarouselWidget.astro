@@ -1,15 +1,19 @@
 ---
 import ms from 'ms';
-import type { Event } from '#lib/server/Events';
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { eventsCarouselWidgetField } from '#lib/cms/widgets/EventsCarouselWidget';
+import { Events } from '#lib/server/Events';
 import { Media } from '#lib/services/Media';
 import EventRibbon from '#lib/components/atoms/EventRibbon.svelte';
 import Image from '#lib/components/atoms/Image.svelte';
 
 interface Props {
-	events: Event[];
+	widget: InferFieldsObject<typeof eventsCarouselWidgetField.fields>;
 }
 
-const { events } = Astro.props;
+const { widget } = Astro.props;
+const limit = widget.maxDays ? Date.now() + widget.maxDays * 24 * 60 * 60 * 1000 : Infinity;
+const events = (await Events.getAllUpcoming()).filter((event) => event.start.getTime() <= limit);
 const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', month: 'short' });
 ---
 
@@ -52,6 +56,13 @@ const day = (date: Date) => date.toLocaleDateString('en', { day: 'numeric', mont
 	<button type="button" class="arrow left" aria-label="Previous"></button>
 	<button type="button" class="arrow right" aria-label="Next"></button>
 </div>
+{widget.button && (
+	<div class="flex justify-center">
+		<a href={widget.button.link} class="button button-primary my-6">
+			{widget.button.label}
+		</a>
+	</div>
+)}
 
 <script>
 	if (!CSS.supports('selector(::scroll-button(left))')) {
