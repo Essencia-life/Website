@@ -56,6 +56,11 @@ const widgets: any[] = section.widget ?? [];
 const layout = settings?.layout ?? '';
 const split = layout === 'split' || layout === 'split-reverse';
 // these layouts have no content container: the widgets fill the section
+const ratio = settings?.splitRatio;
+const imageWidth =
+	ratio === 'image-wide' ? 'lg:w-[60%]' : ratio === 'text-wide' ? 'lg:w-[40%]' : 'lg:w-1/2';
+const textWidth =
+	ratio === 'image-wide' ? 'lg:w-[40%]' : ratio === 'text-wide' ? 'lg:w-[60%]' : 'lg:w-1/2';
 const bleed = split || layout === 'banner' || layout === 'full';
 
 const classes: string[] = [];
@@ -81,7 +86,7 @@ else if (!split && settings?.spacing !== 'none') {
 				'flex flex-col lg:flex-row': split,
 				'min-h-[90vh]': split && settings?.fullHeight,
 				'lg:flex-row-reverse': layout === 'split-reverse',
-				'lg:max-h-96 lg:overflow-hidden': layout === 'banner'
+				'lg:h-96 lg:overflow-hidden': layout === 'banner'
 			}
 		]}
 	>
@@ -154,9 +159,10 @@ else if (!split && settings?.spacing !== 'none') {
 				<div
 					class:list={{
 						'text-center': widget.settings?.textCenter,
-						'lg:w-1/2': split,
+						[imageWidth]: split && isImage,
+						[textWidth]: split && !isImage,
 						'flex flex-col justify-center px-4 py-16 lg:px-16': split && !isImage,
-						'w-full': layout === 'banner',
+						'w-full lg:h-full': layout === 'banner',
 						'w-full px-4': layout === 'full'
 					}}
 				>

@@ -42,6 +42,8 @@
 	.accommodations {
 		display: grid;
 		grid-template-columns: repeat(4, min(calc(300px - 2rem), 80vw));
+		/* safe: stays scrollable from the first card when it does not fit */
+		justify-content: safe center;
 		gap: max(2rem, 5vw);
 		margin: 3rem auto;
 		overflow-y: hidden;

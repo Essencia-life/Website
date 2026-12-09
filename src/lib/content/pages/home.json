@@ -41,7 +41,8 @@
 				"variant": "",
 				"layout": "split",
 				"spacing": "",
-				"fullHeight": true
+				"fullHeight": true,
+				"splitRatio": "image-wide"
 			}
 		},
 		{
@@ -178,7 +179,8 @@
 				"variant": "",
 				"layout": "split",
 				"spacing": "",
-				"fullHeight": true
+				"fullHeight": true,
+				"splitRatio": "image-wide"
 			}
 		},
 		{
@@ -212,7 +214,8 @@
 				"variant": "",
 				"layout": "split-reverse",
 				"spacing": "",
-				"fullHeight": true
+				"fullHeight": true,
+				"splitRatio": "image-wide"
 			}
 		},
 		{

@@ -100,6 +100,18 @@ export const defaultSectionField = {
 					]
 				},
 				{
+					name: 'splitRatio',
+					label: 'Split ratio',
+					hint: 'Only for the split layouts: how the width is shared between image and text',
+					widget: 'select',
+					required: false,
+					options: [
+						{ label: 'Equal (50/50)', value: null },
+						{ label: 'Wider image (60/40)', value: 'image-wide' },
+						{ label: 'Wider text (40/60)', value: 'text-wide' }
+					]
+				},
+				{
 					name: 'spacing',
 					label: 'Spacing',
 					widget: 'select',
