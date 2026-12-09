@@ -11,6 +11,10 @@ import JoinUsColumnsSection from '#lib/components/templates/sections/JoinUsColum
 import { joinUsColumnsSectionField } from '#lib/cms/sections/JoinUsColumnsSection';
 import HealingOffersSection from '#lib/components/templates/sections/HealingOffersSection.astro';
 import { healingOffersSectionField } from '#lib/cms/sections/HealingOffersSection';
+import HomeHeroSection from './sections/HomeHeroSection.astro';
+import { homeHeroSectionField } from '#lib/cms/sections/HomeHeroSection';
+import CommunityDaySection from './sections/CommunityDaySection.astro';
+import { communityDaySectionField } from '#lib/cms/sections/CommunityDaySection';
 import { defaultSectionField } from '#lib/cms/sections/DefaultSection';
 import DefaultSection from './sections/DefaultSection.astro';
 
@@ -42,6 +46,10 @@ const sections = page.sections ?? [];
 			return <FactsSection {...props} />;
 		case joinUsColumnsSectionField.name:
 			return <JoinUsColumnsSection {...props} />;
+		case homeHeroSectionField.name:
+			return <HomeHeroSection {...props} />;
+		case communityDaySectionField.name:
+			return <CommunityDaySection {...props} />;
 		case healingOffersSectionField.name:
 			return <HealingOffersSection {...props} {...heal} />;
 	}

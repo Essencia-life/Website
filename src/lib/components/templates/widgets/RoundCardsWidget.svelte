@@ -1,31 +1,39 @@
 <script lang="ts">
-	import { accommodations as accommodationsData } from '#lib/content/accommodations.json';
+	import { roundCardsWidgetField } from '#lib/cms/widgets/RoundCardsWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
 	import { Media } from '#lib/services/Media';
 	import Image from '#lib/components/atoms/Image.svelte';
 
-	// TODO: store scroll position in snapshot
+	interface Props {
+		widget: InferFieldsObject<typeof roundCardsWidgetField.fields>;
+	}
+
+	const { widget }: Props = $props();
 </script>
 
 <div class="accommodations">
-	<!-- TODO: fine tune view -->
-	{#each accommodationsData as accommodation (accommodation)}
+	{#each widget.cards as card (card)}
 		<div>
-			<a href="/stay#{accommodation.name}" class="no-link">
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+			<a href={card.link || undefined} class="no-link">
 				<Image
-					src={Media.getFile(accommodation.photo)}
+					src={Media.getFile(card.photo)}
 					alt=""
 					loading="lazy"
 					class="aspect-square h-auto w-full rounded-full object-cover"
 					sizes="(max-width: 335px) 80vw, 268px"
 				/>
 			</a>
-			<h3>{accommodation.headline}</h3>
+			<h3>{card.headline}</h3>
 			<p>
-				{accommodation.short_description}
+				{card.description}
 			</p>
-			<a href="/stay#{accommodation.name}" class="button button-primary">
-				{accommodation.button}
-			</a>
+			{#if card.link && card.button}
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={card.link} class="button button-primary">
+					{card.button}
+				</a>
+			{/if}
 		</div>
 	{/each}
 </div>

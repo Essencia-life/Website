@@ -1,0 +1,13 @@
+---
+import type { InferFieldsObject } from '#lib/types/cms-types';
+import type { homeHeroSectionField } from '#lib/cms/sections/HomeHeroSection';
+import Hero from '#lib/components/templates/home/Hero.astro';
+
+interface Props {
+	section: InferFieldsObject<typeof homeHeroSectionField.fields>;
+}
+
+const { section } = Astro.props;
+---
+
+<Hero slogan={section.slogan} />

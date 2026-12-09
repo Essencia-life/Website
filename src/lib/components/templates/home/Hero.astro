@@ -1,7 +1,12 @@
 ---
-import homeData from '#lib/content/home.json';
 import heroVideoPoster from '#lib/assets/media/hero_fallback_inline.jpg?inline';
 import HeroVideo from '#lib/components/templates/home/HeroVideo.astro';
+
+interface Props {
+	slogan: string;
+}
+
+const { slogan } = Astro.props;
 ---
 
 <div class="hero" id="hero">
@@ -11,7 +16,7 @@ import HeroVideo from '#lib/components/templates/home/HeroVideo.astro';
 	</HeroVideo>
 	<div class="overlay">
 		<div class="page-content mt-auto">
-			<h2 class="slogan">{homeData.hero.slogan}</h2>
+			<h2 class="slogan">{slogan}</h2>
 		</div>
 	</div>
 </div>

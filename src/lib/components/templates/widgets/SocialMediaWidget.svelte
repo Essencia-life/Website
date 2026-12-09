@@ -5,11 +5,15 @@
 	import SiYoutube from '@icons-pack/svelte-simple-icons/icons/SiYoutube';
 	import socialMediaData from '#lib/content/social-media.json';
 
+	import { socialMediaWidgetField } from '#lib/cms/widgets/SocialMediaWidget';
+	import type { InferFieldsObject } from '#lib/types/cms-types';
+
 	interface Props {
-		platforms: string[];
+		widget: InferFieldsObject<typeof socialMediaWidgetField.fields>;
 	}
 
-	const { platforms: platformNames }: Props = $props();
+	const { widget }: Props = $props();
+	const platformNames = $derived(widget.platforms);
 	const platforms = $derived(
 		platformNames.map((name) => socialMediaData.platforms.find((it) => it.name === name)!)
 	);

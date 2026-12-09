@@ -1,0 +1,316 @@
+{
+	"meta": {
+		"title": "Essência Nature Retreat & Eco-Village · Aljezur · Portugal",
+		"description": "Essência is an intentional Eco-Village and nature retreat in Aljezur, Portugal with the aim of hosting and promoting holistic, educational retreats and courses.",
+		"cover": "/media/232574233.jpeg",
+		"noindex": false
+	},
+	"sections": [
+		{
+			"type": "home-hero",
+			"slogan": "Bem Vindo\na Essência"
+		},
+		{
+			"type": "default-section",
+			"id": "about",
+			"widget": [
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "About Essência",
+					"content": "Essência is an off-grid eco-village, healing center, and retreat venue by the coast of Portugal.\n\nWe are a community of people who believe life can be lived differently — slower, closer to nature, and more connected to ourselves, each other, and the Earth.\n\nSome people come to rest, heal and reconnect. Some people are called to our retreats, gatherings and regenerative events. Other are called to co-create, learn and share with us. All of you are welcome.\n\nHere we host visitors in nature, grow food, share meals, care for the land, and create spaces for healing, embodiment, music, learning and meaningful connection.",
+					"settings": {
+						"textCenter": false,
+						"listIcons": ""
+					},
+					"buttons": [
+						{
+							"label": "More about life at Essência",
+							"link": "/eco-village",
+							"variant": "primary"
+						}
+					]
+				},
+				{
+					"type": "image",
+					"photo": "/media/dji-farmhouse.jpg",
+					"alt": ""
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "split",
+				"spacing": "",
+				"fullHeight": true
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "stay",
+			"widget": [
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "Visit Essência",
+					"content": "We invite you to unwind and reconnect with nature.  \nStay with us in our serene **accommodations** and experience the slow rhythm of Essência.",
+					"settings": {
+						"textCenter": true,
+						"listIcons": ""
+					},
+					"buttons": []
+				},
+				{
+					"type": "round-cards",
+					"cards": [
+						{
+							"photo": "/media/accommodations/farmhouse-1.jpg",
+							"headline": "Farmhouse stay",
+							"description": "Come back to yourself, nestled in nature, amongst the peace and beauty. Embrace slow conscious life. Min. 4 nights.",
+							"link": "/stay#farmhouse",
+							"button": "Book a room"
+						},
+						{
+							"photo": "/media/accommodations/yurt-1.jpg",
+							"headline": "Yurt",
+							"description": "Reconnect with yourself in our cozy, handcrafted yurts. Surrounded by forest, birds and peace, they are your sanctuary for slow, mindful living.",
+							"link": "/stay#yurt",
+							"button": "Book a yurt"
+						},
+						{
+							"photo": "/media/accommodations/tent-1.jpg",
+							"headline": "Glamping Tent",
+							"description": "The new luxury. Glamping tents with a kingsize bed and feather duvet, your temple in the forest with the birds.",
+							"link": "/stay#tent",
+							"button": "Book a tent"
+						},
+						{
+							"photo": "/media/accommodations/camper.png",
+							"headline": "Camping cars & Vans",
+							"description": "We have a few spots for you !",
+							"link": "/stay#van",
+							"button": "Book a spot"
+						}
+					]
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "",
+				"spacing": "",
+				"fullHeight": true
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "shala",
+			"widget": [
+				{
+					"type": "image",
+					"photo": "/media/shala2.jpg",
+					"alt": ""
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "banner",
+				"spacing": "",
+				"fullHeight": false
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "events",
+			"widget": [
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "Events & Retreats",
+					"content": "",
+					"settings": {
+						"textCenter": true,
+						"listIcons": ""
+					},
+					"buttons": []
+				},
+				{
+					"type": "events-carousel",
+					"button": {
+						"label": "Find our Events & Retreats",
+						"link": "/events-and-retreats"
+					}
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "",
+				"spacing": "",
+				"fullHeight": true
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "kids-temple",
+			"widget": [
+				{
+					"type": "image",
+					"photo": "/media/photo_2025-10-30_22-59-44.jpg",
+					"alt": ""
+				},
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "Kids Temple",
+					"content": "A safe, nature-based space where children can explore, play and grow. Inspired by the forest-school ethos, the Kids Temple invites little ones to follow their curiosity, develop self-awareness and connect deeply with nature.\n\nParents are encouraged to take part, observe or contribute, nurturing a shared sense of community and care.",
+					"settings": {
+						"textCenter": false,
+						"listIcons": ""
+					},
+					"buttons": [
+						{
+							"label": "More about the Kids Temple",
+							"link": "/eco-village/kids-temple",
+							"variant": "primary"
+						}
+					]
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "split",
+				"spacing": "",
+				"fullHeight": true
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "healing-center",
+			"widget": [
+				{
+					"type": "image",
+					"photo": "/media/151345_e6a25dbd04ec4903bebb0b4326a3c446~mv2.jpg",
+					"alt": ""
+				},
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "Healing Center",
+					"content": "At Essência Healing Center, you are invited to embark on a journey of self-discovery — to detox, regenerate, heal and grow, so you can shine your unique light into the world. Nestled in the heart of pristine nature, our serene environment offers the perfect space for deep rest and transformation.\n\nChoose from a variety of guided healing sessions with dedicated practitioners, each offering their own unique approach to support your personal journey toward balance, clarity and renewal.",
+					"settings": {
+						"textCenter": false,
+						"listIcons": ""
+					},
+					"buttons": [
+						{
+							"label": "Begin your healing journey",
+							"link": "/healing-center",
+							"variant": "primary"
+						}
+					]
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "split-reverse",
+				"spacing": "",
+				"fullHeight": true
+			}
+		},
+		{
+			"type": "community-day",
+			"id": "community-day",
+			"headline": "Community Day",
+			"content": "Join us **Thursdays** for our Community Day!  \n\nEveryone is warmly invited to spend the day together — helping out in the morning with a shared project (often in the garden), enjoying a nourishing and delicious lunch and in the evening relaxing at our SPArkling Night, with sauna, hot tub and — if the weather allows — a soup cooked over the fire at a cozy campfire atmospehre.  \nThe best opportunity for spontaneous visits.\n\nCome connect, contribute  \nand unwind together.",
+			"photos": ["/media/photo_2025-10-21_21-15-23.jpg", "/media/IMG_7372.JPG"],
+			"button": {
+				"label": "Sign up",
+				"link": "/contact?topic=community_day#form"
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "follow-us",
+			"widget": [
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "Connect with Essência",
+					"content": "Stay in the loop with Essência — follow us for inspiration,  \ncommunity moments and updates on events and retreats.",
+					"settings": {
+						"textCenter": true,
+						"listIcons": ""
+					},
+					"buttons": []
+				},
+				{
+					"type": "social-media",
+					"platforms": ["instagram", "telegram", "youtube", "facebook"]
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "",
+				"spacing": "",
+				"fullHeight": true
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "map",
+			"widget": [
+				{
+					"type": "map",
+					"marker": "{\"type\":\"Point\",\"coordinates\":[-8.7859634,37.244036099999995]}",
+					"center": "{\"type\":\"Point\",\"coordinates\":[-8.788955256741307,37.241162694069175]}",
+					"fullscreen": true,
+					"placeId": "ChIJiSJsYkY_Gw0R7xII6XgQPU0"
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "full",
+				"spacing": "none",
+				"fullHeight": false
+			}
+		},
+		{
+			"type": "default-section",
+			"id": "testimonials",
+			"widget": [
+				{
+					"type": "content",
+					"supline": "",
+					"headline": "Testimonials",
+					"content": "",
+					"settings": {
+						"textCenter": true,
+						"listIcons": ""
+					},
+					"buttons": []
+				},
+				{
+					"type": "testimonials",
+					"items": [
+						{
+							"quote": "Amazing! It’s the community which makes the difference. Join the activities early morning, meditation and movement. No must but recommended. You can engage in other activities or keep your own space to retreat yourself. It’s a place with very good energy!",
+							"cite": "Eddie",
+							"link": "https://www.airbnb.de/rooms/1045514226673531489/reviews?source_impression_id=p3_1762593961_P3-CO2SSLYy0m59l&scroll_to_review=1526025283475649040",
+							"platform": "Airbnb"
+						},
+						{
+							"quote": "Amazing place with which I fell in love!!  \nA beautiful nature getaway to find peace. The yoga Shalla was my personal highlight! It should be mentioned that it is a strictly vegan + free of any substances (alcohol-, tabaco- free) place and it is a little bit off grid which is all worthy if you are looking for a peaceful silence place to rest and enjoy! Wifi in the main house and the rooms wasn’t working well but therefore they have a common working space with fast starlink connection.",
+							"cite": "Antonia",
+							"link": "https://www.airbnb.de/rooms/1045514226673531489/reviews?source_impression_id=p3_1762593961_P3-CO2SSLYy0m59l&scroll_to_review=1094886228019224079",
+							"platform": "Airbnb"
+						}
+					]
+				}
+			],
+			"settings": {
+				"variant": "",
+				"layout": "",
+				"spacing": "",
+				"fullHeight": true
+			}
+		}
+	]
+}
