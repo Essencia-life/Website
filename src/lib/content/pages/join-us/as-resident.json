@@ -3,7 +3,7 @@
     "title": "Join us as Resident",
     "description": "Join us as Resident",
     "cover": "",
-    "noindex": false
+    "noindex": true
   },
   "sections": [
     {
@@ -146,7 +146,9 @@
       "settings": {
         "variant": "secondary",
         "layout": null,
-        "spacing": null
+        "splitRatio": null,
+        "spacing": null,
+        "fullHeight": false
       }
     },
     {
