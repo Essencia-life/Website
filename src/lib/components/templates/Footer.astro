@@ -65,7 +65,9 @@ const icons: Record<string, any> = {
 		<div class="page-content text-parchment text-center text-xs mt-8 border-t border-t-parchment/30 py-4">
 			&copy; {new Date().getFullYear()} · {baseTitle}
 			{footerData.legal.nipc && (
-				<div class="mt-1 opacity-75">{footerData.legal.name} · NIPC {footerData.legal.nipc}</div>
+				<div class="mt-1 opacity-75">
+					{footerData.legal.name} · NIPC {footerData.legal.nipc}
+				</div>
 			)}
 		</div>
 	</div>
