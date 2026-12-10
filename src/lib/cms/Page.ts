@@ -40,15 +40,7 @@ export const pageCollection = {
 				{
 					name: 'description',
 					label: 'Page description',
-					hint: 'Relevant for SEO & social media sharing'
-				},
-				{
-					name: 'cover',
-					label: 'Page cover',
-					widget: 'image',
-					hint: 'Relevant for social media sharing',
-					required: false,
-					choose_url: false
+					hint: 'Relevant for SEO & social media sharing, the share image is generated from title and description'
 				},
 				{
 					name: 'noindex',

@@ -3,7 +3,6 @@ import type { GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
-import { Media } from '#lib/services/Media';
 
 // /heal, /heal/{categoryId}, /heal/by/{personId}, /heal/{categoryId}/by/{personId}
 export const getStaticPaths = (async () => {
@@ -33,7 +32,7 @@ const { meta } = page;
 <Site
 	title={meta.title}
 	description={meta.description}
-	image={meta.cover && Media.getFile(meta.cover).img.src}
+	og="heal"
 	noindex={meta.noindex}
 	canonicalPath="/heal"
 >

@@ -3,15 +3,14 @@ import '../styles/global.css';
 import logo from '#lib/assets/logo_tree.png';
 import logoSvg from '#lib/assets/logo_tree.svg';
 import font from '#lib/assets/fonts/Alegreya.woff2';
-import { Media } from '#lib/services/Media';
 import { siteName, titleSuffix } from '#lib/config';
 import social from '#lib/content/social-media.json';
 
 interface Props {
 	title: string;
 	description?: string;
-	/** absolute or root-relative URL of the share image */
-	image?: string;
+	/** key of the generated share image, /og/<og>.png (src/pages/og); the home card by default */
+	og?: string;
 	noindex?: boolean;
 	/** `WebSite` (homepage) skips the title suffix; `Event` adds the extra schema fields */
 	type?: 'WebPage' | 'WebSite' | 'Event';
@@ -23,7 +22,7 @@ interface Props {
 const {
 	title,
 	description,
-	image,
+	og = 'home',
 	noindex,
 	type = 'WebPage',
 	extra,
@@ -35,8 +34,7 @@ const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
 const origin = Astro.site?.origin ?? Astro.url.origin;
 const url = origin + (canonicalPath ?? Astro.url.pathname);
 const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
-// pages without their own cover (empty string from the CMS) share the home cover
-const shareImage = image || Media.getFile('/media/232574233.jpeg').img.src;
+const shareImage = `/og/${og}.png`;
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': type,
