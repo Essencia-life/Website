@@ -35,8 +35,8 @@ const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
 const origin = Astro.site?.origin ?? Astro.url.origin;
 const url = origin + (canonicalPath ?? Astro.url.pathname);
 const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
-// pages without their own cover share the home cover
-const shareImage = image ?? Media.getFile('/media/232574233.jpeg').img.src;
+// pages without their own cover (empty string from the CMS) share the home cover
+const shareImage = image || Media.getFile('/media/232574233.jpeg').img.src;
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': type,
