@@ -36,6 +36,16 @@ export const footerCmsConfig: CollectionFile = {
 			multiple: true
 		},
 		{
+			name: 'legal',
+			label: 'Legal Entity',
+			widget: 'object',
+			hint: 'Shown in the footer. Hidden until the NIPC is filled in.',
+			fields: [
+				{ name: 'name', label: 'Name' },
+				{ name: 'nipc', label: 'NIPC', required: false }
+			]
+		},
+		{
 			name: 'links',
 			label: 'Footer Links',
 			label_singular: 'Group',

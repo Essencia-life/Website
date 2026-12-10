@@ -10,8 +10,7 @@
     "telegram"
   ],
   "links": [
-    [
-    ],
+    [],
     [
       {
         "label": "Volunteer at Essência",
@@ -32,5 +31,9 @@
         "link": "/contact"
       }
     ]
-  ]
+  ],
+  "legal": {
+    "name": "Essência Cooperativa, CRL",
+    "nipc": ""
+  }
 }
