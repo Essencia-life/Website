@@ -3,7 +3,6 @@ import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
-import { Media } from '#lib/services/Media';
 import type { CollectionOutput } from '#lib/cms/to-zod';
 import type { pageCollection } from '#lib/cms/Page';
 
@@ -27,7 +26,7 @@ const { meta } = page;
 <Site
 	title={meta.title}
 	description={meta.description}
-	image={meta.cover && Media.getFile(meta.cover).img.src}
+	og={Astro.params.path}
 	noindex={meta.noindex}
 >
 	<Page page={page} />

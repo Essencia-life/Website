@@ -1,5 +1,4 @@
 import type { Event } from '#lib/server/Events';
-import { Media } from '#lib/services/Media';
 import { place, siteName } from '#lib/config';
 
 // fixed locale and zone, so the title does not depend on the build machine
@@ -13,12 +12,11 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 /** props of the layout for the detail page of an event or retreat */
 export function eventMeta(event: Event) {
 	const section = event.type === 'retreat' ? 'Retreats' : 'Events';
-	const image = Media.getFile(event.cover_image).img.src;
 
 	return {
 		title: `${event.title} · ${dateFormat.format(event.start)}`,
 		description: event.short_description,
-		image,
+		og: `${event.type}s/${event.slug}`,
 		type: 'Event' as const,
 		breadcrumbs: [
 			{ name: 'Home', path: '/' },

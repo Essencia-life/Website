@@ -40,15 +40,8 @@ export const pageCollection = {
 				{
 					name: 'description',
 					label: 'Page description',
-					hint: 'Relevant for SEO & social media sharing'
-				},
-				{
-					name: 'cover',
-					label: 'Page cover',
-					widget: 'image',
-					hint: 'Relevant for social media sharing',
-					required: false,
-					choose_url: false
+					hint: 'Recommended: 120–160 characters. Google cuts off after about 155–160, the share image after about 120. Relevant for SEO & social media sharing.',
+					maxlength: 160
 				},
 				{
 					name: 'noindex',

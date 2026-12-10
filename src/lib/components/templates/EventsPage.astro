@@ -2,7 +2,6 @@
 import { getEntry } from 'astro:content';
 import Site from '../../../layouts/Site.astro';
 import Page from '#lib/components/templates/Page.astro';
-import { Media } from '#lib/services/Media';
 
 interface Props {
 	/** /events and /retreats show the same page as /events-and-retreats, filtered */
@@ -22,7 +21,7 @@ const { meta } = page;
 <Site
 	title={title ?? meta.title}
 	description={description ?? meta.description}
-	image={meta.cover && Media.getFile(meta.cover).img.src}
+	og="events-and-retreats"
 	noindex={meta.noindex}
 	canonicalPath={canonicalPath}
 >

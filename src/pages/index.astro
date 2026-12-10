@@ -5,7 +5,6 @@ import Header from '#lib/components/templates/Header.astro';
 import Footer from '#lib/components/templates/Footer.astro';
 import FloatingContactButton from '#lib/components/molecules/FloatingContactButton.astro';
 import Page from '#lib/components/templates/Page.astro';
-import { Media } from '#lib/services/Media';
 
 // rendered on demand and cached (ISR, see astro.config.mjs) so upcoming events stay current
 export const prerender = false;
@@ -22,7 +21,7 @@ const sections = hero ? all.slice(1) : all;
 <Base
 	title={meta.title}
 	description={meta.description}
-	image={meta.cover && Media.getFile(meta.cover).img.src}
+	og="home"
 	type="WebSite"
 	noindex={meta.noindex}
 >
