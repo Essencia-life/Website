@@ -18,7 +18,7 @@ const font = readFile(assets + 'fonts/Alegreya.woff');
 const dataUri = (mime: string, data: Buffer) => `data:${mime};base64,${data.toString('base64')}`;
 // the original raster logo (the SVG variant is for the dark theme); satori cannot read avif
 const logo = sharp(assets + 'logo.avif')
-	.resize(380, 380)
+	.resize(380, 380, { fit: 'inside' })
 	.png()
 	.toBuffer()
 	.then((png) => dataUri('image/png', png));
@@ -146,7 +146,7 @@ export async function renderCard({ title, description, event }: Card) {
 		);
 	} else {
 		body = h('div', { alignItems: 'center', gap: 70, padding: '0 90px', flex: 1 }, [
-			h('img', { width: 380, height: 380 }, undefined, { src: await logo }),
+			h('img', { width: 380, height: 380, objectFit: 'contain' }, undefined, { src: await logo }),
 			h('div', { flexDirection: 'column', flex: 1 }, [
 				h('div', { fontSize: 70, lineHeight: 1.05, color: color.title, marginBottom: 24 }, title),
 				h('div', { fontSize: 32, lineHeight: 1.3 }, text)
