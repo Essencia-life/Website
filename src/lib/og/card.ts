@@ -16,8 +16,8 @@ const color = {
 const assets = 'src/lib/assets/';
 const font = readFile(assets + 'fonts/Alegreya.woff');
 const dataUri = (mime: string, data: Buffer) => `data:${mime};base64,${data.toString('base64')}`;
-// the original raster logo (the SVG variant is for the dark theme); satori cannot read avif
-const logo = sharp(assets + 'logo.avif')
+// the original raster logo (the SVG variant is for the dark theme); satori cannot read webp
+const logo = sharp(assets + 'logo.webp')
 	.resize(380, 380, { fit: 'inside' })
 	.png()
 	.toBuffer()
