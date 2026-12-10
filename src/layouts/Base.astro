@@ -34,7 +34,11 @@ const fullTitle = type === 'WebSite' ? title : `${title} ${titleSuffix}`;
 const origin = Astro.site?.origin ?? Astro.url.origin;
 const url = origin + (canonicalPath ?? Astro.url.pathname);
 const absolute = (src?: string) => (src ? new URL(src, origin).href : undefined);
-const shareImage = `/og/${og}.png`;
+// outside the dev server the PNG goes through Vercel image optimization (smaller file for chat apps; crawlers without webp support get PNG)
+const card = `/og/${og}.png`;
+const shareImage = import.meta.env.DEV
+	? card
+	: `/_vercel/image?${new URLSearchParams({ url: card, w: '1200', q: '75' })}`;
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': type,

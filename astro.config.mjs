@@ -45,7 +45,7 @@ export default defineConfig({
 			exclude: [/^\/_server-islands/, /^\/contact/, /^\/admin/, /^\/altcha/, /^\/_actions/]
 		},
 		imagesConfig: {
-			sizes: [480, 768, 1024, 1920, 2560, 3840],
+			sizes: [480, 768, 1024, 1200, 1920, 2560, 3840],
 			formats: ['image/avif', 'image/webp'],
 			minimumCacheTTL: 7 * 24 * 60 * 60,
 			domains: process.env.VERCEL_PROJECT_PRODUCTION_URL
