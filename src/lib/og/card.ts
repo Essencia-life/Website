@@ -16,7 +16,12 @@ const color = {
 const assets = 'src/lib/assets/';
 const font = readFile(assets + 'fonts/Alegreya.woff');
 const dataUri = (mime: string, data: Buffer) => `data:${mime};base64,${data.toString('base64')}`;
-const logo = readFile(assets + 'logo.svg').then((svg) => dataUri('image/svg+xml', svg));
+// the original raster logo (the SVG variant is for the dark theme); satori cannot read avif
+const logo = sharp(assets + 'logo.avif')
+	.resize(380, 380)
+	.png()
+	.toBuffer()
+	.then((png) => dataUri('image/png', png));
 const tree = readFile(assets + 'logo_tree.svg').then((svg) => dataUri('image/svg+xml', svg));
 
 export interface Card {
@@ -35,7 +40,7 @@ const h = (
 ): Node => ({ type, props: { style: { display: 'flex', ...style }, children, ...props } });
 
 /** first paragraph, cut at a word boundary: the share preview shows only a few lines anyway */
-const shorten = (text = '', max = 120) => {
+const shorten = (text = '', max = 160) => {
 	const first = text.split('\n')[0].trim();
 	if (first.length <= max) return first;
 	return first.slice(0, max).replace(/\s+\S*$/, '') + '…';
@@ -144,7 +149,7 @@ export async function renderCard({ title, description, event }: Card) {
 			h('img', { width: 380, height: 380 }, undefined, { src: await logo }),
 			h('div', { flexDirection: 'column', flex: 1 }, [
 				h('div', { fontSize: 70, lineHeight: 1.05, color: color.title, marginBottom: 24 }, title),
-				h('div', { fontSize: 36, lineHeight: 1.3 }, text)
+				h('div', { fontSize: 32, lineHeight: 1.3 }, text)
 			])
 		]);
 	}
