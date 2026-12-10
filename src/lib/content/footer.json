@@ -1,35 +1,40 @@
 {
-	"cta": {
-		"label": "Join Essência",
-		"link": "/join-us",
-		"page": "/join-us"
-	},
-	"platforms": ["facebook", "instagram", "telegram"],
-	"links": [
-		[],
-		[
-			{
-				"label": "Volunteer at Essência",
-				"link": "/join-us/as-volunteer"
-			}
-		],
-		[
-			{
-				"label": "Legal notice",
-				"link": "/legal-notice"
-			},
-			{
-				"label": "Privacy",
-				"link": "/privacy"
-			},
-			{
-				"label": "Contact",
-				"link": "/contact"
-			}
-		]
-	],
-	"legal": {
-		"name": "Essência Cooperativa, CRL",
-		"nipc": ""
-	}
+  "cta": {
+    "label": "Join Essência",
+    "link": "/join-us",
+    "page": "/join-us"
+  },
+  "platforms": [
+    "facebook",
+    "instagram",
+    "telegram"
+  ],
+  "legal": {
+    "name": "Essência Cooperativa, CRL",
+    "nipc": ""
+  },
+  "links": [
+    [
+    ],
+    [
+      {
+        "label": "Volunteer at Essência",
+        "link": "/join-us/as-volunteer"
+      }
+    ],
+    [
+      {
+        "label": "Legal notice",
+        "link": "/legal-notice"
+      },
+      {
+        "label": "Privacy",
+        "link": "/privacy"
+      },
+      {
+        "label": "Contact",
+        "link": "/contact"
+      }
+    ]
+  ]
 }
