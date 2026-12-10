@@ -22,7 +22,7 @@ const logo = sharp(assets + 'logo.webp')
 	.png()
 	.toBuffer()
 	.then((png) => dataUri('image/png', png));
-const tree = readFile(assets + 'logo_tree.svg').then((svg) => dataUri('image/svg+xml', svg));
+const tree = readFile(assets + 'logo_tree.png').then((png) => dataUri('image/png', png));
 
 export interface Card {
 	title: string;
