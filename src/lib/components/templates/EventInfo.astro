@@ -26,7 +26,8 @@ const { event } = Astro.props;
 
 const isMoreThanOneDay = event.end.getTime() - event.start.getTime() > 24 * 60 * 60 * 1000;
 const isPast = event.start.getTime() < Date.now();
-const date = (value: Date) => value.toLocaleDateString('en', { dateStyle: 'long' });
+const date = (value: Date) =>
+	value.toLocaleDateString('en', { timeZone: 'Europe/Lisbon', dateStyle: 'long' });
 const time = (value: Date) =>
 	value.toLocaleTimeString('en', { timeZone: 'Europe/Lisbon', hour: 'numeric', minute: '2-digit' });
 const external = {

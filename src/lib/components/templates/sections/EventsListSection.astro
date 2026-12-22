@@ -25,7 +25,9 @@ const upcoming = await (filter === 'events'
 		: Events.getAllUpcoming());
 
 const today = new Date();
-const eventsByYear = Map.groupBy(upcoming, (event) => event.start.getFullYear());
+const eventsByYear = Map.groupBy(upcoming, (event) =>
+	Number(event.start.toLocaleDateString('en', { timeZone: 'Europe/Lisbon', year: 'numeric' }))
+);
 
 const options = [
 	{ href: '/events-and-retreats', label: 'All', filter: undefined },
@@ -91,10 +93,16 @@ const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : '
 									class={`absolute bottom-0 -translate-x-2 translate-y-2 rounded-lg text-center text-white w-11 pb-1.5 font-serif shadow-lg/30 ${typeColor(event)}`}
 								>
 									<div class="text-2xl font-bold">
-										{event.start.toLocaleDateString('en', { day: '2-digit' })}
+										{event.start.toLocaleDateString('en', {
+											timeZone: 'Europe/Lisbon',
+											day: '2-digit'
+										})}
 									</div>
 									<div class="text-sm uppercase font-medium opacity-80">
-										{event.start.toLocaleDateString('en', { month: 'short' })}
+										{event.start.toLocaleDateString('en', {
+											timeZone: 'Europe/Lisbon',
+											month: 'short'
+										})}
 									</div>
 								</div>
 							</a>
@@ -108,8 +116,15 @@ const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : '
 									<time>
 										{isMoreThanOneDay ? (
 											<>
-												{event.start.toLocaleDateString('de', { dateStyle: 'short' })} &mdash;{' '}
-												{event.end.toLocaleDateString('de', { dateStyle: 'short' })}
+												{event.start.toLocaleDateString('de', {
+													timeZone: 'Europe/Lisbon',
+													dateStyle: 'short'
+												})}{' '}
+												&mdash;{' '}
+												{event.end.toLocaleDateString('de', {
+													timeZone: 'Europe/Lisbon',
+													dateStyle: 'short'
+												})}
 											</>
 										) : (
 											<>
