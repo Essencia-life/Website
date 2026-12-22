@@ -47,6 +47,12 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 
 		const duration = end.getTime() - start.getTime();
 
+		// exdate is no RRule option; skip those days by hand (the CMS stores date-only values)
+		const excluded = new Set(
+			((recurrenceOptions.exdate as string[]) ?? []).map((d) => d.slice(0, 10))
+		);
+		delete recurrenceOptions.exdate;
+
 		if (recurrenceOptions.until) {
 			recurrenceOptions.until = new Date(recurrenceOptions.until as string);
 		}
@@ -58,7 +64,13 @@ export function transformEvent([slug, event]: [string, EventRaw]): Event {
 
 		const now = toFloating(new Date(Date.now() - duration));
 		// a series that has ended shows its last date, not the first one
-		const next = rrule.after(now, true) ?? rrule.before(now, true);
+		const isExcluded = (d: Date) => excluded.has(d.toISOString().slice(0, 10));
+		let next = rrule.after(now, true);
+		while (next && isExcluded(next)) next = rrule.after(next);
+		if (!next) {
+			next = rrule.before(now, true);
+			while (next && isExcluded(next)) next = rrule.before(next);
+		}
 
 		if (next) {
 			end = fromFloating(next);
