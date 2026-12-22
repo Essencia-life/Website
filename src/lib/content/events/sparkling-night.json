@@ -7,7 +7,9 @@
     "interval": 1,
     "count": null,
     "until": "",
-    "exdate": [],
+    "exdate": [
+      "2026-12-24"
+    ],
     "wkst": null,
     "bysetpos": [],
     "bymonth": [],
