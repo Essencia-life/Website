@@ -48,7 +48,7 @@ const typeColor = (event: Event) => (event.type === 'event' ? 'bg-olive-700' : '
 					</div>
 					<h4>{event.title}</h4>
 					<time class="opacity-75 text-sm">
-						{event.start.toLocaleDateString('en', { dateStyle: 'long' })}
+						{event.start.toLocaleDateString('en', { timeZone: 'Europe/Lisbon', dateStyle: 'long' })}
 					</time>
 				</div>
 			</a>
