@@ -2,8 +2,8 @@
   "meta": {
     "title": "Join us as Resident",
     "description": "Make Essência your home: join our eco-village between Aljezur and Lagos, Portugal, as a resident and live close to nature and community.",
-    "cover": "",
-    "noindex": true
+    "noindex": true,
+    "cover": ""
   },
   "sections": [
     {
@@ -31,7 +31,7 @@
         },
         {
           "type": "youtube-video",
-          "id": "9nhIaCBOBOI",
+          "id": "2wGFNDPT5_g",
           "title": "Video about Essência on Youtube"
         }
       ],
