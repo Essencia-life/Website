@@ -1,0 +1,20 @@
+{
+  "type": "event",
+  "start": "2027-01-16T16:00:00+00:00",
+  "end": "2027-01-16T18:30:00+00:00",
+  "recurrence": null,
+  "title": "ONE DANCING HEART",
+  "cover_image": "/media/events/sunday-3rd-jan-2.png",
+  "short_description": "STEP INTO TOTAL FREEDOM AND COLLECTIVE LOVE ❤️ \nA journey into our hearts to connect deep with you and others \n\nWe move from “me” to we”",
+  "description": "Date: 16th of January \nPrice: 20€\nTimes: 4pm to 6:30pm",
+  "booking_link": "https://yogabeatsprojectblog.wordpress.com/blog-2/",
+  "car_sharing_link": "",
+  "info_link": "https://yogabeatsprojectblog.wordpress.com/blog-2/",
+  "organizers": [
+    {
+      "name": "Pablo Gascon",
+      "description": "Embodiment teacher and Guide.",
+      "photo": "/media/events/organizer/img_7744.jpeg"
+    }
+  ]
+}
