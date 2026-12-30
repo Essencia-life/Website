@@ -68,6 +68,8 @@ const show = !Astro.url.pathname.startsWith('/contact');
 		inset: auto 1rem 5rem auto;
 		width: 3.5rem;
 		align-items: center;
+		/* layout stays on the base rule: while display transitions out, only display is held, so a column set solely on :popover-open snaps to a row */
+		flex-direction: column;
 		padding-inline: 0;
 		background: transparent;
 		transform-origin: bottom;
@@ -86,7 +88,6 @@ const show = !Astro.url.pathname.startsWith('/contact');
 	/* display only while open: an author display value would keep the closed popover in the layout and clickable */
 	#contact-options:popover-open {
 		display: flex;
-		flex-direction: column;
 		opacity: 1;
 		transform: translateY(0);
 	}
